@@ -1,3 +1,9 @@
+---
+doc: pull-request
+status: 草稿
+updated: 待填写
+---
+
 # PR / 合并审查模板
 
 适用于短期任务分支合入主分支。个人项目未使用 PR 时，将这些要点填回变更记录，不另造重复报告。可选复制为目标仓库 `.github/pull_request_template.md`，先合并现有模板并适配路径；当前包不自动安装。

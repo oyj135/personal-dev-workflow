@@ -28,7 +28,7 @@ docs/
 
 ## 二、填写事实而非猜命令
 
-从 [项目档案](../templates/project-profile.md) 建立 docs/project.md，确认语言、版本、依赖锁文件、运行方式、测试、构建、配置、端口和发布入口。
+从 [项目档案模板](../templates/project.md) 建立 `docs/project.md`，确认语言、版本、依赖锁文件、运行方式、测试、构建、配置、端口和发布入口。
 
 - 模板中的 `待填写` 不得留在可执行入口中。没有对应能力就填“暂无/不适用 + 原因 + 替代检查”。
 - Spring Boot / Maven 示例不能直接用于 Typecho；也不能因为熟悉 Redis 就让每个项目都引入 Redis。

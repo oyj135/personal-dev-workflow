@@ -1,6 +1,6 @@
 # 个人 AI 辅助开发工作流
 
-版本：0.2.0（新增 Git 规范，待真实业务项目试跑）
+版本：0.3.0（授权包 + 自检脚本；仍待真实业务项目试跑，成熟度见 [STATUS.md](STATUS.md)）
 
 面向个人全栈开发者：AI 深度参与，规则与工具解耦；以稳定、易维护、方便复用为目标。支持 Java、Python、PHP/Typecho、前端应用等技术栈；部署以 VPS + Docker Compose 为主要场景，但不强制容器化。
 
@@ -24,6 +24,18 @@
 
 小改动只需一份短变更记录（或用 [轻量变更模板](templates/change-lite.md)）。高风险改动增加方案、恢复准备和明确批准。**不用每次创建全部模板，不用每次都走全部阶段。**
 
+## 自检与打包
+
+本机没有 `make`，因此只提供单一入口（Python 3.9+，仅用标准库，不联网、不改业务仓库）：
+
+```bash
+python scripts/wf.py check        # 链接、占位符、front matter、版本一致性
+python scripts/wf.py pack         # 生成 dist/*.zip + sha256 + 校验记录
+python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk R1
+```
+
+`check` 与 `pack` 失败以非零退出码结束，可直接接入将来的 CI。`pack` 会做复制测试与逐文件回读比对，并排除 `changes/`（本包自身记录不随包分发）。
+
 ## 内容导航
 
 | 内容 | 路径 |
@@ -32,6 +44,8 @@
 | 新项目从 0 到 1 | [新项目](docs/workflows/new-project.md) |
 | 老项目接入与持续维护 | [老项目](docs/workflows/existing-project.md) |
 | 每次变更的闭环 | [日常迭代](docs/shared/change-cycle.md) |
+| 原则索引（单一权威源） | [原则索引](docs/shared/principles.md) |
+| 成熟度、里程碑与阻塞 | [STATUS.md](STATUS.md) |
 | 分支、提交、合并、冲突与 tag | [Git 规范](docs/shared/git.md) |
 | Git 视频解读与个人化取舍 | [视频分析](docs/research/bili-git-analysis.md) |
 | 权限和风险 | [风险边界](docs/shared/risk-and-permissions.md) |
@@ -39,7 +53,7 @@
 | Compose 发布、恢复和运维 | [发布规范](docs/shared/release.md) |
 | AI 入口和上下文交接 | [AI 协作](docs/shared/ai-collaboration.md) |
 | 复盘、版本和未来开源 | [持续改进](docs/shared/improvement.md) |
-| 填空材料 | [模板索引](templates/README.md) |
+| 填空材料 | [模板索引](templates/README.md)（含[轻量变更](templates/change-lite.md)） |
 | 两条流程的示例 | [新项目](examples/new-project-example.md) / [Typecho 老项目](examples/typecho-change-example.md) |
 | 给 AI 的根目录入口 | [AGENTS 模板](adapters/AGENTS.template.md) |
 | 手动调用 AI 的话术 | [提示词](adapters/prompts.md) |

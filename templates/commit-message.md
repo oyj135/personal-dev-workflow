@@ -1,3 +1,9 @@
+---
+doc: commit-message
+workflow: 0.3.0
+updated: 待填写
+---
+
 # 提交消息模板
 
 按[Git规范](../docs/shared/git.md)填写；此文件不是已安装的 Git hook 或 git commit.template 配置。

@@ -2,7 +2,7 @@
 
 > 适用原则：P2 授权分层、P3 先识别现状（定义见[原则索引](principles.md)）。
 
-本规范同时服务新、老项目。借鉴[视频分析与取舍](../research/bili-git-analysis.md)，提交格式核对 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)。以下是本工作流的默认策略，不是所有团队都必须遵循的通则。
+本规范同时服务新、老项目。提交格式核对 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)；哪些条款照搬规范、哪些按单人项目调整，直接写在各节说明里。
 
 ## 我要做什么 → 读哪一节
 

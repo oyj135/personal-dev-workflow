@@ -26,16 +26,18 @@
 
 ## 官方资料：后续接入核验入口
 
-此前搜索结果确认了以下相关主题；不据此宣称完整文档已经读过，也不把页面中的最新产品行为当作已验证事实。
+以下来源仅确认了主题相关性，**均未完成正文核验**；表格记录核验状态与日期，避免把搜索摘要当成读过。
 
-| 来源 | 用途 | 本次可得证据 |
+| 来源 | 用途 | 证据状态（2026-12-06） |
 |---|---|---|
-| [OpenAI Codex：AGENTS.md](https://developers.openai.com/codex/guides/agents-md) | 核验规则读取、层级和作用域 | 先前搜索摘要；本轮浏览器访问 403 |
-| [Cursor：Rules](https://cursor.com/docs/customizing/rules) | 核验编辑器专用入口 | 搜索摘要，未完成全文核验 |
-| [Docker：Compose production](https://docs.docker.com/compose/how-tos/production/) | 生产覆盖配置和部署差异 | 搜索摘要；本轮浏览器连接被拒绝 |
-| [Docker：Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/) | 评估秘密注入，核验实现边界 | 搜索摘要，未完成全文核验 |
-| [GitHub Spec Kit](https://github.com/github/spec-kit) | 结构化规格、计划和任务的参考 | 搜索摘要，未安装/试跑 |
-| [Typecho 主题发布](https://docs.typecho.org/en/develop/theme/releasing/) | 主题项目发布清单参考 | 搜索摘要，未核验目标仓库 |
+| [OpenAI Codex：AGENTS.md](https://developers.openai.com/codex/guides/agents-md) | 核验规则读取、层级和作用域 | 未核验：先前搜索摘要；浏览器访问 403 |
+| [Cursor：Rules](https://cursor.com/docs/customizing/rules) | 核验编辑器专用入口 | 未核验：仅搜索摘要 |
+| [Docker：Compose production](https://docs.docker.com/compose/how-tos/production/) | 生产覆盖配置和部署差异 | 未核验：浏览器连接被拒绝 |
+| [Docker：Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/) | 评估秘密注入，核验实现边界 | 未核验：仅搜索摘要 |
+| [GitHub Spec Kit](https://github.com/github/spec-kit) | 结构化规格、计划和任务的参考 | 未核验：仅搜索摘要，未安装/试跑 |
+| [Typecho 主题发布](https://docs.typecho.org/en/develop/theme/releasing/) | 主题项目发布清单参考 | 未核验：仅搜索摘要 |
+
+**待办：** 上述任一来源在真实接入前需重新读取正文，并把实际结论写回本表（含日期）；`adapters/tool-config.md` 中的配置片段同样属于示例，未核验版本兼容性。
 
 因此，本包用工具中立的规则，不提供未经验证的平台配置/版本/命令。若这些入口迁移或产品行为不同，按官方当前文档和实测更新适配层，不改动共同交付原则。
 

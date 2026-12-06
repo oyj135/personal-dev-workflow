@@ -25,7 +25,7 @@
 
 ## 工具适配
 
-[AGENTS 模板](../../adapters/AGENTS.template.md)提供一个短入口。Codex、Cursor、Hermes 等各有规则加载和权限机制，不假设它们都原生自动读取同一路径；按产品官方说明配置，或使用[手动提示词](../../adapters/prompts.md)显式要求读取。
+[AGENTS 模板](../../adapters/AGENTS.template.md)提供一个短入口，[工具配置示例](../../adapters/tool-config.md)给出各工具的最小权限片段（未核验版本兼容）。Codex、Cursor、Hermes 等各有规则加载和权限机制，不假设它们都原生自动读取同一路径；按产品官方说明配置，或使用[手动提示词](../../adapters/prompts.md)显式要求读取。
 
 先用只读任务验证：让工具复述当前目标、禁止操作、命令来源和应读文件；然后检查其实际读取记录。只复述成功也不证明权限被隔离，仍要配置工具的沙箱/确认。
 

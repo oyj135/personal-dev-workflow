@@ -56,6 +56,7 @@ python scripts/wf.py new-change --title "增加文章目录" --type 功能 --ris
 | 填空材料 | [模板索引](templates/README.md)（含[轻量变更](templates/change-lite.md)） |
 | 两条流程的示例 | [新项目](examples/new-project-example.md) / [Typecho 老项目](examples/typecho-change-example.md) |
 | 给 AI 的根目录入口 | [AGENTS 模板](adapters/AGENTS.template.md) |
+| 各工具权限最小配置 | [工具配置示例](adapters/tool-config.md) |
 | 手动调用 AI 的话术 | [提示词](adapters/prompts.md) |
 | 来源与取舍 | [参考说明](docs/references.md) |
 

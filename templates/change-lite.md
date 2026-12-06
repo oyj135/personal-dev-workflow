@@ -3,7 +3,8 @@ chg: CHG-待编号
 title: 待填写标题
 status: 草稿
 type: 功能
-risk: R1
+risk: L2
+automation: ai_can_patch_with_review
 created: 待填写
 updated: 待填写
 ---
@@ -35,7 +36,7 @@ updated: 待填写
 | 推送 push | 否 | 目标 remote/branch：待填写 |
 | 打 tag | 否 | — |
 | 本地打包/构建产物 | 否 | 只生成产物，不发布 |
-| 生产部署、数据或密钥变更 | 否 | 恒需单独批准 |
+| 生产部署、数据或密钥变更 | 否 | L4 仅人工执行 |
 
 ## 交接
 - 当前状态 / 未完成 / 下一步：

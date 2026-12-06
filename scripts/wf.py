@@ -4,10 +4,10 @@
 用法（仓库根目录执行，本机无 make，故统一用子命令）：
     python scripts/wf.py check
     python scripts/wf.py pack
-    python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk R1
+    python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk L2 --output-dir <目标项目变更目录>
 
 设计原则：
-- 只读检查不修改文件；pack 只写 dist/；new-change 只新建 changes/CHG-*.md。
+- 只读检查不修改文件；pack 只写 dist/；new-change 只新建指定目录的 CHG-*.md。
 - 不访问网络，不调用 git 写入，不推送、不部署。
 - 任何失败以非零退出码结束，便于将来接 CI。
 """
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -112,10 +113,38 @@ def check_templates() -> list[str]:
     return errors
 
 
+def check_skills() -> list[str]:
+    """检查素材的必需元数据，不代表已在客户端发现或执行。"""
+    errors = []
+    for f in sorted((ROOT / "adapters" / "skills").glob("*/SKILL.md")):
+        text = f.read_text(encoding="utf-8")
+        if not text.startswith("---\n") or len(text.split("---", 2)) < 3:
+            errors.append(f"{rel(f)} 缺少 Skill front matter name/description")
+            continue
+        head = text.split("---", 2)[1]
+        fields = dict(re.findall(r"^(name|description):[ \t]*(.*)$", head, re.M))
+        if fields.get("name", "").strip("\"'") != f.parent.name:
+            errors.append(f"{rel(f)} name 缺失或与目录不一致")
+        description = fields.get("description", "").strip()
+        if not description.strip("\"' \t") or description.lower() in ("null", "~"):
+            errors.append(f"{rel(f)} description 缺失或为空")
+    return errors
+
+
+def temporary_workspace():
+    """Hermes 环境优先使用其 scratch；其他环境沿用系统临时目录。"""
+    home = os.environ.get("HERMES_HOME")
+    scratch = Path(home) / "cache" / "scratch" if home else None
+    if scratch:
+        scratch.mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(dir=scratch)
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     total, broken = scan_links(ROOT)
     errors, notes = check_placeholders()
     errors += check_templates()
+    errors += check_skills()
     print(f"[links] 本地链接 {total} 条，断链 {len(broken)} 条")
     for b in broken:
         print(f"  BROKEN {b}")
@@ -163,7 +192,7 @@ def cmd_pack(args: argparse.Namespace) -> int:
         leaked = [n for n in names if "/changes/" in n]
 
     # 复制测试：解压到临时目录后重新跑链接检查（模拟接入项目）
-    with tempfile.TemporaryDirectory() as tmp:
+    with temporary_workspace() as tmp:
         with zipfile.ZipFile(zip_path) as zf:
             zf.extractall(tmp)
         copy_root = Path(tmp) / PAYLOAD_NAME
@@ -208,11 +237,13 @@ def subprocess_head() -> str:
 
 
 BRANCH_PREFIX = {"功能": "feature", "缺陷": "bugfix", "重构": "chore", "文档": "docs", "热修": "hotfix"}
+LEGACY_RISK = {"R0": "L0", "R1": "L2", "R2": "L3", "R3": "L4"}
+RISK_AUTOMATION = {"L0": "read_only", "L1": "draft_only", "L2": "ai_can_patch_with_review", "L3": "ai_can_patch_with_review", "L4": "manual_only"}
 
 
 def cmd_new_change(args: argparse.Namespace) -> int:
-    changes = ROOT / "changes"
-    changes.mkdir(exist_ok=True)
+    changes = Path(args.output_dir).resolve() if getattr(args, "output_dir", None) else ROOT / "changes"
+    changes.mkdir(parents=True, exist_ok=True)
     nums = [int(m.group(1)) for f in changes.glob("CHG-*.md") if (m := re.search(r"CHG-(\d+)", f.name))]
     n = (max(nums) + 1) if nums else 1
     cid = f"CHG-{n:03d}"
@@ -224,6 +255,7 @@ def cmd_new_change(args: argparse.Namespace) -> int:
     tpl = (ROOT / "templates" / "change.md").read_text(encoding="utf-8")
     today = datetime.now().strftime("%Y-%m-%d")
     body = tpl
+    risk = LEGACY_RISK.get(str(args.risk), str(args.risk))
     subs = [
         (r"^# CHG-待编号：待填写标题$", f"# {cid}：{args.title}"),
         (r"^chg: CHG-待编号$", f"chg: {cid}"),
@@ -231,17 +263,30 @@ def cmd_new_change(args: argparse.Namespace) -> int:
         (r"^created: 待填写$", f"created: {today}"),
         (r"^updated: 待填写$", f"updated: {today}"),
         (r"^type: .*$", f"type: {args.type}"),
-        (r"^risk: R\d$", f"risk: {args.risk}"),
+        (r"^risk: [RL]\d$", f"risk: {risk}"),
+        (r"^automation: .*$", f"automation: {RISK_AUTOMATION[risk]}"),
         (r"^类型：功能 / 缺陷 / 重构 / 文档$", f"类型：{args.type}"),
         (r"^风险：R0 / R1 / R2 / R3（按实际行为评估）$", f"风险：{args.risk}（按实际行为评估）"),
     ]
     for pat, rep in subs:
-        body = re.sub(pat, rep, body, flags=re.M)
+        body = re.sub(pat, lambda match: rep, body, flags=re.M)
+    # 模板相对链接按输出位置重定向，避免嵌套接入后记录指向不存在的 docs/。
+    for match in reversed(list(LINK_RE.finditer(body))):
+        url = match.group(1)
+        if url.startswith(SKIP_PREFIX):
+            continue
+        path, sep, anchor = url.partition("#")
+        target = (ROOT / "templates" / path).resolve()
+        try:
+            link = Path(os.path.relpath(target, changes)).as_posix()
+        except ValueError:  # Windows 跨盘：保留可定位的绝对路径，不编造相对链接。
+            link = target.as_posix()
+        body = body[:match.start(1)] + link + (sep + anchor if sep else "") + body[match.end(1):]
     out.write_text(body, encoding="utf-8")
 
     prefix = BRANCH_PREFIX.get(args.type, "feature")
     slug = args.slug or "task"
-    print(f"[new-change] 已创建 {rel(out)}")
+    print(f"[new-change] 已创建 {out.as_posix()}")
     print(f"[new-change] 建议分支：{prefix}/chg-{n:03d}-{slug}")
     return 0
 
@@ -249,13 +294,14 @@ def cmd_new_change(args: argparse.Namespace) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="个人开发工作流包工具")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("check", help="链接、占位符与模板 front matter 检查").set_defaults(func=cmd_check)
+    sub.add_parser("check", help="链接、占位符与模板/Skill front matter 检查").set_defaults(func=cmd_check)
     sub.add_parser("pack", help="打包到 dist/ 并生成 sha256 与校验记录").set_defaults(func=cmd_pack)
     nc = sub.add_parser("new-change", help="按模板生成下一份变更记录")
     nc.add_argument("--title", required=True)
     nc.add_argument("--type", default="功能", choices=list(BRANCH_PREFIX))
-    nc.add_argument("--risk", default="R1", choices=["R0", "R1", "R2", "R3"])
+    nc.add_argument("--risk", default="L2", choices=["L0", "L1", "L2", "L3", "L4", *LEGACY_RISK], help="L0–L4；旧 R0–R3 自动映射")
     nc.add_argument("--slug", default="", help="英文短描述，用于建议分支名")
+    nc.add_argument("--output-dir", help="显式指定目标项目的变更目录；默认仍为模板包 changes/")
     nc.set_defaults(func=cmd_new_change)
     args = ap.parse_args()
     return args.func(args)

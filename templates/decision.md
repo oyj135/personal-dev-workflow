@@ -1,7 +1,7 @@
 ---
 adr: ADR-待编号
 status: 提议
-risk: R2
+risk: L3
 updated: 待填写
 ---
 

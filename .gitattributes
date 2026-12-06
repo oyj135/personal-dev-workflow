@@ -1,0 +1,5 @@
+# 统一按 LF 存储，避免 Windows/macOS 换行差异污染 diff 与压缩包
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

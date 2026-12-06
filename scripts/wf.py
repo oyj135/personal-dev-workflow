@@ -73,25 +73,6 @@ def scan_links(root: Path) -> tuple[int, list[str]]:
     return total, broken
 
 
-def read_version() -> str:
-    m = re.search(r"版本[：:]\s*v?([0-9]+\.[0-9]+\.[0-9]+)", (ROOT / "README.md").read_text(encoding="utf-8"))
-    return m.group(1) if m else "0.0.0"
-
-
-def check_versions() -> list[str]:
-    errors = []
-    readme = read_version()
-    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    m = re.search(r"^##\s+([0-9]+\.[0-9]+\.[0-9]+)", changelog, re.M)
-    newest = m.group(1) if m else ""
-    if readme != newest:
-        errors.append(f"版本不一致：README={readme}，CHANGELOG 最新={newest or '未找到'}")
-    for f in [ROOT / "templates" / "project.md", ROOT / "STATUS.md"]:
-        if f.exists():
-            hit = re.search(r"v?([0-9]+\.[0-9]+\.[0-9]+)", f.read_text(encoding="utf-8"))
-            if hit and hit.group(1) != readme:
-                errors.append(f"{rel(f)} 版本标注为 {hit.group(1)}，README 为 {readme}")
-    return errors
 
 
 def check_placeholders() -> tuple[list[str], list[str]]:
@@ -134,7 +115,7 @@ def check_templates() -> list[str]:
 def cmd_check(args: argparse.Namespace) -> int:
     total, broken = scan_links(ROOT)
     errors, notes = check_placeholders()
-    errors += check_templates() + check_versions()
+    errors += check_templates()
     print(f"[links] 本地链接 {total} 条，断链 {len(broken)} 条")
     for b in broken:
         print(f"  BROKEN {b}")
@@ -156,10 +137,10 @@ def sha256(p: Path) -> str:
 
 
 def cmd_pack(args: argparse.Namespace) -> int:
-    version = read_version()
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    name = f"{PAYLOAD_NAME}-v{version}"
+    # 不维护版本号，产物按构建日期命名
+    name = f"{PAYLOAD_NAME}-{datetime.now().strftime('%Y%m%d')}"
     zip_path = dist / f"{name}.zip"
     files = payload_files()
 
@@ -189,7 +170,6 @@ def cmd_pack(args: argparse.Namespace) -> int:
         copy_links, copy_broken = scan_links(copy_root)
 
     result = {
-        "version": version,
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "git_head": subprocess_head(),
         "files": len(files),
@@ -249,6 +229,9 @@ def cmd_new_change(args: argparse.Namespace) -> int:
         (r"^chg: CHG-待编号$", f"chg: {cid}"),
         (r"^title: 待填写标题$", f"title: {args.title}"),
         (r"^created: 待填写$", f"created: {today}"),
+        (r"^updated: 待填写$", f"updated: {today}"),
+        (r"^type: .*$", f"type: {args.type}"),
+        (r"^risk: R\d$", f"risk: {args.risk}"),
         (r"^类型：功能 / 缺陷 / 重构 / 文档$", f"类型：{args.type}"),
         (r"^风险：R0 / R1 / R2 / R3（按实际行为评估）$", f"风险：{args.risk}（按实际行为评估）"),
     ]
@@ -266,7 +249,7 @@ def cmd_new_change(args: argparse.Namespace) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="个人开发工作流包工具")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("check", help="链接、占位符、模板与版本一致性检查").set_defaults(func=cmd_check)
+    sub.add_parser("check", help="链接、占位符与模板 front matter 检查").set_defaults(func=cmd_check)
     sub.add_parser("pack", help="打包到 dist/ 并生成 sha256 与校验记录").set_defaults(func=cmd_pack)
     nc = sub.add_parser("new-change", help="按模板生成下一份变更记录")
     nc.add_argument("--title", required=True)

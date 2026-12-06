@@ -1,6 +1,6 @@
 # 个人 AI 辅助开发工作流
 
-版本：0.3.0（授权包 + 自检脚本；仍待真实业务项目试跑，成熟度见 [STATUS.md](STATUS.md)）
+本包不维护版本号：改动以 Git 提交记录为准；成熟度与阻塞见 [STATUS.md](STATUS.md)。
 
 面向个人全栈开发者：AI 深度参与，规则与工具解耦；以稳定、易维护、方便复用为目标。支持 Java、Python、PHP/Typecho、前端应用等技术栈；部署以 VPS + Docker Compose 为主要场景，但不强制容器化。
 
@@ -29,12 +29,12 @@
 本机没有 `make`，因此只提供单一入口（Python 3.9+，仅用标准库，不联网、不改业务仓库）：
 
 ```bash
-python scripts/wf.py check        # 链接、占位符、front matter、版本一致性
+python scripts/wf.py check        # 链接、占位符、front matter
 python scripts/wf.py pack         # 生成 dist/*.zip + sha256 + 校验记录
 python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk R1
 ```
 
-`check` 与 `pack` 失败以非零退出码结束，可直接接入将来的 CI。`pack` 会做复制测试与逐文件回读比对，并排除 `changes/`（本包自身记录不随包分发）。
+`check` 与 `pack` 失败以非零退出码结束，可直接接入将来的 CI。`pack` 以日期命名产物（如 `personal-dev-workflow-20261206.zip`），不依赖版本号。`pack` 会做复制测试与逐文件回读比对，并排除 `changes/`（本包自身记录不随包分发）。
 
 ## 内容导航
 
@@ -52,7 +52,7 @@ python scripts/wf.py new-change --title "增加文章目录" --type 功能 --ris
 | 测试、审查、完成定义 | [质量规范](docs/shared/quality.md) |
 | Compose 发布、恢复和运维 | [发布规范](docs/shared/release.md) |
 | AI 入口和上下文交接 | [AI 协作](docs/shared/ai-collaboration.md) |
-| 复盘、版本和未来开源 | [持续改进](docs/shared/improvement.md) |
+| 复盘与开源准备 | [持续改进](docs/shared/improvement.md) |
 | 填空材料 | [模板索引](templates/README.md)（含[轻量变更](templates/change-lite.md)） |
 | 两条流程的示例 | [新项目](examples/new-project-example.md) / [Typecho 老项目](examples/typecho-change-example.md) |
 | 给 AI 的根目录入口 | [AGENTS 模板](adapters/AGENTS.template.md) |

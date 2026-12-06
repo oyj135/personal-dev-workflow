@@ -10,7 +10,7 @@
 | adapters/AGENTS.template.md 的适配后内容 | 项目根目录 AGENTS.md | 先填值，再合并；已有规则文件时不得整份覆盖 |
 | 按需使用的模板内容 | docs/project.md、docs/changes/ 等 | 复制后填写；正文中指向原模板包的链接需调整 |
 
-**链接适配：** 整包复制后，包内 README、docs/、templates/、adapters/、examples/ 和 CHANGELOG.md 继续保持同级关系，原有相对链接不变。例如共享规范位于 `docs/dev-workflow/docs/shared/`。不要把本包 README 替换业务 README。若日后裁剪或重新布局，要同步修正链接。根目录 AGENTS.md 则使用模板中标注的目标项目路径。
+**链接适配：** 整包复制后，包内 README、STATUS.md、docs/、templates/、adapters/、examples/、scripts/ 继续保持同级关系，原有相对链接不变。例如共享规范位于 `docs/dev-workflow/docs/shared/`。不要把本包 README 替换业务 README。若日后裁剪或重新布局，要同步修正链接。根目录 AGENTS.md 则使用模板中标注的目标项目路径。
 
 目标项目推荐结构：
 

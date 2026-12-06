@@ -1,6 +1,5 @@
 ---
 doc: project
-workflow: 0.3.0
 verified_at: 待填写
 ---
 

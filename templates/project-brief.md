@@ -1,7 +1,6 @@
 ---
 doc: project-brief
 status: 草稿
-workflow: 0.3.0
 updated: 待填写
 ---
 

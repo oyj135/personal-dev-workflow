@@ -1,6 +1,5 @@
 ---
 doc: principles
-workflow: 0.3.0
 updated: 2026-12-06
 ---
 

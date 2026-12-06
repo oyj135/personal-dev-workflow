@@ -41,6 +41,7 @@ python scripts/wf.py new-change --title "增加文章目录" --type 功能 --ris
 ```
 personal-dev-workflow/
 ├── README.md
+├── AGENTS.md
 ├── docs/
 │   ├── adoption.md
 │   ├── workflows/
@@ -51,6 +52,7 @@ personal-dev-workflow/
 ```
 
 - **`README.md`**：唯一入口。选路径、看最小流程、查导航；本包没有第二个总入口。
+- **`AGENTS.md`**：本仓库自用的 AI 约束入口。限定 AI 在此文档包内的阅读顺序、事实边界与执行规则；复制到业务项目时改用 `adapters/AGENTS.template.md`。
 - **`docs/adoption.md`**：接入。如何复制进项目、复制后链接如何适配、首次试跑做什么；不确定怎么用时从这里开始。
 - **`docs/workflows/`**：一次性启动路径。新项目从 0 到 1、老项目先摸底再改；只在项目启动阶段读，不参与日常改动。
 - **`docs/shared/`**：反复使用的规则。迭代闭环、Git、质量、发布、风险、AI 协作、复盘，外加原则索引；每次改动都查这里。
@@ -76,7 +78,8 @@ personal-dev-workflow/
 | AI 入口和上下文交接 | [AI 协作](docs/shared/ai-collaboration.md) |
 | 复盘与开源准备 | [持续改进](docs/shared/improvement.md) |
 | 填空材料 | [模板索引](templates/README.md)（含[轻量变更](templates/change-lite.md)） |
-| 给 AI 的根目录入口 | [AGENTS 模板](adapters/AGENTS.template.md) |
+| 本仓库的 AI 约束 | [AGENTS.md](AGENTS.md) |
+| 给业务项目的 AI 入口 | [AGENTS 模板](adapters/AGENTS.template.md) |
 | 各工具权限最小配置 | [工具配置示例](adapters/tool-config.md) |
 | 手动调用 AI 的话术 | [提示词](adapters/prompts.md) |
 

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""工作流包自检、打包与变更脚手架。
+"""工作流文档自检与变更脚手架。
 
 用法（仓库根目录执行，本机无 make，故统一用子命令）：
     python scripts/wf.py check
-    python scripts/wf.py pack
     python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk L2 --output-dir <目标项目变更目录>
 
 设计原则：
-- 只读检查不修改文件；pack 只写 dist/；new-change 只新建指定目录的 CHG-*.md。
+- 只读检查不修改文件；new-change 只新建指定目录的 CHG-*.md。
 - 不访问网络，不调用 git 写入，不推送、不部署。
 - 任何失败以非零退出码结束，便于将来接 CI。
 """
@@ -15,40 +14,20 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
 import os
 import re
-import shutil
 import sys
 import tempfile
-import zipfile
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAYLOAD_NAME = "personal-dev-workflow"
-# 不随包分发：版本库元数据、自身变更记录、构建产物、仓库级配置
-EXCLUDE_DIRS = {".git", "dist", "__pycache__", "changes"}
-EXCLUDE_FILES = {".gitignore", ".gitattributes"}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 SKIP_PREFIX = ("http://", "https://", "mailto:", "#", "tel:")
 
 
 def rel(p: Path) -> str:
     return p.relative_to(ROOT).as_posix()
-
-
-def payload_files() -> list[Path]:
-    files = []
-    for p in sorted(ROOT.rglob("*")):
-        if not p.is_file():
-            continue
-        parts = set(p.relative_to(ROOT).parts)
-        if parts & EXCLUDE_DIRS or p.name in EXCLUDE_FILES or p.suffix == ".pyc":
-            continue
-        files.append(p)
-    return files
 
 
 def iter_md() -> list[Path]:
@@ -157,85 +136,6 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
-def sha256(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def cmd_pack(args: argparse.Namespace) -> int:
-    dist = ROOT / "dist"
-    dist.mkdir(exist_ok=True)
-    # 不维护版本号，产物按构建日期命名
-    name = f"{PAYLOAD_NAME}-{datetime.now().strftime('%Y%m%d')}"
-    zip_path = dist / f"{name}.zip"
-    files = payload_files()
-
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        for p in files:
-            zf.write(p, f"{PAYLOAD_NAME}/{rel(p)}")
-
-    digest = sha256(zip_path)
-    (dist / f"{name}.zip.sha256").write_text(f"{digest}  {name}.zip\n", encoding="utf-8")
-
-    # 回读校验：包内每个条目与工作树哈希一致
-    readback_errors = []
-    with zipfile.ZipFile(zip_path) as zf:
-        names = [n for n in zf.namelist() if not n.endswith("/")]
-        for n in names:
-            inner = n.split("/", 1)[1]
-            data = zf.read(n)
-            if hashlib.sha256(data).hexdigest() != sha256(ROOT / inner):
-                readback_errors.append(inner)
-        leaked = [n for n in names if "/changes/" in n]
-
-    # 复制测试：解压到临时目录后重新跑链接检查（模拟接入项目）
-    with temporary_workspace() as tmp:
-        with zipfile.ZipFile(zip_path) as zf:
-            zf.extractall(tmp)
-        copy_root = Path(tmp) / PAYLOAD_NAME
-        copy_links, copy_broken = scan_links(copy_root)
-
-    result = {
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "git_head": subprocess_head(),
-        "files": len(files),
-        "documents": len([p for p in files if p.suffix == ".md"]),
-        "local_links": copy_links,
-        "copy_test": "passed" if not copy_broken else "failed",
-        "copy_broken": copy_broken,
-        "archive_readback": "passed" if not readback_errors else "failed",
-        "readback_mismatch": readback_errors,
-        "changes_leaked": leaked,
-        "sha256": digest,
-        "archive": f"dist/{name}.zip",
-        "not_tested": ["business project", "hosted CI/branch protection", "production deployment"],
-    }
-    (dist / f"{name}.validation.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-
-    print(f"[pack] {result['archive']}  {len(files)} 文件  sha256={digest[:16]}…")
-    print(f"[pack] 复制测试：{result['copy_test']}（{copy_links} 链接）；回读：{result['archive_readback']}")
-    for label, items in (("断链", copy_broken), ("回读不一致", readback_errors), ("changes 泄漏", leaked)):
-        for it in items:
-            print(f"  ERROR {label}：{it}")
-    return 0 if result["copy_test"] == "passed" and not readback_errors and not leaked else 1
-
-
-def subprocess_head() -> str:
-    head = ROOT / ".git" / "HEAD"
-    if not head.exists():
-        return "n/a"
-    ref = head.read_text(encoding="utf-8").strip()
-    if ref.startswith("ref: "):
-        p = ROOT / ".git" / ref[5:]
-        return p.read_text(encoding="utf-8").strip()[:12] if p.exists() else "n/a"
-    return ref[:12]
-
-
 BRANCH_PREFIX = {"功能": "feature", "缺陷": "bugfix", "重构": "chore", "文档": "docs", "热修": "hotfix"}
 LEGACY_RISK = {"R0": "L0", "R1": "L2", "R2": "L3", "R3": "L4"}
 RISK_AUTOMATION = {"L0": "read_only", "L1": "draft_only", "L2": "ai_can_patch_with_review", "L3": "ai_can_patch_with_review", "L4": "manual_only"}
@@ -295,7 +195,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="个人开发工作流包工具")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="链接、占位符与模板/Skill front matter 检查").set_defaults(func=cmd_check)
-    sub.add_parser("pack", help="打包到 dist/ 并生成 sha256 与校验记录").set_defaults(func=cmd_pack)
     nc = sub.add_parser("new-change", help="按模板生成下一份变更记录")
     nc.add_argument("--title", required=True)
     nc.add_argument("--type", default="功能", choices=list(BRANCH_PREFIX))

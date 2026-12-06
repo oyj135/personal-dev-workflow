@@ -88,5 +88,16 @@ class ChangeScaffoldTests(unittest.TestCase):
             self.assertEqual(len(list(dest.glob("CHG-*.md"))), 2)
 
 
+class CommandSurfaceTests(unittest.TestCase):
+    def test_cli_exposes_only_check_and_new_change(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--help"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        options = result.stdout.split("{", 1)[1].split("}", 1)[0]
+        self.assertEqual(set(options.split(",")), {"check", "new-change"})
+
+
 if __name__ == "__main__":
     unittest.main()

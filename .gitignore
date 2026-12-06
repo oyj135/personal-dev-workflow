@@ -1,8 +1,3 @@
-# 打包与校验产物（由 make pack 生成，不入库）
-dist/
-*.zip
-*.zip.sha256
-
 # Python
 __pycache__/
 *.pyc

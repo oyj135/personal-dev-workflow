@@ -38,18 +38,18 @@
 
 已准备十个[薄 Skill](adapters/skills/README.md)、[四类周期任务提示词](adapters/automations.md)和[可选 PR 审查适配](adapters/github-review.md)。这些都是待接入素材，不是已安装的运行系统；先手动跑通一个节点，再启用所需自动化。
 
-## 自检与打包
+## 自检与变更记录
 
-本包提供单一工具入口（Python 3.9+，仅用标准库，不联网；`check`只读，`pack`写dist，`new-change`仅新建指定目录中的CHG）：
+本包提供单一工具入口（Python 3.9+，仅用标准库，不联网；`check`只读，`new-change`仅新建指定目录中的CHG）：
 
 ```bash
 python scripts/wf.py check        # 链接、占位符、模板与 Skill front matter
 python -m unittest discover -s scripts -p 'test_*.py' -v
-python scripts/wf.py pack         # 生成 dist/*.zip + sha256 + 校验记录
+
 python scripts/wf.py new-change --title "增加文章目录" --type 功能 --risk L2 --output-dir /目标项目/docs/changes
 ```
 
-`check` 与 `pack` 失败以非零退出码结束，可直接接入将来的 CI。`pack` 以日期命名产物（如 `personal-dev-workflow-20261206.zip`），不依赖版本号，并做复制测试与逐文件回读比对。
+`check` 失败以非零退出码结束，可直接接入将来的 CI。
 `--output-dir` 必须替换成真实目标路径（Windows 用 `D:/项目/docs/changes`）；不传时仍写模板包自己的 `changes/`，并非业务项目。生成时会调整模板相对链接。旧 `--risk R0…R3` 兼容映射，但新记录统一输出 L 值。
 
 ## 目录结构
@@ -74,7 +74,7 @@ personal-dev-workflow/
 - **`docs/shared/`**：反复使用的规则。迭代闭环、Git、质量、发布、风险、AI 协作、复盘，外加原则索引；每次改动都查这里。
 - **`templates/`**：填空载体。变更、任务卡、巡检报告、自动化契约等记录模板与索引；需要留下书面记录时取用，不必每次全部创建。
 - **`adapters/`**：给 AI 工具的接入层。根目录入口、调用话术、最小权限配置参考、十个 Skill 素材、周期任务与可选 PR 适配；接入或换工具时读。
-- **`scripts/`**：本地工具。链接与占位符校验、打包、变更记录脚手架，单一 Python 入口；提交前与分发前运行。
+- **`scripts/`**：本地工具。链接、占位符和元数据校验，以及变更记录脚手架，单一 Python 入口；提交前运行自检，改动脚本时同时运行工具回归。
 
 `docs/` 内部按使用频次划分：`workflows/` 在项目启动时读一次，`shared/` 在每次改动时查。两者不重复描述同一规则——启动步骤引用共享规范，不复制正文。
 

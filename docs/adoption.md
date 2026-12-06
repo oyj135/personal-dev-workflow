@@ -80,4 +80,4 @@ python docs/dev-workflow/scripts/wf.py new-change --title "本次真实目标" -
 4. 核验时区、费用/超时、并发、去重、通知和 worktree 报告回收；外部配置写入后读回准确目标。完整验收见[自动化规范](shared/automation.md)。
 5. GitHub 仅在项目确有 PR 时按[可选适配](../adapters/github-review.md)另行接入；MCP 最小权限维度见[工具配置参考](../adapters/tool-config.md)，不为凑目录安装所有集成。
 
-本包完成自检和打包，只证明模板结构与工具行为；不证明业务命令、Skill客户端发现、定时运行、托管CI或生产可用。
+本包通过自检与工具回归，只证明模板结构与已覆盖的工具行为；不证明业务命令、Skill客户端发现、定时运行、托管CI或生产可用。

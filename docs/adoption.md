@@ -2,13 +2,13 @@
 
 ## 一、初始化或手动接入
 
-**命令初始化。** 当前未发布到 npm；在源码仓库目录用 Node.js 22+ 执行：
+**命令初始化。** 在源码仓库目录用 Node.js 22+ 执行：
 
 ```bash
 node bin/dev-workflow.cjs init --target "../my-project" --agents "claude,cursor" --dry-run
 ```
 
-`--target` 必须是已有目录，省略则使用当前目录。去掉 `--dry-run` 才会写入。发布后可在业务项目根目录运行 `npx personal-dev-workflow init`。省略 `--agents` 时，交互终端可多选；回车仅生成共用入口，输入 `q` 取消。非交互环境默认只生成共用入口，可用 `--agents` 指定工具（名称见 `init --help`），或显式选择 `all` / `none`。
+`--target` 必须是已有目录，省略则使用当前目录。去掉 `--dry-run` 才会写入。也可在业务项目根目录运行 `npx personal-dev-workflow init`。省略 `--agents` 时，交互终端可多选；回车仅生成共用入口，输入 `q` 取消。非交互环境默认只生成共用入口，可用 `--agents` 指定工具（名称见 `init --help`），或显式选择 `all` / `none`。
 
 `init` 安装工作流素材，并生成根 `AGENTS.md`、`docs/project.md` 和所选的[工具入口](../adapters/tool-config.md#项目级入口)。预检发现目标已存在或下级父路径不是普通目录（包括符号链接和 Windows 联接点）时，整次停止，不写入。已有项目遇到冲突时手动合并。写入失败会尝试清理本次新增内容；强制中断后如有残留，先检查再重试。初始化不会启用 Skills、MCP、CI、调度或权限配置。
 

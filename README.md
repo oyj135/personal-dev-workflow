@@ -4,13 +4,13 @@
 
 ## 初始化工作流
 
-需要 Node.js 22+。**当前未发布到 npm**；从本源码目录可用本地命令初始化一个已存在的项目目录：
+需要 Node.js 22+。从本源码目录可用本地命令初始化一个已存在的项目目录：
 
 ```bash
 node bin/dev-workflow.cjs init --target "../my-project"
 ```
 
-发布后可在目标项目根目录运行 `npx personal-dev-workflow init`。交互终端可选择 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot 或 OpenCode，生成共用规则和所需入口。`init` 不覆盖现有文件；预览、参数和手动接入见[接入指南](docs/adoption.md)。
+也可在目标项目根目录运行 `npx personal-dev-workflow init`。交互终端可选择 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot 或 OpenCode，生成共用规则和所需入口。`init` 不覆盖现有文件；预览、参数和手动接入见[接入指南](docs/adoption.md)。
 
 ## 从哪里开始
 

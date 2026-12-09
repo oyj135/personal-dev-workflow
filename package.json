@@ -1,0 +1,62 @@
+{
+  "name": "personal-dev-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "面向多种 AI 编程助手的个人开发工作流初始化工具",
+  "bin": {
+    "personal-dev-workflow": "bin/dev-workflow.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/init.test.cjs"
+  },
+  "files": [
+    "README.md",
+    "adapters/AGENTS.template.md",
+    "adapters/automations.md",
+    "adapters/github-review.md",
+    "adapters/prompts.md",
+    "adapters/skills/README.md",
+    "adapters/skills/wf-deploy-readiness/SKILL.md",
+    "adapters/skills/wf-idea-review/SKILL.md",
+    "adapters/skills/wf-implementation/SKILL.md",
+    "adapters/skills/wf-log-triage/SKILL.md",
+    "adapters/skills/wf-postmortem/SKILL.md",
+    "adapters/skills/wf-product-design/SKILL.md",
+    "adapters/skills/wf-review-gate/SKILL.md",
+    "adapters/skills/wf-task-breakdown/SKILL.md",
+    "adapters/skills/wf-tech-spec/SKILL.md",
+    "adapters/skills/wf-test-triage/SKILL.md",
+    "adapters/tool-config.md",
+    "docs/adoption.md",
+    "docs/shared/ai-collaboration.md",
+    "docs/shared/automation.md",
+    "docs/shared/change-cycle.md",
+    "docs/shared/git.md",
+    "docs/shared/improvement.md",
+    "docs/shared/pipeline.md",
+    "docs/shared/principles.md",
+    "docs/shared/quality.md",
+    "docs/shared/release.md",
+    "docs/shared/risk-and-permissions.md",
+    "docs/workflows/existing-project.md",
+    "docs/workflows/new-project.md",
+    "scripts/wf.py",
+    "templates/README.md",
+    "templates/automation.md",
+    "templates/change-lite.md",
+    "templates/change.md",
+    "templates/commit-message.md",
+    "templates/decision.md",
+    "templates/project-brief.md",
+    "templates/project-map.md",
+    "templates/project.md",
+    "templates/pull-request.md",
+    "templates/release.md",
+    "templates/retrospective.md",
+    "templates/task.md",
+    "templates/triage-report.md"
+  ]
+}

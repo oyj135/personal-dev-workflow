@@ -1,17 +1,23 @@
 # 个人 AI 辅助开发工作流
 
-本包不维护版本号：改动以 Git 提交记录为准。
-
 面向个人全栈开发者：AI 深度参与，规则与工具解耦；以稳定、易维护、方便复用为目标。支持 Java、Python、PHP/Typecho、前端应用等技术栈；部署以 VPS + Docker Compose 为主要场景，但不强制容器化。
+
+## 初始化工作流
+
+需要 Node.js 22+。**当前未发布到 npm**；从本源码目录可用本地命令初始化一个已存在的项目目录：
+
+```bash
+node bin/dev-workflow.cjs init --target "../my-project"
+```
+
+发布后可在目标项目根目录运行 `npx personal-dev-workflow init`。交互终端可选择 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot 或 OpenCode，生成共用规则和所需入口。`init` 不覆盖现有文件；预览、参数和手动接入见[接入指南](docs/adoption.md)。
 
 ## 从哪里开始
 
 - **查看以参考文章改造后的完整主线** → [十节点交付流水线](docs/shared/pipeline.md)。
 - **让 AI 定期巡检、收拢问题而不擅自修复** → [触发与 Inbox](docs/shared/automation.md)。
-
 - **从零创建项目** → [新项目工作流](docs/workflows/new-project.md)。
 - **给已有代码增加功能、修复问题或做重构** → [老项目工作流](docs/workflows/existing-project.md)。
-- **不知道如何复制使用** → [接入指南](docs/adoption.md)。
 - **开始一次具体改动** → [日常迭代流程](docs/shared/change-cycle.md)。
 - **换 AI 工具 / 中断后续做** → [AI 协作与交接](docs/shared/ai-collaboration.md)。
 
@@ -40,7 +46,7 @@
 
 ## 自检与变更记录
 
-本包提供单一工具入口（Python 3.9+，仅用标准库，不联网；`check`只读，`new-change`仅新建指定目录中的CHG）：
+初始化之后，文档自检和生成 CHG 仍使用 Python 3.9+ 标准库工具。以下是源码仓库命令；在业务项目根目录运行时，脚本路径为 `docs/dev-workflow/scripts/wf.py`（单测仅在源码仓库运行）：
 
 ```bash
 python scripts/wf.py check        # 链接、占位符、模板与 Skill front matter
@@ -64,11 +70,14 @@ personal-dev-workflow/
 │   └── shared/
 ├── templates/
 ├── adapters/
-└── scripts/
+├── scripts/
+├── bin/                     # 初始化 CLI（源码/npm 包）
+├── tests/                   # CLI 测试（仅源码仓库）
+└── package.json
 ```
 
 - **`README.md`**：唯一入口。选路径、看最小流程、查导航；本包没有第二个总入口。
-- **`AGENTS.md`**：本仓库自用的 AI 约束入口。限定 AI 在此文档包内的阅读顺序、事实边界与执行规则；复制到业务项目时改用 `adapters/AGENTS.template.md`。
+- **`AGENTS.md`**：仅源码仓库自用，不随初始化复制。业务项目根规则由 `adapters/AGENTS.template.md` 生成。
 - **`docs/adoption.md`**：接入。如何复制进项目、复制后链接如何适配、首次试跑做什么；不确定怎么用时从这里开始。
 - **`docs/workflows/`**：一次性启动路径。新项目从 0 到 1、老项目先摸底再改；只在项目启动阶段读，不参与日常改动。
 - **`docs/shared/`**：反复使用的规则。迭代闭环、Git、质量、发布、风险、AI 协作、复盘，外加原则索引；每次改动都查这里。
@@ -96,7 +105,7 @@ personal-dev-workflow/
 | AI 入口和上下文交接 | [AI 协作](docs/shared/ai-collaboration.md) |
 | 复盘与开源准备 | [持续改进](docs/shared/improvement.md) |
 | 填空材料 | [模板索引](templates/README.md)（含[轻量变更](templates/change-lite.md)） |
-| 本仓库的 AI 约束 | [AGENTS.md](AGENTS.md) |
+| 本仓库的 AI 约束 | 源码仓库根 `AGENTS.md`（不随初始化复制） |
 | 给业务项目的 AI 入口 | [AGENTS 模板](adapters/AGENTS.template.md) |
 | 各工具权限最小配置 | [工具配置示例](adapters/tool-config.md) |
 | 手动调用 AI 的话术 | [提示词](adapters/prompts.md) |
@@ -106,6 +115,6 @@ personal-dev-workflow/
 
 ## 边界
 
-这是文档模板包，不是编排引擎。创建目录或 AGENTS.md 不会自动运行任务、测试或部署；本包未安装 Skills、MCP、定时任务或 CI，没有修改任何业务项目。工具原生读取规则因产品而异，按接入指南验证。
+这是带初始化工具的文档模板包，不是编排引擎。`init` 落盘规则和模板，不运行项目任务，也不启用 Skills、MCP、定时任务或 CI。各 Agent 能否实际加载入口，须按接入指南核验。
 
 模板中的项目名、需求和命令是填空示例，不代表已读取你的仓库，也不是实际测试或部署结果。真实项目试跑与服务器验证尚未完成。未选择许可证，不代表已经授予公开再分发许可；公开前先确认来源和授权。

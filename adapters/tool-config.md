@@ -1,6 +1,6 @@
-# 工具适配：最小配置片段
+# 工具适配：规则入口与最小权限
 
-**示例，未在具体版本实测。** 字段名与行为随产品版本变化，接入前按官方当前文档核对；本包不对这些配置的正确性做保证，只提供"该配哪些维度"的参考。
+**客户端加载和权限行为未实测。** 接入前按所用版本的官方文档核对，再做只读验证。下文的权限片段仅为手动配置参考，`init` 不应用它们。
 
 ## 三条通用做法
 
@@ -8,10 +8,24 @@
 2. 权限配置是**粗粒度护栏**，不是沙箱。字符串匹配可能被变量拼接、别名、脚本绕过，必须配合工具的审批模式与操作系统权限。
 3. 配完先做**只读验证**：让模型复述当前任务、禁止操作、命令来源；再检查它引用的路径是否真实存在。
 
-## Codex：AGENTS.md 原生读取
+## 项目级入口
 
-- 仓库根 `AGENTS.md` 由 [AGENTS 模板](AGENTS.template.md) 合并生成；子目录可再加一层，只写该目录差异。
-- `~/.codex/config.toml` 示例（审批与沙箱，字段以官方文档为准）：
+[AGENTS 模板](AGENTS.template.md)生成项目根目录的共用 `AGENTS.md`。除共用文件外，`init` 只为选中的客户端生成下表入口；已有文件请人工合并。入口不重复维护规则正文。
+
+| Agent | `--agents` 名称 | 入口与读取方式 |
+|---|---|---|
+| Codex | `codex` | 读取根 `AGENTS.md`，不另生成入口 |
+| Claude Code | `claude` | 根 `CLAUDE.md` 用 `@AGENTS.md` 导入共用规则 |
+| Cursor | `cursor` | `.cursor/rules/dev-workflow.mdc` 用 `alwaysApply: true` 提示读取根 `AGENTS.md` |
+| Gemini CLI | `gemini` | 根 `GEMINI.md` 用 `@./AGENTS.md` 导入共用规则 |
+| GitHub Copilot | `copilot` | `.github/copilot-instructions.md` 提示读取根 `AGENTS.md`；验证所用 IDE、CLI 或云端功能是否加载 |
+| OpenCode | `opencode` | 读取根 `AGENTS.md`，不另生成入口 |
+
+文件生成不等于实际加载。尤其是 Cursor 和 Copilot 中的路径提示，不是文件导入语法；验证是否读取了共用规则。其他客户端或不支持原生入口的版本，可通过[手动提示词](prompts.md)指定读取。Skills 的原生目录另见 [Skill 索引](skills/README.md)。
+
+## Codex：审批与沙箱示例
+
+`~/.codex/config.toml` 示例（审批与沙箱，字段以官方文档为准）：
 
 ```toml
 approval_policy = "on-request"
@@ -20,15 +34,9 @@ sandbox_mode = "workspace-write"
 
 意义：以当前版本实测审批/沙箱行为，并对照 L3/L4 的人工边界；该片段本身不能保证拦截或替代业务批准。
 
-## Claude Code：CLAUDE.md + permissions
+## Claude Code：权限示例
 
-- `CLAUDE.md` 只放一行引用，避免与 `AGENTS.md` 出现两份规则：
-
-```markdown
-读取 AGENTS.md，按其阅读顺序执行；规范以 docs/dev-workflow/ 为准。
-```
-
-- `.claude/settings.json` 的 deny 列表示例（拦住高危 Git 与卷删除）：
+`.claude/settings.json` 的 deny 列表示例（拦住高危 Git 与卷删除）：
 
 ```json
 {
@@ -47,20 +55,9 @@ sandbox_mode = "workspace-write"
 
 注意：deny 只做前缀匹配，`git -C repo push -f`、脚本包装等写法可能绕过；真正的保护仍需审批模式与最小权限凭据。
 
-## Cursor：.cursor/rules
+## Cursor：规则加载验证
 
-文件 `.cursor/rules/workflow.mdc`，设为固定加载：
-
-```markdown
----
-description: 个人开发工作流入口
-alwaysApply: true
----
-读取 AGENTS.md 与 docs/project.md；变更记录在 docs/changes/；
-规范见 docs/dev-workflow/docs/shared/；提交与推送按变更记录的授权包执行。
-```
-
-规则文件不能保证工具不执行终端或外部动作；实际执行能力与权限取决于当前版本及模式，执行仍按任务授权包确认。
+若项目已有规则或已原生加载 `AGENTS.md`，沿用现有入口即可，避免重复加载。否则按上表添加一条短规则，再验证 Cursor 确实读取了共用入口。规则文件不代替终端与外部动作的权限控制。
 
 ## MCP / 原生工具的上下文接入边界
 

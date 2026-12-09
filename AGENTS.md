@@ -11,10 +11,10 @@
 
 ## 事实边界
 
-- 本仓库没有业务代码；验证为 `python scripts/wf.py check` 与工具回归 `python -m unittest discover -s scripts -p 'test_*.py' -v`。工具测试不等于业务项目试跑。
-- 本仓库只维护工作流文档、模板和必要工具，不自动生成分发包或校验清单。
-- 没有远程仓库，因此不涉及推送、PR、代码评审与 CI。
-- 不维护版本号与 CHANGELOG：历史以 Git 提交为准，不新增 tag。
+- 本仓库没有业务代码。文档验证用 `python scripts/wf.py check`；Python 工具回归用 `python -m unittest discover -s scripts -p 'test_*.py' -v`；初始化 CLI 回归用 `npm test`。工具测试不等于业务项目试跑。
+- 本仓库只维护工作流文档、模板和必要工具。npm 素材范围见 `package.json` 的 `files`，不维护独立分发副本或校验清单。
+- 本地未配置 Git 远程，npm 包未发布；配置远程、推送或公开发布须另行授权。
+- `package.json` 保留 npm 所需的版本字段。历史以 Git 提交为准，不维护 CHANGELOG，不新增 tag。
 - 包内项目名、命令、验收结果均为模板内容，不代表已在任何业务项目中执行过。
 
 ## 执行规则

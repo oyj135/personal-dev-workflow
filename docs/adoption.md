@@ -1,17 +1,27 @@
 # 接入指南
 
-## 一、选择接入范围
+## 一、初始化或手动接入
 
-本包本身放在独立目录，不要求立即修改业务仓库。确定试跑项目后再复制：
+**命令初始化。** 当前未发布到 npm；在源码仓库目录用 Node.js 22+ 执行：
 
-| 模板包来源 | 目标项目位置 | 做法 |
+```bash
+node bin/dev-workflow.cjs init --target "../my-project" --agents "claude,cursor" --dry-run
+```
+
+`--target` 必须是已有目录，省略则使用当前目录。去掉 `--dry-run` 才会写入。发布后可在业务项目根目录运行 `npx personal-dev-workflow init`。省略 `--agents` 时，交互终端可多选；回车仅生成共用入口，输入 `q` 取消。非交互环境默认只生成共用入口，可用 `--agents` 指定工具（名称见 `init --help`），或显式选择 `all` / `none`。
+
+`init` 安装工作流素材，并生成根 `AGENTS.md`、`docs/project.md` 和所选的[工具入口](../adapters/tool-config.md#项目级入口)。预检发现目标已存在或下级父路径不是普通目录（包括符号链接和 Windows 联接点）时，整次停止，不写入。已有项目遇到冲突时手动合并。写入失败会尝试清理本次新增内容；强制中断后如有残留，先检查再重试。初始化不会启用 Skills、MCP、CI、调度或权限配置。
+
+**手动接入。** 无需 Node，或已有目录需要保留时，按表选取并人工比较：
+
+| 来源 | 目标项目位置 | 做法 |
 |---|---|---|
-| 整个模板包（保留内部目录结构） | docs/dev-workflow/ | 首次建议完整复制；已有同名目录时人工比较，不覆盖 |
-| adapters/AGENTS.template.md 的适配后内容 | 项目根目录 AGENTS.md | 先填值，再合并；已有规则文件时不得整份覆盖 |
-| 按需使用的模板内容 | docs/project.md、docs/changes/ 等 | 复制后填写；正文中指向原模板包的链接需调整 |
-| adapters/skills/ 下选用的 Skill 目录 | 可选：业务项目 .agents/skills/ | 仅明确接入 Codex 时复制，重名先比较；其他工具手动读取或按自身机制适配 |
+| 工作流的 `README.md`、`docs/`、`templates/`、`adapters/`、`scripts/wf.py` | `docs/dev-workflow/` | 保留内部层级；不复制源码仓库的根 `AGENTS.md`、Git 元数据或测试，不替换业务 README |
+| `adapters/AGENTS.template.md` | 项目根目录 `AGENTS.md` | 按项目填写；已有规则则合并，不覆盖 |
+| `templates/project.md` | `docs/project.md` | 按事实填写；已有档案则复用 |
+| [工具入口示例](../adapters/tool-config.md#项目级入口) | 各 Agent 的项目规则路径 | 按需添加短引用，不复制共用规则正文 |
 
-**链接适配：** 整包复制后，包内 README、docs/、templates/、adapters/、scripts/ 继续保持同级关系，原有相对链接不变。例如共享规范位于 `docs/dev-workflow/docs/shared/`。不要把本包 README 替换业务 README。若日后裁剪或重新布局，要同步修正链接。根目录 AGENTS.md 则使用模板中标注的目标项目路径。
+`templates/` 是按需取用的素材，不是每次都要填写的业务记录；保留它可维持规范的相对链接和 `new-change` 功能。已有 issue、PRD 或发布系统可继续使用。若裁剪布局或手工取用带相对链接的模板，须同步修正链接。
 
 目标项目推荐结构：
 
@@ -22,7 +32,7 @@ docs/
   dev-workflow/       # 方法和模板，不放每次运行的海量输出
   project.md          # 当前事实：技术栈、命令、边界
   project-map.md      # 老项目摸底；新项目可随开发补充
-  changes/CHG-001.md  # 每个变更一份，编号由项目自行连续分配
+  changes/CHG-001.md  # 需要书面记录时创建，编号由项目自行分配
   decisions/         # 仅重要 ADR
   releases/          # 发布记录，按 tag 或版本命名
   tasks/             # 可选独立任务卡；小任务留在 CHG 内
@@ -45,7 +55,7 @@ python docs/dev-workflow/scripts/wf.py new-change --title "本次真实目标" -
 
 ## 二、填写事实而非猜命令
 
-从 [项目档案模板](../templates/project.md) 建立 `docs/project.md`，确认语言、版本、依赖锁文件、运行方式、测试、构建、配置、端口和发布入口。
+填写 `docs/project.md`；手动接入且尚无档案时，用[项目档案模板](../templates/project.md)创建。确认语言、版本、依赖锁文件、运行方式、测试、构建、配置、端口和发布入口。
 
 - 模板中的 `待填写` 不得留在可执行入口中。没有对应能力就填“暂无/不适用 + 原因 + 替代检查”。
 - Spring Boot / Maven 示例不能直接用于 Typecho；也不能因为熟悉 Redis 就让每个项目都引入 Redis。

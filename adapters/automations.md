@@ -2,7 +2,7 @@
 
 这些是复制给调度器的素材，**没有创建定时任务**。先按[自动化规范](../docs/shared/automation.md)批准一份运行契约，再手动试跑。提示词内路径均相对于业务项目根，已有位置按项目档案映射。
 
-Codex 适配时先从 [Skill 素材](skills/README.md)选择接入，确认客户端能识别对应 Skill；提示词中的 `$wf-…` 用于显式选择。其他工具改为要求读取对应 SKILL.md，不假定同一语法或发现路径通用。当前客户端识别与定时执行均未验证。
+下方提示词用文件路径显式读取 Skill，不依赖特定客户端语法。若已验证原生发现，也可改用[客户端对应的调用方式](skills/README.md)。客户端识别与定时执行仍须在目标环境验证。
 
 ## 公共前置段（每项提示词都需带入）
 
@@ -22,7 +22,7 @@ Codex 适配时先从 [Skill 素材](skills/README.md)选择接入，确认客�
 **建议频率：** 每天 09:00，使用契约明确的时区；没有稳定项目验证命令时先不开。
 
 ```text
-$wf-test-triage
+读取 docs/dev-workflow/adapters/skills/wf-test-triage/SKILL.md。
 按公共前置段执行节点06。
 依据基线与指定窗口内的相关变更，运行项目档案中适用的测试、构建和配置验证。
 基线/检查命令不可用时明确未运行；检查缓存/依赖不得写生产。
@@ -35,7 +35,7 @@ $wf-test-triage
 **建议频率：** 每天 10:00；必须先有批准的脱敏只读日志入口，不能为此默认安装生产访问工具。
 
 ```text
-$wf-log-triage
+读取 docs/dev-workflow/adapters/skills/wf-log-triage/SKILL.md。
 按公共前置段执行节点09。
 只分析契约批准的最近24小时或指定窗口日志与健康信号，比较适用历史基线。
 检查本项目真实存在的错误、超时、认证失败、重启与资源异常，不套用别的技术栈。
@@ -48,7 +48,7 @@ $wf-log-triage
 **建议频率：** 每周五 18:00；控制候选数量和审阅成本，无新发现只留最小摘要。
 
 ```text
-$wf-postmortem
+读取 docs/dev-workflow/adapters/skills/wf-postmortem/SKILL.md。
 按公共前置段执行节点10的技术债模式。
 扫描相关TODO/FIXME、变更缺测、文档/配置漂移、阻塞过久任务和未解决风险。
 每项必须有实际位置/提交/报告证据，区分已知问题、重复项和待核实建议。
@@ -62,7 +62,7 @@ $wf-postmortem
 **建议频率：** 每周日 21:00；有发布/事故时可手动补一次，按窗口去重。
 
 ```text
-$wf-postmortem
+读取 docs/dev-workflow/adapters/skills/wf-postmortem/SKILL.md。
 按公共前置段执行节点10的周期复盘模式。
 基于本周期真实提交、已验收/已发布CHG、任务及Inbox证据生成复盘。
 区分交付、实现完成但未验收、失败、未验证和剩余风险；不编造效果指标。

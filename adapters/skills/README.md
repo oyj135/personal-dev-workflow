@@ -19,25 +19,34 @@
 
 每个目录仅含 `SKILL.md`；按编号定位规范中的节点，不从此表推导额外流程或授权。
 
-## 显式接入：仅 Codex 目录适配
+## 手动使用或接入原生 Skills
 
-OpenAI 官方文档说明了仓库级 `.agents/skills`、`SKILL.md` 以及 `$` 显式选择方式。[2] 这里只据此准备目录素材；当前目标客户端的具体版本与发现结果仍需实测。
+`init` 只生成[项目规则入口](../tool-config.md#项目级入口)，不安装原生 Skills。通用方式是让 AI 读取项目规则、`docs/project.md` 和指定的 `docs/dev-workflow/adapters/skills/<name>/SKILL.md`，一次只选当前所需的节点。
 
-1. 先阅读业务项目现有规则与 `docs/project.md`，确认整包已接入业务项目的 `docs/dev-workflow`，并完成产物路径映射；不得强建第二套目录。
-2. 从本包 `adapters/skills/` 选择需要的目录，逐一检查业务项目根 `.agents/skills/<name>/` 是否重名；目标存在时停止并报告差异，不覆盖。
-3. 经用户明确选择后，才把选中的完整目录复制到业务项目根 `.agents/skills/`。这是显式接入动作，不向本素材包的 `.agents` 安装，也不修改用户全局配置。
-4. 在目标 Codex 客户端验证所选 Skill 是否被发现，确认实际读取的文件位置；接着做一次只读试跑，核对其读取业务规则、项目档案与所选节点，且不改代码、不执行外部动作。
-5. 记录客户端发现结果、实际读取来源与只读试跑证据；未执行或无法确认的项目写“未验证”，不能宣称已经安装可用。
+如果希望客户端原生发现，可参考下表。路径相对**业务项目根目录**，表中只列一条项目级路径；原生发现与调用仍须在所用客户端版本实测。
 
-这只是 Codex 的目录适配素材，不承诺其他工具通用自动发现。其他工具可以手动读取所需目录内的 `SKILL.md`，再按目标工具自己的机制验证；这里不安装或更改其他工具配置。复制与发现也不会自动执行任务、巡检、部署或建立安全隔离。
+| Agent | 项目级目录 | 如何核对 |
+|---|---|---|
+| Codex | `.agents/skills/<name>/SKILL.md` | 在 Codex 中用 `$` 查找所选 Skill [2] |
+| Claude Code | `.claude/skills/<name>/SKILL.md` | 检查 `/` 菜单是否出现对应命令 [3] |
+| Cursor | 先使用上方手动方式 | 如要启用原生发现，按所用版本确认目录并试跑 |
+| Gemini CLI | `.gemini/skills/<name>/SKILL.md` | 用 `/skills list` 核对 [4] |
+| GitHub Copilot | `.github/skills/<name>/SKILL.md` | 所用 IDE、CLI 或云端功能须支持 Agent Skills [5] |
+| OpenCode | `.opencode/skills/<name>/SKILL.md` | 核对该 Skill 是否可由 `skill` 工具加载 [6] |
+
+选定客户端和 Skill 后，先检查目标目录是否重名，只复制需要的完整目录；冲突时比较，不覆盖，也不改全局配置。用只读任务核对实际加载路径、项目规则和所选节点；将客户端版本与试跑证据写入项目档案，未实测就写“未验证”。
 
 ## 使用边界
 
 - 每个 Skill 都回到业务项目现有规则、`docs/project.md` 和整包规范；只按需选入口，不要求每次创建全部文档或跑遍十节点。
 - 小改动可以仅用 CHG 任务表，不强制创建任务卡；实现不自挑 backlog，测试通过仅待验收，不等于已验收或已发布。
 - 草稿节点不改源码；巡检只读代码，仅能写批准的报告目录，失败不自主修复；生产 L4 动作只能由人工执行。
-- 当前交付仅有素材文件。目标客户端发现与业务项目只读试跑：**未验证**；不存在本次真实测试、验收或部署结果。
+- 本包仅提供 Skill 素材。目标客户端的原生发现与业务项目的只读试跑均**未验证**。
 
 ## Sources
 
-[2] https://developers.openai.com/codex/skills — OpenAI：Agent Skills
+- [2] https://learn.chatgpt.com/docs/build-skills — Codex：Agent Skills
+- [3] https://code.claude.com/docs/en/skills — Claude Code：Agent Skills
+- [4] https://geminicli.com/docs/cli/skills/ — Gemini CLI：Agent Skills
+- [5] https://docs.github.com/en/copilot/concepts/agents/about-agent-skills — GitHub Copilot：Agent Skills
+- [6] https://opencode.ai/docs/skills/ — OpenCode：Agent Skills

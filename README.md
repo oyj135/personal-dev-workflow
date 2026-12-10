@@ -8,12 +8,12 @@
 
 ### 命令初始化
 
-需要 Node.js 22 或更高版本。当前 npm 包尚未发布，请在本仓库源码根目录运行 CLI。`--target` 必须指向已经存在的项目目录；先用 `--dry-run` 预览，确认后去掉该参数执行写入。
+需要 Node.js 22 或更高版本。npm 包已发布，可直接通过 `npx` 运行，无需克隆本仓库。`--target` 必须指向已经存在的项目目录；先用 `--dry-run` 预览，确认后去掉该参数执行写入。
 
 ```bash
-# 将路径替换为你已有的项目目录
-node bin/dev-workflow.cjs init new-project --target "../my-project" --agents codex --dry-run
-node bin/dev-workflow.cjs init existing-project --target "../my-existing-project" --agents codex --dry-run
+# 将路径替换为已存在的项目目录；路径相对于当前目录
+npx personal-dev-workflow init new-project --target "../my-project" --agents codex --dry-run
+npx personal-dev-workflow init existing-project --target "../my-existing-project" --agents codex --dry-run
 ```
 
 选择 `new-project` 或 `existing-project` 其中一种。`--agents` 可选：支持 `codex`、`claude`、`cursor`、`gemini`、`copilot`、`opencode`，也可用 `all` 或 `none`。交互终端可以省略模式和 Agent 选择；非交互环境必须指定模式。确认预览后，使用同一命令并移除 `--dry-run`。

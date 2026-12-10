@@ -118,14 +118,20 @@ npm test
 
 ## 仓库结构
 
-| 路径 | 内容 |
-|---|---|
-| `docs/shared/` | 迭代、质量、Git、风险、发布和自动化规范 |
-| `docs/workflows/` | 新项目与已有项目的启动流程 |
-| `templates/` | 按需使用的项目档案、变更、任务、发布等模板 |
-| `adapters/` | AI 工具入口、提示词、Skills 与自动化适配素材 |
-| `bin/` | Node.js 项目初始化 CLI |
-| `scripts/` | Python 文档检查与变更记录工具 |
-| `tests/` | 初始化 CLI 测试 |
+```text
+personal-dev-workflow/
+├── adapters/              # AI 工具入口、提示词、Skills 与自动化适配素材
+│   ├── skills/
+│   └── tool-config.md
+├── bin/
+│   └── dev-workflow.cjs    # Node.js 项目初始化 CLI
+├── docs/
+│   ├── adoption.md        # 接入指南
+│   ├── shared/            # 迭代、质量、Git、风险、发布和自动化规范
+│   └── workflows/         # 新项目与已有项目的启动流程
+├── scripts/               # Python 文档检查与变更记录工具
+├── templates/             # 按需使用的项目档案、变更、任务、发布等模板
+└── tests/                 # 初始化 CLI 测试
+```
 
 根目录 [AGENTS.md](AGENTS.md) 只约束本模板仓库；接入业务项目时使用[业务项目入口模板](adapters/AGENTS.template.md)。本项目采用 [MIT 许可证](LICENSE)。

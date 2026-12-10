@@ -12,7 +12,15 @@ const { main } = require('../bin/dev-workflow.cjs');
 
 const source = path.join(__dirname, '..');
 const cli = path.join(source, 'bin', 'dev-workflow.cjs');
-const bundle = 'docs/dev-workflow';
+const bundle = 'docs';
+
+function targetPath(relative) {
+  if (relative === 'README.md') return undefined;
+  if (relative.startsWith('templates/')) return `docs/templates/${relative.slice('templates/'.length)}`;
+  if (relative.startsWith('adapters/')) return `docs/adapters/${relative.slice('adapters/'.length)}`;
+  if (relative.startsWith('scripts/')) return `docs/scripts/${relative.slice('scripts/'.length)}`;
+  return relative;
+}
 
 function tempProject(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dev-workflow-测试 '));
@@ -32,50 +40,114 @@ function read(root, relative) {
   return fs.readFileSync(path.join(root, relative), 'utf8');
 }
 
-function interactive(root, inputText) {
+function interactive(root, inputText, args = []) {
   const input = new PassThrough();
   const output = new PassThrough();
   input.isTTY = true;
   output.isTTY = true;
   let transcript = '';
   output.setEncoding('utf8').on('data', (chunk) => { transcript += chunk; });
-  const result = main(['init', '--target', root], { input, output });
-  input.end(inputText);
+  const result = main(['init', ...args, '--target', root], { input, output });
+  let index = 0;
+  const sendNext = () => {
+    const newline = inputText.indexOf('\n', index);
+    if (newline === -1) {
+      if (index < inputText.length) input.write(inputText.slice(index));
+      input.end();
+      return;
+    }
+    input.write(inputText.slice(index, newline + 1));
+    index = newline + 1;
+    setImmediate(sendNext);
+  };
+  setImmediate(sendNext);
   return result.then((code) => ({ code, transcript }));
 }
 
-test('非交互默认只生成通用规则、项目档案和白名单素材', (t) => {
+function installedFiles(root) {
+  return fs.readdirSync(path.join(root, bundle), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+    .sort();
+}
+
+function expectedBundleFiles(mode) {
+  const omitted = mode === 'new-project'
+    ? ['docs/workflows/existing-project.md', 'templates/project-map.md']
+    : ['docs/workflows/new-project.md', 'templates/project-brief.md'];
+  return bundleFiles.map(targetPath).filter((relative) => relative && !omitted.map(targetPath).includes(relative)).sort();
+}
+
+function assertLocalLinksResolve(root) {
+  for (const relative of installedFiles(root).filter((file) => file.endsWith('.md'))) {
+    const content = read(root, relative);
+    for (const [, target] of content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+      if (/^(https?:|mailto:|#|tel:)/.test(target)) continue;
+      const local = target.split('#', 1)[0];
+      assert.ok(fs.existsSync(path.resolve(root, path.dirname(relative), local)), `${relative} -> ${target}`);
+    }
+  }
+}
+
+test('非交互缺少模式时失败且不写入', (t) => {
   const root = tempProject(t);
   fs.writeFileSync(path.join(root, 'README.md'), '项目自己的 README');
   const result = run(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /init new-project.*init existing-project/);
+  assert.deepEqual(fs.readdirSync(root), ['README.md']);
+});
+
+test('新项目模式仅分发新项目工作流和模板，不自动生成档案', (t) => {
+  const root = tempProject(t);
+  fs.writeFileSync(path.join(root, 'README.md'), '项目自己的 README');
+  const result = run(root, 'new-project');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /仅共用入口/);
-  assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'README.md', 'docs']);
-  assert.deepEqual(fs.readdirSync(path.join(root, 'docs')).sort(), ['dev-workflow', 'project.md']);
+  assert.match(result.stdout, /新项目/);
   assert.equal(read(root, 'README.md'), '项目自己的 README');
-  assert.equal(read(root, 'AGENTS.md'), read(source, 'adapters/AGENTS.template.md'));
-  assert.equal(read(root, 'docs/project.md'), read(source, 'templates/project.md'));
-  const bundleRoot = path.join(root, bundle);
-  const installed = fs.readdirSync(bundleRoot, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => path.relative(bundleRoot, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
-  assert.deepEqual(installed.sort(), [...bundleFiles].sort());
-  assert.equal(fs.existsSync(path.join(bundleRoot, 'AGENTS.md')), false);
+  assert.match(read(root, 'AGENTS.md'), /docs\/workflows\/new-project\.md/);
+  assert.doesNotMatch(read(root, 'AGENTS.md'), /existing-project\.md/);
+  assert.equal(fs.existsSync(path.join(root, 'docs/project.md')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/project-map.md')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/dev-workflow')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/README.md')), false);
+  assert.equal(read(root, 'docs/templates/README.md').includes('[项目地图](project-map.md)'), false);
+  assert.deepEqual(installedFiles(root), expectedBundleFiles('new-project'));
+  assertLocalLinksResolve(root);
+  assert.equal(fs.existsSync(path.join(root, 'docs/adapters/AGENTS.md')), false);
+});
+
+test('已有项目模式仅分发已有项目工作流和摸底模板，不自动生成档案', (t) => {
+  const root = tempProject(t);
+  fs.writeFileSync(path.join(root, 'src.js'), 'existing project');
+  const result = run(root, 'existing-project');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /已有项目/);
+  assert.match(read(root, 'AGENTS.md'), /docs\/workflows\/existing-project\.md/);
+  assert.doesNotMatch(read(root, 'AGENTS.md'), /new-project\.md/);
+  assert.equal(fs.existsSync(path.join(root, 'docs/project.md')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/project-map.md')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/dev-workflow')), false);
+  assert.equal(read(root, 'docs/templates/README.md').includes('[项目地图](project-map.md)'), true);
+  assert.equal(read(root, 'docs/templates/README.md').includes('[立项简报](project-brief.md)'), false);
+  assert.deepEqual(installedFiles(root), expectedBundleFiles('existing-project'));
+  assertLocalLinksResolve(root);
 });
 
 test('显式选择只生成所需的入口，目标可在调用目录之外', (t) => {
   const cwd = tempProject(t);
   const target = tempProject(t);
-  const result = run(cwd, '--target', target, '--agents', 'claude,codex,opencode,claude');
+  const result = run(cwd, 'existing-project', '--target', target, '--agents', 'claude,codex,opencode,claude');
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(fs.readdirSync(cwd), []);
   assert.deepEqual(fs.readdirSync(target).sort(), ['AGENTS.md', 'CLAUDE.md', 'docs']);
   assert.equal(read(target, 'CLAUDE.md'), '@AGENTS.md\n');
+  assert.equal(fs.existsSync(path.join(target, 'README.md')), false);
 });
 
 test('all 覆盖六种 Agent 的入口，不启用其他工具配置', (t) => {
   const root = tempProject(t);
-  const result = run(root, '--agents', 'all');
+  const result = run(root, 'new-project', '--agents', 'all');
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot、OpenCode/);
   assert.equal(read(root, 'CLAUDE.md'), '@AGENTS.md\n');
@@ -87,38 +159,44 @@ test('all 覆盖六种 Agent 的入口，不启用其他工具配置', (t) => {
   assert.deepEqual(fs.readdirSync(path.join(root, '.cursor')), ['rules']);
 });
 
-test('交互菜单可重选、去重和多选', async (t) => {
+test('交互模式选择后可重选 Agent、去重并多选', async (t) => {
   const root = tempProject(t);
-  const { code, transcript } = await interactive(root, '9\n2,4,2\n');
+  const { code, transcript } = await interactive(root, '2\n9\n2,4,2\n');
   assert.equal(code, 0);
+  assert.match(transcript, /1\. 新项目/);
+  assert.match(transcript, /2\. 已有项目/);
   assert.match(transcript, /1\. Codex/);
   assert.match(transcript, /6\. OpenCode/);
   assert.match(transcript, /请输入菜单中的编号/);
-  assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'docs']);
+  assert.match(read(root, 'AGENTS.md'), /existing-project\.md/);
+  assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'GEMINI.md', 'CLAUDE.md', 'docs'].sort());
 });
 
-test('交互回车只生成共用入口，取消和 EOF 不落盘', async (t) => {
-  const common = tempProject(t);
-  assert.equal((await interactive(common, '\n')).code, 0);
-  assert.deepEqual(fs.readdirSync(common).sort(), ['AGENTS.md', 'docs']);
-  for (const input of ['q\n', '']) {
+test('交互模式回车/无效选择可重试，取消和 EOF 不落盘', async (t) => {
+  for (const [input, expectedCode] of [['1\n\n', 0], ['x\nq\n', 130], ['', 130]]) {
     const root = tempProject(t);
     const { code, transcript } = await interactive(root, input);
-    assert.equal(code, 130);
-    assert.match(transcript, /已取消初始化/);
-    assert.deepEqual(fs.readdirSync(root), []);
+    assert.equal(code, expectedCode);
+    if (expectedCode === 130) {
+      assert.match(transcript, /已取消初始化/);
+      assert.deepEqual(fs.readdirSync(root), []);
+    } else {
+      assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'docs']);
+      assert.match(read(root, 'AGENTS.md'), /new-project\.md/);
+    }
   }
 });
 
 test('dry-run 显示选中的路径但不写入；也执行冲突检查', (t) => {
   const root = tempProject(t);
-  const result = run(root, '--agents', 'cursor', '--dry-run');
+  const result = run(root, 'existing-project', '--agents', 'cursor', '--dry-run');
   assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /docs\//);
   assert.match(result.stdout, /\.cursor\/rules\/dev-workflow\.mdc/);
   assert.match(result.stdout, /未写入/);
   assert.deepEqual(fs.readdirSync(root), []);
   fs.writeFileSync(path.join(root, 'AGENTS.md'), '已有规则');
-  const conflict = run(root, '--agents', 'cursor', '--dry-run');
+  const conflict = run(root, 'existing-project', '--agents', 'cursor', '--dry-run');
   assert.equal(conflict.status, 1);
   assert.match(conflict.stderr, /AGENTS\.md/);
   assert.deepEqual(fs.readdirSync(root), ['AGENTS.md']);
@@ -127,8 +205,8 @@ test('dry-run 显示选中的路径但不写入；也执行冲突检查', (t) =>
 test('无效参数和不存在的目标目录不写入', (t) => {
   const root = tempProject(t);
   for (const args of [
-    ['--agents', 'constructor'], ['--agents', 'claude,,cursor'], ['--unknown'],
-    ['--target', ''], ['--target', '不存在'],
+    ['new-project', '--agents', 'constructor'], ['new-project', '--agents', 'claude,,cursor'], ['new-project', '--unknown'],
+    ['new-project', '--target', ''], ['existing-project', '--target', '不存在'], ['unrecognized-mode'],
   ]) {
     assert.equal(run(root, ...args).status, 1, args.join(' '));
     assert.deepEqual(fs.readdirSync(root), []);
@@ -137,12 +215,12 @@ test('无效参数和不存在的目标目录不写入', (t) => {
 
 test('重跑时完整报告已存在的目标，保留项目定制', (t) => {
   const root = tempProject(t);
-  const first = run(root, '--agents', 'none');
+  const first = run(root, 'new-project', '--agents', 'none');
   assert.equal(first.status, 0, first.stderr);
   fs.writeFileSync(path.join(root, 'AGENTS.md'), '本地定制');
-  const result = run(root, '--agents', 'all');
+  const result = run(root, 'new-project', '--agents', 'all');
   assert.equal(result.status, 1);
-  for (const relative of [bundle, 'AGENTS.md', 'docs/project.md']) {
+  for (const relative of [bundle, 'AGENTS.md']) {
     assert.ok(result.stderr.includes(relative), result.stderr);
   }
   assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'docs']);
@@ -153,7 +231,7 @@ test('仅所选 Agent 的入口冲突也会在任何写入前停止', (t) => {
   const root = tempProject(t);
   fs.mkdirSync(path.join(root, '.github'));
   fs.writeFileSync(path.join(root, '.github', 'copilot-instructions.md'), '现有 Copilot 规则');
-  const result = run(root, '--agents', 'all');
+  const result = run(root, 'existing-project', '--agents', 'all');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /\.github\/copilot-instructions\.md/);
   assert.deepEqual(fs.readdirSync(root), ['.github']);
@@ -165,12 +243,46 @@ test('拒绝非目录父路径及目录链接，不写到项目以外', (t) => {
   const outside = tempProject(t);
   fs.writeFileSync(path.join(root, '.github'), '不是目录');
   fs.symlinkSync(outside, path.join(root, 'docs'), 'junction');
-  const result = run(root, '--agents', 'copilot');
+  const result = run(root, 'new-project', '--agents', 'copilot');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /\n  docs\n/);
   assert.match(result.stderr, /\n  \.github\n/);
   assert.deepEqual(fs.readdirSync(root).sort(), ['.github', 'docs']);
   assert.deepEqual(fs.readdirSync(outside), []);
+});
+
+test('复用已有 docs 目录并保留 README、无关文件和旧版布局', (t) => {
+  const root = tempProject(t);
+  fs.writeFileSync(path.join(root, 'README.md'), '项目 README');
+  fs.mkdirSync(path.join(root, 'docs', 'shared'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'docs', 'shared', 'notes.md'), '已有说明');
+  fs.mkdirSync(path.join(root, 'docs', 'dev-workflow'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'docs', 'dev-workflow', 'legacy.md'), '旧版内容');
+
+  const result = run(root, 'existing-project', '--agents', 'none');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(read(root, 'README.md'), '项目 README');
+  assert.equal(read(root, 'docs/shared/notes.md'), '已有说明');
+  assert.equal(read(root, 'docs/dev-workflow/legacy.md'), '旧版内容');
+  assert.equal(fs.existsSync(path.join(root, 'docs/adoption.md')), true);
+  assert.equal(fs.existsSync(path.join(root, 'docs/scripts/wf.py')), true);
+  assert.equal(fs.existsSync(path.join(root, 'docs/README.md')), false);
+});
+
+test('任何已存在的素材目标冲突均在写入前报告', (t) => {
+  const root = tempProject(t);
+  fs.mkdirSync(path.join(root, 'docs', 'shared'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'docs', 'workflows'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'docs', 'shared', 'quality.md'), '已有规范');
+  fs.mkdirSync(path.join(root, 'docs', 'workflows', 'existing-project.md'));
+
+  const result = run(root, 'existing-project', '--agents', 'none');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /docs\/shared\/quality\.md/);
+  assert.match(result.stderr, /docs\/workflows\/existing-project\.md/);
+  assert.equal(read(root, 'docs/shared/quality.md'), '已有规范');
+  assert.deepEqual(fs.readdirSync(root).sort(), ['docs']);
+  assert.deepEqual(fs.readdirSync(path.join(root, 'docs')).sort(), ['shared', 'workflows']);
 });
 
 test('中途写入失败时回收本次文件和空目录，保留既有内容', async (t) => {
@@ -186,7 +298,7 @@ test('中途写入失败时回收本次文件和空目录，保留既有内容',
     }
     write(fd, buffer);
   });
-  await assert.rejects(main(['init', '--target', root, '--agents', 'all']), /模拟部分写入失败\n本次新增的内容已清理/);
+  await assert.rejects(main(['init', 'existing-project', '--target', root, '--agents', 'all']), /模拟部分写入失败\n本次新增的内容已清理/);
   assert.deepEqual(fs.readdirSync(root), ['docs']);
   assert.deepEqual(fs.readdirSync(path.join(root, 'docs')), ['notes.md']);
   assert.equal(read(root, 'docs/notes.md'), '不要删除');

@@ -4,13 +4,14 @@
 
 ## 初始化工作流
 
-需要 Node.js 22+。从本源码目录可用本地命令初始化一个已存在的项目目录：
+需要 Node.js 22+。显式选择项目类型，从本源码目录初始化：
 
 ```bash
-node bin/dev-workflow.cjs init --target "../my-project"
+node bin/dev-workflow.cjs init new-project --target "../my-project"
+node bin/dev-workflow.cjs init existing-project --target "../my-existing-project"
 ```
 
-也可在目标项目根目录运行 `npx personal-dev-workflow init`。交互终端可选择 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot 或 OpenCode，生成共用规则和所需入口。`init` 不覆盖现有文件；预览、参数和手动接入见[接入指南](docs/adoption.md)。
+也可在目标项目根目录运行 `npx personal-dev-workflow init new-project` 或 `npx personal-dev-workflow init existing-project`。交互终端省略类型时会先询问项目类型，再可选择 Codex、Claude Code、Cursor、Gemini CLI、GitHub Copilot 或 OpenCode；非交互环境必须显式指定类型。每次仅分发对应的启动工作流与专属模板；项目档案按需创建。`init` 不覆盖现有文件；预览、参数和手动接入见[接入指南](docs/adoption.md)。
 
 ## 从哪里开始
 
@@ -21,11 +22,11 @@ node bin/dev-workflow.cjs init --target "../my-project"
 - **开始一次具体改动** → [日常迭代流程](docs/shared/change-cycle.md)。
 - **换 AI 工具 / 中断后续做** → [AI 协作与交接](docs/shared/ai-collaboration.md)。
 
-两条工作流独立描述启动步骤，共用迭代、质量和发布规则，避免复制维护同一规范。新项目首版交付后转入老项目流程；同一老项目不必每次全仓库摸底，只补充本次相关变化。
+两条工作流独立描述启动步骤，共用迭代、质量和发布规则，避免复制维护同一规范。初始化只分发所选模式的启动文档及专属模板；新项目首版交付后可转入已有项目维护流程，需重新接入相应文档。同一老项目不必每次全仓库摸底，只补充本次相关变化；旧工作流文档仅在明确需要迁移时才整理。
 
 ## 最小使用路径
 
-1. 阅读接入指南，建立项目档案，填写真实运行和验证命令。
+1. 阅读接入指南；按需建立项目档案，并填写真实运行和验证命令。
 2. 按新/老项目入口完成启动或摸底，不强行补齐所有历史文档。
 3. 按[日常迭代规则](docs/shared/change-cycle.md#微小改动可免-chg)选择记录方式：符合条件的微小改动不建 CHG；其他改动建立轻量或完整变更记录。
 4. 以 **L0–L4** 判断实际动作风险，按所选路径明确权限；AI 在批准范围内实现并验证，本人检查实际 diff 和验收结果。生产高风险动作仅人工执行。
@@ -46,7 +47,7 @@ node bin/dev-workflow.cjs init --target "../my-project"
 
 ## 自检与变更记录
 
-初始化之后，文档自检和生成 CHG 仍使用 Python 3.9+ 标准库工具。以下是源码仓库命令；在业务项目根目录运行时，脚本路径为 `docs/dev-workflow/scripts/wf.py`（单测仅在源码仓库运行）：
+初始化之后，文档自检和生成 CHG 仍使用 Python 3.9+ 标准库工具。以下是源码仓库命令；在业务项目根目录运行时，脚本路径为 `docs/scripts/wf.py`（单测仅在源码仓库运行）：
 
 ```bash
 python scripts/wf.py check        # 链接、占位符、模板与 Skill front matter
@@ -115,6 +116,6 @@ personal-dev-workflow/
 
 ## 边界
 
-这是带初始化工具的文档模板包，不是编排引擎。`init` 落盘规则和模板，不运行项目任务，也不启用 Skills、MCP、定时任务或 CI。各 Agent 能否实际加载入口，须按接入指南核验。
+这是带初始化工具的文档模板包，不是编排引擎。`init` 落盘所选模式的规则和模板，不自动创建项目档案或摸底记录，也不运行项目任务或启用 Skills、MCP、定时任务或 CI。各 Agent 能否实际加载入口，须按接入指南核验。
 
 模板中的项目名、需求和命令是填空示例，不代表已读取你的仓库，也不是实际测试或部署结果。真实项目试跑与服务器验证尚未完成。源码仓库采用 MIT 许可证，见根目录 `LICENSE`；所引用的第三方材料仍须遵守各自的授权。

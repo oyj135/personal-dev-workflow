@@ -7,9 +7,9 @@ description: "需要按批准的测试范围只读巡检、归类失败并形成
 
 ## 先读与定位
 - 读取业务项目现有规则及 `docs/project.md`，沿用既有命令、目录与授权边界。
-- 按 `docs/dev-workflow/docs/shared/pipeline.md` 中标题编号 06 的节点执行；本文只是薄入口，不替代唯一编排规范。
-- 必须读取 `docs/dev-workflow/docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/dev-workflow/docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
-- 业务项目中的本包位于 `docs/dev-workflow`；下列产物路径均相对业务项目根，以 `docs/project.md` 映射为准，不另建第二份。
+- 按 `docs/shared/pipeline.md` 中标题编号 06 的节点执行；本文只是薄入口，不替代唯一编排规范。
+- 必须读取 `docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
+- 本 Skill 是 `docs/adapters/skills/` 下的薄入口；按 `docs/project.md` 映射业务产物路径，不另建第二份。
 
 ## 输入、执行与输出
 - 输入：指定 CHG/任务，或批准运行契约中的目标提交/工作区、测试范围、真实命令、隔离环境与基线；周期巡检不强求存在 CHG。

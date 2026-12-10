@@ -7,12 +7,12 @@ description: "用户指定实施任务时使用；普通任务须真实批准且
 
 ## 先读与定位
 - 读取业务项目现有规则及 `docs/project.md`，沿用既有命令、目录与授权边界。
-- 按 `docs/dev-workflow/docs/shared/pipeline.md` 中标题编号 05 的节点执行；本文只是薄入口，不替代唯一编排规范。
-- 必须读取 `docs/dev-workflow/docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/dev-workflow/docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
-- 业务项目中的本包位于 `docs/dev-workflow`；下列产物路径均相对业务项目根，以 `docs/project.md` 映射为准，不另建第二份。
+- 按 `docs/shared/pipeline.md` 中标题编号 05 的节点执行；本文只是薄入口，不替代唯一编排规范。
+- 必须读取 `docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
+- 本 Skill 是 `docs/adapters/skills/` 下的薄入口；按 `docs/project.md` 映射业务产物路径，不另建第二份。
 
 ## 输入、执行与输出
-- 输入：用户明确指定的任务及授权范围；使用 CHG 路径时核对任务行、规范允许执行的 `status` 和可追溯人工批准。任务符合 `docs/dev-workflow/docs/shared/change-cycle.md` 的微小改动条件时，无需 CHG。
+- 输入：用户明确指定的任务及授权范围；使用 CHG 路径时核对任务行、规范允许执行的 `status` 和可追溯人工批准。任务符合 `docs/shared/change-cycle.md` 的微小改动条件时，无需 CHG。
 - 执行：只实施该任务；先核对工作区和环境，再在批准范围内修改并运行获准的隔离验证。
 - 输出：使用 CHG 路径时，输出实际 diff、命令与结果证据并回写任务或 `docs/changes/CHG-xxx.md`；免 CHG 的微小改动在回复中列出已完成项、修改文件路径及简要说明、验证结果。必要报告放批准的 `docs/reports/`。
 - 停止条件：任务未指定、CHG 状态不可执行、所需批准缺失、工作区冲突或需扩大范围时停止并报告，不自挑 backlog；微小改动任一条件不再满足、验证受阻或需要交接时，转入轻量/完整 CHG 后再继续；验证失败可在原批准边界内定位修复，不隐藏失败或扩大权限。

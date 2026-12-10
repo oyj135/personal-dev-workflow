@@ -7,9 +7,9 @@ description: "一次变更、发布或故障已有实际结果，需要形成复
 
 ## 先读与定位
 - 读取业务项目现有规则及 `docs/project.md`，沿用既有命令、目录与授权边界。
-- 按 `docs/dev-workflow/docs/shared/pipeline.md` 中标题编号 10 的节点执行；本文只是薄入口，不替代唯一编排规范。
-- 必须读取 `docs/dev-workflow/docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/dev-workflow/docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
-- 业务项目中的本包位于 `docs/dev-workflow`；下列产物路径均相对业务项目根，以 `docs/project.md` 映射为准，不另建第二份。
+- 按 `docs/shared/pipeline.md` 中标题编号 10 的节点执行；本文只是薄入口，不替代唯一编排规范。
+- 必须读取 `docs/shared/risk-and-permissions.md`；仅当任务涉及定时/事件触发或使用自动化运行契约时，才读取 `docs/shared/automation.md`。所需文件缺失或规则冲突时先停止并报告。
+- 本 Skill 是 `docs/adapters/skills/` 下的薄入口；按 `docs/project.md` 映射业务产物路径，不另建第二份。
 
 ## 输入、执行与输出
 - 输入：对应 CHG、实际时间线、测试和审查报告、发布结果、日志证据及人工反馈。

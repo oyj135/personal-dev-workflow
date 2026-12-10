@@ -2,13 +2,15 @@
 
 复制后填写，不把占位符视为已验证事实。按需选择，不是每次全部创建。项目实际文档建议放到 `docs/project.md`、`docs/project-map.md`、`docs/changes/`、`docs/decisions/`、`docs/releases/`。
 
-每个模板顶部有一段 **YAML front matter**（`status`、`risk`、`chg` 等），它是机器可读的状态来源；正文不再重复写「状态：……」，避免两处不一致。`python scripts/wf.py new-change` 会按模板生成下一份编号记录并填好头部字段。
+每个模板顶部有一段 **YAML front matter**（`status`、`risk`、`chg` 等），它是机器可读的状态来源；正文不再重复写「状态：……」，避免两处不一致。`python docs/scripts/wf.py new-change` 会按模板生成下一份编号记录并填好头部字段。
+
+初始化时仅分发所选项目模式的专属模板及本索引；新项目获得立项简报，已有项目获得项目地图。其余共用模板按需取用。本包源目录保留全部模板索引；初始化后的目标项目索引会隐藏未分发模式的专属模板。
 
 | 模板 | 什么时候用 |
 |---|---|
 | [立项简报](project-brief.md) | 新项目确定方向、MVP 与非目标 |
 | [项目档案](project.md) | 新旧项目都用；保存真实技术栈与命令。复制后即 `docs/project.md` |
-| [项目地图](project-map.md) | 首次接入老项目；后续增量维护 |
+| [项目地图](project-map.md) | 首次接入已有项目；后续增量维护 |
 | [变更记录](change.md) | 每项功能/bug/重构的目标、任务和验证 |
 | [轻量变更](change-lite.md) | 文案、局部样式等小改动；到升级触发条件就换完整模板 |
 | [任务卡](task.md) | 复杂/并行任务需独立执行边界；小任务继续使用 CHG 表格 |

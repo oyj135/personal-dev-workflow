@@ -87,20 +87,21 @@ async function selectMode(session, output) {
 }
 
 async function selectAgents(session, output) {
-  session.rl.setPrompt('选择（逗号分隔编号、回车仅共用入口、q 取消）：');
-  output.write(agentNames.map((name, index) => `  ${index + 1}. ${agents[name].label}`).join('\n') + '\n');
+  session.rl.setPrompt('选择 Agent（逗号分隔编号可多选；回车或 0 跳过 Agent 入口，q 取消初始化）：');
+  output.write('可选：为所选 AI 工具生成专属入口；跳过后仍会继续初始化通用工作流。\n');
+  output.write(`${agentNames.map((name, index) => `  ${index + 1}. ${agents[name].label}`).join('\n')}\n  0. 跳过 Agent 入口（继续初始化）\n`);
   session.rl.prompt();
   while (true) {
     const line = await session.readLine();
     if (line === null) return null;
     const answer = line.trim();
-    if (!answer) return [];
+    if (!answer || answer === '0') return [];
     if (answer.toLowerCase() === 'q') return null;
     const choices = answer.split(',').map((choice) => choice.trim());
     if (choices.every((choice) => /^[1-9]\d*$/.test(choice) && Number(choice) <= agentNames.length)) {
       return [...new Set(choices.map((choice) => agentNames[Number(choice) - 1]))];
     }
-    output.write('请输入菜单中的编号。\n');
+    output.write('请输入菜单中的编号，或输入 0 跳过。\n');
     session.rl.prompt();
   }
 }

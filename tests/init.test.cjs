@@ -167,13 +167,14 @@ test('交互模式选择后可重选 Agent、去重并多选', async (t) => {
   assert.match(transcript, /2\. 已有项目/);
   assert.match(transcript, /1\. Codex/);
   assert.match(transcript, /6\. OpenCode/);
+  assert.match(transcript, /回车或 0 跳过 Agent 入口/);
   assert.match(transcript, /请输入菜单中的编号/);
   assert.match(read(root, 'AGENTS.md'), /existing-project\.md/);
   assert.deepEqual(fs.readdirSync(root).sort(), ['AGENTS.md', 'GEMINI.md', 'CLAUDE.md', 'docs'].sort());
 });
 
 test('交互模式回车/无效选择可重试，取消和 EOF 不落盘', async (t) => {
-  for (const [input, expectedCode] of [['1\n\n', 0], ['x\nq\n', 130], ['', 130]]) {
+  for (const [input, expectedCode] of [['1\n\n', 0], ['1\n0\n', 0], ['x\nq\n', 130], ['1\nq\n', 130], ['', 130]]) {
     const root = tempProject(t);
     const { code, transcript } = await interactive(root, input);
     assert.equal(code, expectedCode);

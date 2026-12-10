@@ -1,66 +1,107 @@
 # 个人 AI 辅助开发工作流
 
-面向个人开发者的可复用工作流文档模板包，配有项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确范围和权限内参与需求梳理、开发、验证与交付；适用于多种技术栈，不要求采用特定 AI 客户端或部署方式。
+面向个人开发者的可复用工作流文档与模板包，包含项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确的目标、范围与权限内参与需求梳理、开发、验证和交付，适用于多种技术栈与 AI 编程助手。
 
-本仓库维护的是规则、模板和必要工具，不是业务代码，也不是自动运行工作流的编排引擎。模板中的项目名称、命令和验收内容均为示例，必须替换为目标项目的真实事实。
+本项目提供规则、工作流文档、模板和必要工具；它不是业务代码，也不是会自动执行任务的编排引擎。初始化只负责把你选择的素材放进目标项目，是否启用 Skills、MCP、CI 或定时任务由你按需配置。模板里的项目名、命令和验收内容都是示例，使用前须替换为目标项目的真实事实。
+
+## 选择项目模式
+
+初始化时要明确选择项目类型，因为两种模式会安装不同的启动流程和专属模板；CLI 不会根据目录内容替你猜测。
+
+| 模式 | 适用场景 | 专属内容 |
+|---|---|---|
+| `new-project` | 从零开始的新项目 | 新项目启动流程、立项简报模板 |
+| `existing-project` | 已有代码的项目，不论规模或是否已有 AI 规则 | 已有项目启动流程、项目地图模板 |
 
 ## 快速开始
 
-### 命令初始化
-
-需要 Node.js 22 或更高版本。npm 包已发布，可直接通过 `npx` 运行，无需克隆本仓库。`--target` 必须指向已经存在的项目目录；先用 `--dry-run` 预览，确认后去掉该参数执行写入。
+需要 Node.js 22 或更高版本。npm 用户直接用 `npx`，不必克隆本仓库。在目标项目根目录运行：
 
 ```bash
-# 将路径替换为已存在的项目目录；路径相对于当前目录
-npx personal-dev-workflow init new-project --target "../my-project" --agents codex --dry-run
-npx personal-dev-workflow init existing-project --target "../my-existing-project" --agents codex --dry-run
+# 新项目：先进入已经创建好的项目目录，再预览
+npx personal-dev-workflow@latest init new-project --dry-run
+
+# 已有代码的项目：在项目根目录预览
+npx personal-dev-workflow@latest init existing-project --dry-run
 ```
 
-选择 `new-project` 或 `existing-project` 其中一种。`--agents` 可选：支持 `codex`、`claude`、`cursor`、`gemini`、`copilot`、`opencode`，也可用 `all` 或 `none`。交互终端可以省略模式和 Agent 选择；非交互环境必须指定模式。确认预览后，使用同一命令并移除 `--dry-run`。
-
-初始化会写入所选模式所需的共享规则、启动流程、模板和根目录 `AGENTS.md`，并按选择生成 AI 工具入口。它不会自动创建项目档案 `docs/project.md`，也不会安装 Skills、配置 MCP、CI、定时任务或权限。详细选项、冲突处理和手动接入步骤见[接入指南](docs/adoption.md)。
-
-### 按需手动接入
-
-已有项目需要保留现有文件，或不使用 Node.js 时，可按[接入指南](docs/adoption.md)手动选择并比较需要的文档和模板。不要把本仓库的 `AGENTS.md` 复制到业务项目；业务项目入口应从[AGENTS 模板](adapters/AGENTS.template.md)开始。
-
-## 怎么使用这套工作流
-
-1. 根据项目状态选择[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)。新项目从目标和首个可验收切片开始；已有项目先了解相关代码、规则和检查基线，再做本次改动。
-2. 按需填写项目事实，并从[模板索引](templates/README.md)选择需要的模板。模板是素材，不必全部复制或填写。
-3. 日常改动走[共享迭代流程](docs/shared/change-cycle.md)：明确目标、验收和范围，评估风险，分步实现，运行适用检查并审阅实际 diff。符合条件的微小改动可以不建变更记录。
-4. 参考[交付流水线](docs/shared/pipeline.md)选择本次适用的节点。十个节点可以合并或裁剪，不代表每项改动都要创建十份文件或走完全部阶段。
-5. 需要周期巡检或事件处理时，先阅读[自动化规范](docs/shared/automation.md)并定义运行契约；发现问题不等于获得修复授权。
-
-权限与风险按[风险规范](docs/shared/risk-and-permissions.md)判断；测试通过、本人验收、合并和发布是不同状态。各文档遵循[原则索引](docs/shared/principles.md)中的 P1–P8。
-
-接入后的项目需要建立变更记录时，可在项目根目录运行以下命令，并将输出目录指向项目自己的 `docs/changes/`：
+确认预览的路径后，去掉 `--dry-run` 再运行对应命令以写入文件。如果从其他目录运行，可用 `--target` 指向一个已存在的项目目录：
 
 ```bash
-python docs/scripts/wf.py new-change --title "本次改动" --type 功能 --risk L2 --output-dir docs/changes
+npx personal-dev-workflow@latest init new-project --target "../my-project" --dry-run
 ```
 
-必须指定目标项目的输出目录；不指定时，脚手架会写入工具包自己的 `changes/`，不会自动识别业务项目。更多接入细节见[接入指南](docs/adoption.md)。
+`--target` 不会替你创建目录；省略时使用当前目录。`--dry-run` 只预检并显示计划写入的路径，不会改动文件。
+
+### 交互式选择 Agent，也可以跳过
+
+在交互终端运行下面的命令，可以按提示选择项目类型和 Agent：
+
+```bash
+npx personal-dev-workflow@latest init --dry-run
+```
+
+首次运行时，`npx` 可能会先询问是否安装 `personal-dev-workflow`；输入 `y` 后才会进入 CLI。省略项目模式时，CLI 会先询问新项目还是已有项目；省略 `--agents` 时，接着显示 Agent 菜单：
+
+```text
+可选：为所选 AI 工具生成专属入口；跳过后仍会继续初始化通用工作流。
+  1. Codex
+  2. Claude Code
+  3. Cursor
+  4. Gemini CLI
+  5. GitHub Copilot
+  6. OpenCode
+  0. 跳过 Agent 入口（继续初始化）
+选择 Agent（逗号分隔编号可多选；回车或 0 跳过 Agent 入口，q 取消初始化）：
+```
+
+按回车或输入 `0` 会跳过专属入口、继续初始化共用工作流；输入 `q` 会取消初始化。也可以逗号分隔选择多个 Agent，或通过 `--agents` 显式指定：
+
+```bash
+npx personal-dev-workflow@latest init existing-project --agents codex,claude --dry-run
+```
+
+支持 `codex`、`claude`、`cursor`、`gemini`、`copilot`、`opencode`、`all` 和 `none`。Codex 与 OpenCode 使用生成的根目录 `AGENTS.md`，其他工具按需生成对应入口文件。详细行为见[工具适配说明](adapters/tool-config.md)。
+
+在非交互终端中必须显式指定项目模式；如果没有指定 `--agents`，只生成共用入口。所有参数与交互规则见[接入指南](docs/adoption.md)。
+
+## 初始化会做什么
+
+CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`，并加入上表对应的启动流程和专属模板。
+
+项目档案 `docs/project.md` 不会自动创建。初始化也不会安装 Skills、配置 MCP、CI、调度器或权限；需要时按[接入指南](docs/adoption.md)自行评估并接入。已有文件冲突时，CLI 会停止而不覆盖目标文件。
+
+## 工作流概览
+
+先根据项目状态选择[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)，再按当前任务选取需要的共享规范和模板。日常改动以目标、范围、验收、风险和验证证据为中心；交付流水线的十个节点可以按任务裁剪或合并，不要求每次都创建十份文档。
+
+工作流强调从证据出发、先识别项目现状、按风险处理权限，并由人确认关键方案和外部副作用。原则定义集中在[原则索引](docs/shared/principles.md)；这里的文档规则是工作指导，不是文件系统或命令权限隔离。
+
+项目接入后，如需记录变更，可在业务项目根目录运行初始化生成的脚手架：
+
+```bash
+python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --output-dir docs/changes
+```
+
+命令不会自动识别业务项目路径；显式指定 `--output-dir`，避免把记录写进工具包目录。具体选项见[接入指南](docs/adoption.md)。
 
 ## 文档导航
 
-| 需要了解 | 从这里开始 |
+| 内容 | 文档 |
 |---|---|
-| 复制、初始化、手动接入和首次试跑 | [接入指南](docs/adoption.md) |
-| 新项目从想法到首个可维护版本 | [新项目流程](docs/workflows/new-project.md) |
-| 给已有项目做功能、修复或重构 | [已有项目流程](docs/workflows/existing-project.md) |
-| 一项改动的定义、实现、验证与交付 | [日常迭代](docs/shared/change-cycle.md) |
-| 阶段、触发、产物和人工 Gate | [交付流水线](docs/shared/pipeline.md) |
+| 初始化、手动接入、首次试跑 | [接入指南](docs/adoption.md) |
+| 新项目从想法到首个可维护版本 | [新项目工作流](docs/workflows/new-project.md) |
+| 已有项目中的功能、修复与重构 | [已有项目工作流](docs/workflows/existing-project.md) |
+| 日常改动的定义、实现与验证 | [共享迭代流程](docs/shared/change-cycle.md) |
+| 交付阶段与人工 Gate | [十节点交付流水线](docs/shared/pipeline.md) |
 | 风险等级与动作授权 | [风险与权限](docs/shared/risk-and-permissions.md) |
-| 模板选择与使用条件 | [模板索引](templates/README.md) |
-| AI 工具入口和最小权限参考 | [工具适配](adapters/tool-config.md) |
-| 按节点调用的 Skill 素材 | [Skill 索引](adapters/skills/README.md) |
-| 周期任务提示词（未启用） | [自动化提示词](adapters/automations.md) |
-| 有 GitHub PR 时的可选适配 | [PR 审查适配](adapters/github-review.md) |
+| 项目文档模板的选取 | [模板索引](templates/README.md) |
+| AI 工具入口与 Skills 素材 | [工具适配](adapters/tool-config.md) · [Skill 索引](adapters/skills/README.md) |
+| 自动化与 GitHub PR 适配素材 | [自动化提示词](adapters/automations.md) · [PR 审查适配](adapters/github-review.md) |
 
-## 仓库开发与检查
+## 本仓库开发与检查
 
-以下命令在本仓库源码根目录运行。Python 工具使用标准库；初始化 CLI 要求 Node.js 22 或更高版本。
+下面的命令用于本仓库源码开发，不是 npm 用户初始化业务项目的命令：
 
 ```bash
 # 检查 Markdown 本地链接、占位符及模板和 Skill 元数据
@@ -69,22 +110,22 @@ python scripts/wf.py check
 # Python 文档工具回归
 python -m unittest discover -s scripts -p 'test_*.py' -v
 
-# 初始化 CLI 回归
+# 初始化 CLI 回归（Node.js 22+）
 npm test
 ```
 
-`check` 是文档结构自检，不代表业务项目命令、AI 客户端加载、自动化调度或生产部署已经验证。修改本仓库工具时，除 `check` 外还应运行相应工具回归。
+`check` 只验证文档结构和链接，不代表业务项目命令、AI 客户端是否加载规则、自动化是否运行或生产部署是否可用。修改本仓库工具时，运行与改动对应的回归检查。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
-| `docs/shared/` | 迭代、质量、Git、风险、发布、自动化等共享规范 |
+| `docs/shared/` | 迭代、质量、Git、风险、发布和自动化规范 |
 | `docs/workflows/` | 新项目与已有项目的启动流程 |
-| `templates/` | 按需使用的项目档案、变更、任务、发布等记录模板 |
-| `adapters/` | AI 工具入口、提示词、Skill 与自动化适配素材 |
+| `templates/` | 按需使用的项目档案、变更、任务、发布等模板 |
+| `adapters/` | AI 工具入口、提示词、Skills 与自动化适配素材 |
 | `bin/` | Node.js 项目初始化 CLI |
 | `scripts/` | Python 文档检查与变更记录工具 |
 | `tests/` | 初始化 CLI 测试 |
 
-根目录 [AGENTS.md](AGENTS.md) 只约束本模板仓库；复制到业务项目时使用 `adapters/AGENTS.template.md`。源码采用 [MIT 许可证](LICENSE)。
+根目录 [AGENTS.md](AGENTS.md) 只约束本模板仓库；接入业务项目时使用[业务项目入口模板](adapters/AGENTS.template.md)。本项目采用 [MIT 许可证](LICENSE)。

@@ -13,7 +13,7 @@
 
 - 本仓库没有业务代码。文档验证用 `python scripts/wf.py check`；Python 工具回归用 `python -m unittest discover -s scripts -p 'test_*.py' -v`；初始化 CLI 回归用 `npm test`。工具测试不等于业务项目试跑。
 - 本仓库只维护工作流文档、模板和必要工具。npm 素材范围见 `package.json` 的 `files`，不维护独立分发副本或校验清单。
-- 本地未配置 Git 远程；npm 包 `personal-dev-workflow` 已发布。发布新 npm 版本、配置远程或推送须另行授权。
+- npm 包 `personal-dev-workflow` 已发布。发布新 npm 版本、配置远程或推送须另行授权。
 - `package.json` 保留 npm 所需的版本字段。历史以 Git 提交为准，不维护 CHANGELOG，不新增 tag。
 - 包内项目名、命令、验收结果均为模板内容，不代表已在任何业务项目中执行过。
 

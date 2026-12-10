@@ -1,8 +1,6 @@
-# 个人 AI 辅助开发工作流
+# 个人 开发工作流
 
-面向个人开发者的可复用工作流文档与模板包，包含项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确的目标、范围与权限内参与需求梳理、开发、验证和交付，适用于多种技术栈与 AI 编程助手。
-
-本项目提供规则、工作流文档、模板和必要工具；它不是业务代码，也不是会自动执行任务的编排引擎。初始化只负责把你选择的素材放进目标项目，是否启用 Skills、MCP、CI 或定时任务由你按需配置。模板里的项目名、命令和验收内容都是示例，使用前须替换为目标项目的真实事实。
+个人开发的可复用工作流文档与模板包，包含项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确的目标、范围与权限内参与需求梳理、开发、验证和交付，适用于多种技术栈与 AI 编程助手。
 
 ## 选择项目模式
 
@@ -69,7 +67,7 @@ npx personal-dev-workflow@latest init existing-project --agents codex,claude --d
 
 CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`，并加入上表对应的启动流程和专属模板。
 
-项目档案 `docs/project.md` 不会自动创建。初始化也不会安装 Skills、配置 MCP、CI、调度器或权限；需要时按[接入指南](docs/adoption.md)自行评估并接入。已有文件冲突时，CLI 会停止而不覆盖目标文件。
+已有文件冲突时，CLI 会停止而不覆盖目标文件。
 
 ## 工作流概览
 
@@ -98,23 +96,6 @@ python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --ou
 | 项目文档模板的选取 | [模板索引](templates/README.md) |
 | AI 工具入口与 Skills 素材 | [工具适配](adapters/tool-config.md) · [Skill 索引](adapters/skills/README.md) |
 | 自动化与 GitHub PR 适配素材 | [自动化提示词](adapters/automations.md) · [PR 审查适配](adapters/github-review.md) |
-
-## 本仓库开发与检查
-
-下面的命令用于本仓库源码开发，不是 npm 用户初始化业务项目的命令：
-
-```bash
-# 检查 Markdown 本地链接、占位符及模板和 Skill 元数据
-python scripts/wf.py check
-
-# Python 文档工具回归
-python -m unittest discover -s scripts -p 'test_*.py' -v
-
-# 初始化 CLI 回归（Node.js 22+）
-npm test
-```
-
-`check` 只验证文档结构和链接，不代表业务项目命令、AI 客户端是否加载规则、自动化是否运行或生产部署是否可用。修改本仓库工具时，运行与改动对应的回归检查。
 
 ## 仓库结构
 

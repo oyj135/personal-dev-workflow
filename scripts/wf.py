@@ -23,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)([\s\S]*?)(?<!`)\1(?!`)")
 SKIP_PREFIX = ("http://", "https://", "mailto:", "#", "tel:")
 
 
@@ -34,13 +36,57 @@ def iter_md() -> list[Path]:
     return [p for p in sorted(ROOT.rglob("*.md")) if ".git" not in p.relative_to(ROOT).parts]
 
 
+def _blank_code(text: str) -> str:
+    """屏蔽代码内容但保留换行，避免其中的 Markdown 链接进入扫描。"""
+    return "".join(char if char in "\r\n" else " " for char in text)
+
+
+def _mask_code_examples(text: str) -> str:
+    """屏蔽 Markdown 围栏代码块与成对反引号行内代码。"""
+    parts = []
+    outside_start = 0
+    offset = 0
+    fence: tuple[str, int] | None = None
+    fenced_content_start = 0
+
+    for line in text.splitlines(keepends=True):
+        line_end = offset + len(line)
+        content = line.rstrip("\r\n")
+        if fence is None:
+            opening = FENCE_OPEN_RE.match(content)
+            if opening and not (opening.group(1).startswith("`") and "`" in opening.group(2)):
+                if outside_start < offset:
+                    segment = text[outside_start:offset]
+                    parts.append(INLINE_CODE_RE.sub(lambda match: _blank_code(match.group(0)), segment))
+                parts.append(_blank_code(line))
+                marker = opening.group(1)
+                fence = (marker[0], len(marker))
+                fenced_content_start = line_end
+                outside_start = line_end
+        else:
+            marker, minimum_length = fence
+            closing = re.fullmatch(rf" {{0,3}}{re.escape(marker)}{{{minimum_length},}}[ \t]*", content)
+            if closing:
+                parts.append(_blank_code(text[fenced_content_start:line_end]))
+                fence = None
+                outside_start = line_end
+        offset = line_end
+
+    if fence is None:
+        segment = text[outside_start:]
+        parts.append(INLINE_CODE_RE.sub(lambda match: _blank_code(match.group(0)), segment))
+    else:
+        parts.append(_blank_code(text[fenced_content_start:]))
+    return "".join(parts)
+
+
 def scan_links(root: Path) -> tuple[int, list[str]]:
     total, broken = 0, []
     for md in sorted(root.rglob("*.md")):
         if ".git" in md.relative_to(root).parts:
             continue
         text = md.read_text(encoding="utf-8")
-        for m in LINK_RE.finditer(text):
+        for m in LINK_RE.finditer(_mask_code_examples(text)):
             url = m.group(1).strip()
             if url.startswith(SKIP_PREFIX) or not url:
                 continue

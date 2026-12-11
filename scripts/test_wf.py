@@ -48,6 +48,33 @@ class SkillValidationTests(unittest.TestCase):
                 wf.ROOT = original
 
 
+class LinkScanningTests(unittest.TestCase):
+    def test_ignores_code_examples_but_reports_broken_links_in_prose(self):
+        with wf.temporary_workspace() as tmp:
+            root = Path(tmp)
+            (root / "guide.md").write_text(
+                "`[inline](missing-inline.md)`\n"
+                "``code with `[long-span](missing-long-span.md)` still code``\n"
+                "```markdown\n[block](missing-block.md)\n```\n"
+                "````python\n[long-fence](missing-long-fence.md)\n```\n````\n"
+                "~~~text\n[tilde](missing-tilde.md)\n~~~\n"
+                "[real](missing-real.md)\n"
+                "`unclosed [also-real](missing-unclosed.md)\n",
+                encoding="utf-8",
+            )
+
+            total, broken = wf.scan_links(root)
+
+            self.assertEqual(total, 2)
+            self.assertEqual(
+                broken,
+                [
+                    "guide.md -> missing-real.md",
+                    "guide.md -> missing-unclosed.md",
+                ],
+            )
+
+
 class ChangeScaffoldTests(unittest.TestCase):
     def test_l_risk_and_legacy_risk_generate_canonical_front_matter(self):
         with wf.temporary_workspace() as tmp:

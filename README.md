@@ -97,22 +97,24 @@ python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --ou
 | AI 工具入口与 Skills 素材 | [工具适配](adapters/tool-config.md) · [Skill 索引](adapters/skills/README.md) |
 | 自动化与 GitHub PR 适配素材 | [自动化提示词](adapters/automations.md) · [PR 审查适配](adapters/github-review.md) |
 
-## 仓库结构
+## 接入后的工作流目录
 
 ```text
-personal-dev-workflow/
-├── adapters/              # AI 工具入口、提示词、Skills 与自动化适配素材
-│   ├── skills/
-│   └── tool-config.md
-├── bin/
-│   └── dev-workflow.cjs    # Node.js 项目初始化 CLI
-├── docs/
-│   ├── adoption.md        # 接入指南
-│   ├── shared/            # 迭代、质量、Git、风险、发布和自动化规范
-│   └── workflows/         # 新项目与已有项目的启动流程
-├── scripts/               # Python 文档检查与变更记录工具
-├── templates/             # 按需使用的项目档案、变更、任务、发布等模板
-└── tests/                 # 初始化 CLI 测试
+<业务项目>/
+├── AGENTS.md                    # 共用 AI 协作入口
+├── <所选 Agent 入口>             # 仅在选择对应 Agent 时生成
+└── docs/
+    ├── adoption.md              # 接入与试跑指南
+    ├── shared/                  # 迭代、质量、Git、权限、发布等共用规范
+    ├── workflows/
+    │   └── <所选项目流程>.md     # new-project.md 或 existing-project.md
+    ├── templates/               # 按需取用的项目文档模板
+    ├── adapters/                # AI 工具、提示词、Skills 与自动化适配素材
+    ├── scripts/
+    │   └── wf.py                # 文档检查与变更记录脚手架
+    ├── project.md               # 可选：项目事实档案
+    ├── project-map.md            # 可选：已有项目摸底记录
+    └── changes/                 # 可选：需要时创建变更记录
 ```
 
-根目录 [AGENTS.md](AGENTS.md) 只约束本模板仓库；接入业务项目时使用[业务项目入口模板](adapters/AGENTS.template.md)。本项目采用 [MIT 许可证](LICENSE)。
+初始化只安装所选项目流程；`project.md`、`project-map.md` 和 `changes/` 等记录按需创建，不会自动生成。README、已有 AI 规则和项目档案保持原状。完整推荐结构见[接入指南](docs/adoption.md)。本项目采用 [MIT 许可证](LICENSE)。

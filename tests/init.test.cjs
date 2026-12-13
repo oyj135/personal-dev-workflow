@@ -89,6 +89,26 @@ function assertLocalLinksResolve(root) {
   }
 }
 
+function assertSkillRouting(root) {
+  const pipeline = read(root, 'docs/shared/pipeline.md');
+  const nodes = [...pipeline.matchAll(/^## (\d{2}) .+ \/ (wf-[\w-]+)$/gm)];
+  const skills = installedFiles(root).filter((file) => file.endsWith('/SKILL.md'));
+  assert.deepEqual(nodes.map(([, , name]) => `docs/adapters/skills/${name}/SKILL.md`).sort(), skills);
+  for (const [, number, name] of nodes) {
+    const skill = read(root, `docs/adapters/skills/${name}/SKILL.md`);
+    assert.match(skill, new RegExp(`^name: ${name}$`, 'm'), name);
+    assert.match(skill, new RegExp(`^# ${number} `, 'm'), name);
+    assert.match(skill, new RegExp(`docs/shared/pipeline\\.md.*使用约定.*节点 ${number}\\b`), name);
+    assert.doesNotMatch(skill, /docs\/project\.md/, `${name} 应通过使用约定定位项目档案`);
+  }
+
+  const conventions = pipeline.split(/^## 使用约定$/m)[1]?.split(/^## /m)[0];
+  assert.match(conventions, /docs\/project\.md.*可选/);
+  assert.match(conventions, /缺失.*核实.*命令.*路径/);
+  assert.match(conventions, /risk-and-permissions\.md/);
+  assert.match(conventions, /automation\.md/);
+}
+
 test('非交互缺少模式时失败且不写入', (t) => {
   const root = tempProject(t);
   fs.writeFileSync(path.join(root, 'README.md'), '项目自己的 README');
@@ -114,6 +134,7 @@ test('新项目模式仅分发新项目工作流和模板，不自动生成档�
   assert.equal(read(root, 'docs/templates/README.md').includes('[项目地图](project-map.md)'), false);
   assert.deepEqual(installedFiles(root), expectedBundleFiles('new-project'));
   assertLocalLinksResolve(root);
+  assertSkillRouting(root);
   assert.equal(fs.existsSync(path.join(root, 'docs/adapters/AGENTS.md')), false);
 });
 
@@ -132,6 +153,33 @@ test('已有项目模式仅分发已有项目工作流和摸底模板，不自�
   assert.equal(read(root, 'docs/templates/README.md').includes('[立项简报](project-brief.md)'), false);
   assert.deepEqual(installedFiles(root), expectedBundleFiles('existing-project'));
   assertLocalLinksResolve(root);
+  assertSkillRouting(root);
+});
+
+test('原型 Skill 支持在获准位置交付无 CHG 的独立原型', (t) => {
+  const root = tempProject(t);
+  const result = run(root, 'new-project');
+  assert.equal(result.status, 0, result.stderr);
+  const design = read(root, 'docs/adapters/skills/wf-product-design/SKILL.md');
+  const node = read(root, 'docs/shared/pipeline.md').split(/^## 02 /m)[1]?.split(/^## /m)[0];
+  for (const section of [design, node]) {
+    assert.match(section, /已确认.*需求.*验收/);
+    assert.match(section, /独立原型.*无需 CHG/);
+    assert.match(section, /获准.*位置/);
+  }
+});
+
+test('实施 Skill 按失败分类判断修复范围和微小改动是否升级', (t) => {
+  const root = tempProject(t);
+  const result = run(root, 'existing-project');
+  assert.equal(result.status, 0, result.stderr);
+  const implementation = read(root, 'docs/adapters/skills/wf-implementation/SKILL.md');
+  assert.match(implementation, /docs\/shared\/quality\.md.*失败处理/);
+  assert.match(implementation, /docs\/shared\/change-cycle\.md.*微小改动/);
+  assert.match(implementation, /既有失败.*不(?:因此)?升级/);
+  assert.match(implementation, /本次引入.*批准范围内.*修复/);
+  assert.match(implementation, /必需检查受阻.*暂停.*交付/);
+  assert.match(implementation, /免 CHG 条件失效.*转入.*CHG/);
 });
 
 test('显式选择只生成所需的入口，目标可在调用目录之外', (t) => {

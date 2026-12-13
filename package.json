@@ -1,6 +1,6 @@
 {
   "name": "personal-dev-workflow",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": false,
   "description": "面向多种 AI 编程助手的个人开发工作流初始化工具",
   "license": "MIT",

@@ -2,6 +2,8 @@
 
 个人开发的可复用工作流文档与模板包，包含项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确的目标、范围与权限内参与需求梳理、开发、验证和交付，适用于多种技术栈与 AI 编程助手。
 
+[查看流程图](#工作流概览) · [快速开始](#快速开始)
+
 ## 选择项目模式
 
 初始化时要明确选择项目类型，因为两种模式会安装不同的启动流程和专属模板；CLI 不会根据目录内容替你猜测。
@@ -71,11 +73,45 @@ CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`�
 
 ## 工作流概览
 
-先根据项目状态选择[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)，再按当前任务选取需要的共享规范和模板。日常改动以目标、范围、验收、风险和验证证据为中心；交付流水线的十个节点可以按任务裁剪或合并，不要求每次都创建十份文档。
+只读咨询和独立的手动代码审查可以直接回复。需要修改项目时，从[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)进入日常迭代。
 
-工作流强调从证据出发、先识别项目现状、按风险处理权限，并由人确认关键方案和外部副作用。原则定义集中在[原则索引](docs/shared/principles.md)；这里的文档规则是工作指导，不是文件系统或命令权限隔离。
+**CHG（Change）是一项改动的变更记录。** 图中按改动范围和风险选择记录方式，虚线表示按需执行的交付动作。
 
-**CHG（Change）是一项改动的变更记录。** 例如 `docs/changes/CHG-001.md` 集中记录目标、范围、风险、验收与证据、批准依据和当前状态。符合条件的微小改动可直接验证并回复。边界清楚的单模块 L2 小功能和修复可选轻量记录，跨模块或较高风险改动使用完整记录。详见[日常迭代](docs/shared/change-cycle.md#按改动大小裁剪)。
+```mermaid
+flowchart TD
+    accTitle: 从项目启动到日常开发与交付
+    accDescr: 新项目先确认目标，已有项目先核实现状。微改可免建 CHG，其他改动选用轻量或完整记录。核对授权后实现并验证，由你验收。对外发布或生产部署还需单独授权。
+    newProject("新项目<br/>确认首版目标") --> scope["明确改动范围和验收标准"]
+    existingProject("已有项目<br/>核实现状和检查基线") --> scope
+
+    scope -->|符合微改条件| micro["免 CHG"]
+    scope -->|单模块 L2 小改| lite["轻量 CHG"]
+    scope -->|跨模块等其他改动| full["完整 CHG"]
+
+    micro --> approval["核对本次执行授权"]
+    lite --> approval
+    full --> approval
+    approval --> work["实现改动、验证并审查差异"]
+    work --> result["汇报改动和验证结果"]
+    result -->|必需检查通过| accept("由你验收")
+    result -.->|满足条件且获授权| delivery("提交、推送或本地打包")
+    accept -.->|获准后| release("发布制品或人工部署<br/>核验实际结果")
+
+    classDef record fill:#eaf2ff,stroke:#527ab0,color:#17365d
+    classDef human fill:#ddf6ea,stroke:#328063,color:#154c3b
+    class micro,lite,full record
+    class approval,accept human
+```
+
+交付流水线的十个节点可按任务选用或合并。你负责确认关键方案和对外操作，AI 复用仍然有效的批准和验证证据。实际权限由工具和运行环境控制。详见[原则索引](docs/shared/principles.md)。
+
+### 如何选择变更记录
+
+- **免 CHG**　修正一处错别字等符合微改条件的任务，直接在回复中说明改动和验证结果。
+- **轻量 CHG**　适用于范围清楚的单模块低风险（L2）小功能、修复，以及需要跟踪的微改。
+- **完整 CHG**　用于其余改动，例如跨模块重构、权限调整或数据迁移。
+
+同一项改动持续更新同一份文件，例如 `docs/changes/CHG-001.md`，集中记录目标、范围、风险、验收与证据、批准依据和当前状态。轻量记录升级为完整记录时沿用原编号。详见[日常迭代](docs/shared/change-cycle.md#按改动大小裁剪)。
 
 项目接入后，在业务项目根目录按需选择一条命令。默认生成完整记录，`--lite` 生成轻量记录。
 

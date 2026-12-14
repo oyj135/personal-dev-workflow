@@ -15,7 +15,7 @@ const cli = path.join(source, 'bin', 'dev-workflow.cjs');
 const bundle = 'docs';
 
 function targetPath(relative) {
-  if (relative === 'README.md') return undefined;
+  if (relative === 'README.md' || relative.startsWith('assets/readme/')) return undefined;
   if (relative.startsWith('templates/')) return `docs/templates/${relative.slice('templates/'.length)}`;
   if (relative.startsWith('adapters/')) return `docs/adapters/${relative.slice('adapters/'.length)}`;
   if (relative.startsWith('scripts/')) return `docs/scripts/${relative.slice('scripts/'.length)}`;
@@ -131,6 +131,7 @@ test('新项目模式仅分发新项目工作流和模板，不自动生成档�
   assert.equal(fs.existsSync(path.join(root, 'docs/project-map.md')), false);
   assert.equal(fs.existsSync(path.join(root, 'docs/dev-workflow')), false);
   assert.equal(fs.existsSync(path.join(root, 'docs/README.md')), false);
+  assert.equal(fs.existsSync(path.join(root, 'assets/readme/workflow.svg')), false);
   assert.equal(read(root, 'docs/templates/README.md').includes('[项目地图](project-map.md)'), false);
   assert.deepEqual(installedFiles(root), expectedBundleFiles('new-project'));
   assertLocalLinksResolve(root);
@@ -152,6 +153,7 @@ test('已有项目模式仅分发已有项目工作流和摸底模板，不自�
   assert.equal(read(root, 'docs/templates/README.md').includes('[项目地图](project-map.md)'), true);
   assert.equal(read(root, 'docs/templates/README.md').includes('[立项简报](project-brief.md)'), false);
   assert.deepEqual(installedFiles(root), expectedBundleFiles('existing-project'));
+  assert.equal(fs.existsSync(path.join(root, 'assets/readme/workflow.svg')), false);
   assertLocalLinksResolve(root);
   assertSkillRouting(root);
 });

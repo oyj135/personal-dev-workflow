@@ -19,6 +19,7 @@
   },
   "files": [
     "README.md",
+    "assets/readme/workflow.svg",
     "adapters/AGENTS.template.md",
     "adapters/automations.md",
     "adapters/github-review.md",

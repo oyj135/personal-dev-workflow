@@ -2,7 +2,7 @@
 
 个人开发的可复用工作流文档与模板包，包含项目初始化 CLI 和文档自检工具。它帮助你让 AI 在明确的目标、范围与权限内参与需求梳理、开发、验证和交付，适用于多种技术栈与 AI 编程助手。
 
-[查看流程图](#工作流概览) · [快速开始](#快速开始)
+[查看协作方式](#工作流概览) · [快速开始](#快速开始)
 
 ## 选择项目模式
 
@@ -73,37 +73,17 @@ CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`�
 
 ## 工作流概览
 
-只读咨询和独立的手动代码审查可以直接回复。需要修改项目时，从[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)进入日常迭代。
+只读咨询和独立的手动代码审查可以直接回复。独立原型验证后交你评审。需要修改项目时，从[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)进入日常迭代。
 
-**CHG（Change）是一项改动的变更记录。** 图中按改动范围和风险选择记录方式，虚线表示按需执行的交付动作。
+**CHG（Change）是一项改动的变更记录。** 图中按改动范围和风险选择记录方式。
 
-```mermaid
-flowchart TD
-    accTitle: 从项目启动到日常开发与交付
-    accDescr: 新项目先确认目标，已有项目先核实现状。微改可免建 CHG，其他改动选用轻量或完整记录。核对授权后实现并验证，由你验收。对外发布或生产部署还需单独授权。
-    newProject("新项目<br/>确认首版目标") --> scope["明确改动范围和验收标准"]
-    existingProject("已有项目<br/>核实现状和检查基线") --> scope
+<p align="center">
+  <a href="./assets/readme/workflow.svg">
+    <img src="./assets/readme/workflow.svg" width="100%" alt="AI 协作方式信息图：从新旧项目入口和五种请求分流，到 CHG 选用、授权实现、验证、验收及按需交付">
+  </a>
+</p>
 
-    scope -->|符合微改条件| micro["免 CHG"]
-    scope -->|单模块 L2 小改| lite["轻量 CHG"]
-    scope -->|跨模块等其他改动| full["完整 CHG"]
-
-    micro --> approval["核对本次执行授权"]
-    lite --> approval
-    full --> approval
-    approval --> work["实现改动、验证并审查差异"]
-    work --> result["汇报改动和验证结果"]
-    result -->|必需检查通过| accept("由你验收")
-    result -.->|满足条件且获授权| delivery("提交、推送或本地打包")
-    accept -.->|获准后| release("发布制品或人工部署<br/>核验实际结果")
-
-    classDef record fill:#eaf2ff,stroke:#527ab0,color:#17365d
-    classDef human fill:#ddf6ea,stroke:#328063,color:#154c3b
-    class micro,lite,full record
-    class approval,accept human
-```
-
-交付流水线的十个节点可按任务选用或合并。你负责确认关键方案和对外操作，AI 复用仍然有效的批准和验证证据。实际权限由工具和运行环境控制。详见[原则索引](docs/shared/principles.md)。
+文字摘要：你先确认验收标准，AI 沿用适用的授权实现、检查实际差异并完成必需验证。改动引入错误时修复复验；必需验证受阻时记录恢复条件并暂停受影响的验收或交付。检查通过后由你验收；提交、推送、打包和对外发布分别核对授权，生产部署由你执行。交付流水线的十个节点可按任务选用或合并，实际权限由工具和运行环境控制。详见[原则索引](docs/shared/principles.md)。
 
 ### 如何选择变更记录
 

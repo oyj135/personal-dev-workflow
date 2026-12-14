@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1630" viewBox="0 0 1120 1630" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">你和 AI 如何协作？从搜索页的五种请求到验收与交付</title>
+  <desc id="description">咨询直接答复，独立原型验证后交你评审。改动按范围和风险选用免建、轻量或完整的变更记录。你决定验收标准，AI 沿用适用的授权实现、验证并检查差异。必需检查通过后由你验收，改动导致错误时修复复验，必需验证受阻时记录恢复条件。按需分别授权提交、推送、打包或发布，生产部署由你执行。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans CN", sans-serif; fill: #132f3d; font-size: 26px; font-weight: 450; }
+      .headline { font-size: 62px; font-weight: 750; letter-spacing: 1px; }
+      .section { font-size: 37px; font-weight: 720; }
+      .label { font-size: 27px; font-weight: 700; }
+      .em { font-weight: 700; }
+      .small { font-size: 23px; }
+      .white { fill: #fff; }
+      .pale { fill: #deedf0; }
+      .mint { fill: #80ead1; }
+      .teal { fill: #006b60; }
+      .blue { fill: #365ea1; }
+      .slate { fill: #456070; }
+      .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+      .icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; }
+    </style>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.2">
+      <stop stop-color="#0d263a"/>
+      <stop offset="1" stop-color="#134553"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#d0fff3"/>
+      <stop offset="1" stop-color="#67e1c1"/>
+    </linearGradient>
+    <pattern id="points" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.55" fill="#84d9d7" opacity=".3"/>
+    </pattern>
+    <clipPath id="page"><rect width="1120" height="1630" rx="28"/></clipPath>
+    <g id="arrow" class="line" stroke="currentColor">
+      <path d="M0 0h34m-9-9 9 9-9 9"/>
+    </g>
+    <g id="done" class="icon">
+      <circle cx="0" cy="0" r="15"/>
+      <path d="m-7 0 5 5 9-10"/>
+    </g>
+    <g id="pointer">
+      <path d="M0 0 9 52l11-13 10 19 11-6-10-18 17-2Z" fill="#112f41" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#page)">
+    <rect width="1120" height="1630" fill="#fbfcfd"/>
+
+    <!-- 两种项目入口 -->
+    <g id="entry">
+      <rect width="1120" height="245" fill="url(#sky)"/>
+      <rect x="627" width="493" height="245" fill="url(#points)"/>
+      <text x="55" y="93" class="headline white">你和 <tspan class="mint">AI</tspan> 如何协作？</text>
+      <text x="58" y="157" class="mint em">新项目</text>
+      <text x="58" y="205" class="mint em">已有项目</text>
+      <text x="208" y="157" class="pale">你先定首版目标和验收标准</text>
+      <text x="208" y="205" class="pale">AI 先核对项目规则、代码和现状</text>
+      <path d="M182 137v22m0 26v22" stroke="#52808a" stroke-width="2"/>
+
+      <!-- 搜索页及放大镜 -->
+      <g transform="translate(734 35) rotate(-5 140 88)">
+        <rect x="-30" y="21" width="270" height="161" rx="15" fill="#225563" stroke="#5ea49f" stroke-width="2"/>
+        <rect x="-16" y="12" width="270" height="161" rx="15" fill="#267677" stroke="#7dd8c2" stroke-width="2"/>
+        <rect width="270" height="162" rx="15" fill="#f5fbff"/>
+        <path d="M0 33V15Q0 0 15 0H255Q270 0 270 15V33Z" fill="#c6e1ef"/>
+        <circle cx="19" cy="17" r="4.5" fill="#306477"/>
+        <circle cx="34" cy="17" r="4.5" fill="#448a9a"/>
+        <circle cx="49" cy="17" r="4.5" fill="#5ea5ae"/>
+        <rect x="20" y="50" width="227" height="33" rx="16.5" fill="#e4edf6" stroke="#adcdda" stroke-width="2"/>
+        <path d="M38 67h109" stroke="#6e93ac" stroke-width="6" stroke-linecap="round"/>
+        <rect x="20" y="100" width="48" height="42" rx="6" fill="#badcd9"/>
+        <path d="M20 131l16-15 10 10 7-7 15 14v3q0 6-6 6H26q-6 0-6-6Z" fill="#3a9693"/>
+        <circle cx="55" cy="110" r="4" fill="white"/>
+        <path d="M86 109h76" stroke="#346377" stroke-width="8" stroke-linecap="round"/>
+        <path d="M86 128h108m-108 12h74" stroke="#a5c1cf" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(963 122)">
+        <path d="m38 39 51 51" stroke="#0e3446" stroke-width="31" stroke-linecap="round"/>
+        <path d="m43 42 46 46" stroke="#ffc170" stroke-width="20" stroke-linecap="round"/>
+        <path d="m50 45 39 39" stroke="#ffe2a1" stroke-width="5" stroke-linecap="round"/>
+        <circle cy="3" r="60" fill="#0c4353"/>
+        <circle r="57" fill="url(#lens)" stroke="#ecfffa" stroke-width="3"/>
+        <circle r="45" fill="#155a68"/>
+        <path d="M-33-9Q-29-26-11-32" class="line" stroke="#57b6bd"/>
+        <path d="m-20 1 14 14 26-28" fill="none" stroke="#adf8d6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M684 32v26m-13-13h26m351-10v26m-13-13h26M676 182v16m-8-8h16" class="line" stroke="#a2efde"/>
+    </g>
+
+    <!-- 咨询和原型可独立交付，下方三条路径汇入开发 -->
+    <g id="requests">
+      <text x="56" y="318" class="section">同一个搜索页，五种请求</text>
+      <text x="1062" y="314" text-anchor="end" class="small slate"><tspan class="teal em">CHG</tspan> 是一项改动的变更记录</text>
+      <path d="M56 416H1064" stroke="#dbe4ea" stroke-width="2"/>
+      <rect x="32" y="489" width="1056" height="271" rx="20" fill="#e9f6f3"/>
+      <path d="M58 565H998M58 641H998" stroke="#cde5de" stroke-width="2"/>
+
+      <g class="icon" color="#416bad">
+        <g transform="translate(77 378)">
+          <path d="M-16-9q0-6 6-6h20q6 0 6 6V5q0 6-6 6H-4l-9 7v-8q-3-2-3-6Z"/>
+          <path d="M-8-5H8M-8 2H2"/>
+        </g>
+        <g transform="translate(77 453)">
+          <rect x="-16" y="-14" width="32" height="28" rx="4"/>
+          <path d="M-16-5H16M-5-5v19"/>
+        </g>
+      </g>
+      <g class="icon" color="#087c6e">
+        <g transform="translate(77 527)">
+          <path d="m-14 7 21-21q3-3 6 0l2 2q3 3 0 6L-6 15l-10 2ZM3-10l8 8M-14 7l8 8"/>
+        </g>
+        <g transform="translate(77 603)">
+          <path d="m-9-10-10 10 10 10M9-10 19 0 9 10M4-16l-8 32"/>
+        </g>
+        <g transform="translate(77 679)">
+          <path d="M0-18q6 6 15 6v11q0 12-15 19Q-15 11-15-1v-11q9 0 15-6Z"/>
+          <path d="m-6 0 4 4 8-8"/>
+        </g>
+      </g>
+      <text x="117" y="388" class="label blue">只读咨询</text>
+      <text x="117" y="463" class="label blue">独立原型</text>
+      <text x="117" y="537" class="label teal">微小改动</text>
+      <text x="117" y="613" class="label teal">单模块修复</text>
+      <text x="117" y="689" class="label teal">复杂改动</text>
+
+      <text x="287" y="388">“为什么搜不到文章？”</text>
+      <text x="287" y="463">“先画个无结果页面”</text>
+      <text x="287" y="537">“改正提示里的错字”</text>
+      <text x="287" y="613" class="em">“修好清空按钮”</text>
+      <text x="287" y="689">“按角色限制搜索结果”</text>
+      <g color="#7795ac">
+        <use href="#arrow" x="596" y="378"/>
+        <use href="#arrow" x="596" y="453"/>
+      </g>
+      <g color="#399a8a">
+        <use href="#arrow" x="596" y="527"/>
+        <use href="#arrow" x="596" y="603"/>
+        <use href="#arrow" x="596" y="679"/>
+      </g>
+      <text x="666" y="388">查明原因，附依据答复</text>
+      <text x="666" y="463">验证交互，交付原型</text>
+      <text x="666" y="537">符合条件可<tspan class="teal em">免 CHG</tspan></text>
+      <text x="666" y="613" class="small">边界清晰的 L2 小改用<tspan class="teal em">轻量 CHG</tspan></text>
+      <text x="666" y="689"><tspan class="teal em">完整 CHG</tspan>，你先确认方案</text>
+      <g color="#416bad">
+        <use href="#done" x="1043" y="378"/>
+        <use href="#done" x="1043" y="453"/>
+      </g>
+      <g class="line" stroke="#359383">
+        <path d="M1024 527h10q16 0 16 16v167m-26-107h26m-26 76h26m-9 22 9 9 9-9"/>
+      </g>
+      <g fill="#359383">
+        <circle cx="1023" cy="527" r="4"/><circle cx="1023" cy="603" r="4"/><circle cx="1023" cy="679" r="4"/>
+      </g>
+      <rect x="32" y="721" width="1056" height="81" rx="16" fill="#046b62"/>
+      <g class="line" stroke="#c4fae7" transform="translate(77 760)">
+        <rect x="-14" y="-3" width="28" height="21" rx="4"/>
+        <path d="M-9-3v-6a9 9 0 0 1 18 0v6M0 5v5"/>
+      </g>
+      <text x="117" y="771" class="label white">动手前核对授权</text>
+      <path d="M344 744v35" stroke="#6cb5a8" stroke-width="2"/>
+      <text x="378" y="771" class="white">复用仍适用的批准，仅补缺失或变化的授权。</text>
+    </g>
+
+    <!-- 同一请求的验收标准、执行方式和三种检查结果 -->
+    <g id="verification">
+      <text x="56" y="880" class="section">修好清空按钮，怎样算完成？</text>
+      <path d="M79 950v85" stroke="#b4cfda" stroke-width="3"/>
+      <circle cx="79" cy="939" r="24" fill="#dae7fa"/>
+      <g class="icon" color="#365ea1" transform="translate(79 939)">
+        <circle cy="-6" r="6"/>
+        <path d="M-11 12a11 11 0 0 1 22 0"/>
+      </g>
+      <text x="124" y="949" class="label blue">你确定验收标准</text>
+      <text x="124" y="991">点击清空后，关键词消失，恢复全部文章。</text>
+      <circle cx="79" cy="1046" r="24" fill="#d5f0ea"/>
+      <g class="icon" color="#087c6e" transform="translate(79 1046)">
+        <rect x="-13" y="-9" width="26" height="20" rx="5"/>
+        <path d="M0-14v5M-5-1v4M5-1v4"/>
+      </g>
+      <text x="124" y="1056" class="label teal">AI 在授权范围内实现并验证</text>
+      <text x="124" y="1098">复现问题，修改代码，检查差异并运行测试。</text>
+
+      <g id="example" transform="translate(724 912)">
+        <rect width="340" height="83" rx="15" fill="#e6edf7"/>
+        <rect x="15" y="15" width="207" height="53" rx="10" fill="white" stroke="#abc1dc" stroke-width="2"/>
+        <text x="33" y="51" class="em">海岛</text>
+        <circle cx="194" cy="42" r="15" fill="#43628e"/>
+        <path d="m188 36 12 12m-12 0 12-12" class="line" stroke="white"/>
+        <text x="281" y="51" text-anchor="middle" class="slate">2 篇</text>
+        <use href="#pointer" transform="translate(198 48) scale(.78)"/>
+        <path d="M170 87v24m-8-8 8 8 8-8" class="line" stroke="#577481"/>
+        <rect y="115" width="340" height="83" rx="15" fill="#dcf4ec"/>
+        <rect x="15" y="130" width="207" height="53" rx="10" fill="white" stroke="#96cbbd" stroke-width="2"/>
+        <text x="33" y="165" class="slate small">搜索文章</text>
+        <text x="281" y="166" text-anchor="middle" class="teal em">全部 8 篇</text>
+      </g>
+
+      <path d="M56 1144H1064M377 1176v120m350-120v120" stroke="#dbe4ea" stroke-width="2"/>
+      <use href="#done" x="74" y="1191" color="#087c6e"/>
+      <text x="109" y="1201" class="label teal">必需检查通过</text>
+      <text x="57" y="1250">在回复或 CHG 中附上</text>
+      <text x="57" y="1290">验证证据，由你验收。</text>
+      <g class="line" stroke="#ad4829" transform="translate(425 1191)">
+        <path d="M-13-4a15 15 0 1 1 2 15m-3-26v12h12"/>
+      </g>
+      <text x="461" y="1201" class="label" style="fill:#a44126">改动引入错误</text>
+      <text x="409" y="1250">在批准范围内修复，</text>
+      <text x="409" y="1290">重跑受影响的检查。</text>
+      <g class="line" stroke="#905d0a" transform="translate(778 1191)">
+        <circle r="15"/><path d="M-4-5V5M4-5V5"/>
+      </g>
+      <text x="813" y="1201" class="label" style="fill:#885708">必需验证受阻</text>
+      <text x="762" y="1250">暂停受影响的验收或交付，</text>
+      <text x="762" y="1290">记录恢复条件，稍后补验。</text>
+    </g>
+
+    <!-- 按需选用，各项交付有独立的执行条件 -->
+    <g id="delivery">
+      <rect y="1340" width="1120" height="290" fill="url(#sky)"/>
+      <text x="56" y="1408" class="section white">你决定交付到哪里</text>
+      <text x="1062" y="1405" text-anchor="end" class="pale small">按需选择，每项分别核对目标和授权</text>
+      <g class="icon" color="#80ead1">
+        <g transform="translate(75 1461)">
+          <circle cx="-9" cy="-11" r="5"/><circle cx="-9" cy="12" r="5"/><circle cx="11" cy="-11" r="5"/>
+          <path d="M-9-6V7m0-2C-9-4 11 7 11-6"/>
+        </g>
+        <g transform="translate(75 1522)">
+          <path d="m0-17 16 8v18L0 17l-16-8V-9Zm-16 8L0-1l16-8M0-1v18M-8-13 8-5"/>
+        </g>
+        <g transform="translate(75 1583)">
+          <path d="M-9 9a8 8 0 0 1-3-15 12 12 0 0 1 23-1 8 8 0 0 1 1 16M0 16V-2m-6 6 6-6 6 6"/>
+        </g>
+      </g>
+      <text x="117" y="1471" class="label mint">提交、推送或打包</text>
+      <text x="117" y="1532" class="label mint">对外发布</text>
+      <text x="117" y="1593" class="label mint">生产部署</text>
+      <text x="381" y="1471" class="pale">核实分支或产物路径，返回提交号或文件位置。</text>
+      <text x="381" y="1532" class="pale">你验收并授权后发布，再从目标渠道核对版本和制品。</text>
+      <text x="381" y="1593" class="pale">验收后由你单独批准并部署，核验服务和关键业务。</text>
+    </g>
+  </g>
+</svg>

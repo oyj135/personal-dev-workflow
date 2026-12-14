@@ -10,7 +10,7 @@ const { files: bundleFiles } = require('../package.json');
 const pointer = '开始任务前读取项目根目录的 `AGENTS.md`，按其阅读顺序和执行规则工作。\n';
 
 function targetPath(sourcePath) {
-  if (sourcePath === 'README.md') return undefined;
+  if (sourcePath === 'README.md' || sourcePath.startsWith('assets/readme/')) return undefined;
   if (sourcePath.startsWith('templates/')) return `docs/templates/${sourcePath.slice('templates/'.length)}`;
   if (sourcePath.startsWith('adapters/')) return `docs/adapters/${sourcePath.slice('adapters/'.length)}`;
   if (sourcePath.startsWith('scripts/')) return `docs/scripts/${sourcePath.slice('scripts/'.length)}`;
@@ -282,8 +282,8 @@ async function main(argv, { input = process.stdin, output = process.stdout } = {
   const excludedTemplate = modes[otherMode].template;
   const files = new Map();
   for (const relative of bundleFiles) {
-    if (relative === 'README.md' || relative === `docs/workflows/${excludedWorkflow}` || relative === `templates/${excludedTemplate}`) continue;
     const destination = targetPath(relative);
+    if (destination === undefined || relative === `docs/workflows/${excludedWorkflow}` || relative === `templates/${excludedTemplate}`) continue;
     let content = fs.readFileSync(path.join(__dirname, '..', relative), 'utf8');
     if (relative.endsWith('.md')) {
       if (relative === 'templates/README.md') {

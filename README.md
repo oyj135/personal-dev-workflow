@@ -75,13 +75,16 @@ CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`�
 
 工作流强调从证据出发、先识别项目现状、按风险处理权限，并由人确认关键方案和外部副作用。原则定义集中在[原则索引](docs/shared/principles.md)；这里的文档规则是工作指导，不是文件系统或命令权限隔离。
 
-项目接入后，如需记录变更，可在业务项目根目录运行初始化生成的脚手架：
+**CHG（Change）是一项改动的变更记录。** 例如 `docs/changes/CHG-001.md` 集中记录目标、范围、风险、验收与证据、批准依据和当前状态。符合条件的微小改动可直接验证并回复。边界清楚的单模块 L2 小功能和修复可选轻量记录，跨模块或较高风险改动使用完整记录。详见[日常迭代](docs/shared/change-cycle.md#按改动大小裁剪)。
+
+项目接入后，在业务项目根目录按需选择一条命令。默认生成完整记录，`--lite` 生成轻量记录。
 
 ```bash
 python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --output-dir docs/changes
+python docs/scripts/wf.py new-change --lite --title "修复列表空状态文案" --type 缺陷 --risk L2 --output-dir docs/changes
 ```
 
-命令不会自动识别业务项目路径；显式指定 `--output-dir`，避免把记录写进工具包目录。具体选项见[接入指南](docs/adoption.md)。
+用 `--output-dir` 明确指定记录目录。编号规则及自检范围见[接入指南](docs/adoption.md#创建变更记录)。
 
 ## 文档导航
 

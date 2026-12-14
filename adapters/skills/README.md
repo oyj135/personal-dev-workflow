@@ -9,11 +9,11 @@
 | 01 | `wf-idea-review` | 想法评审草稿 |
 | 02 | `wf-product-design` | 产品设计与独立原型草稿 |
 | 03 | `wf-tech-spec` | 技术方案草稿 |
-| 04 | `wf-task-breakdown` | 任务拆解草稿 |
+| 04 | `wf-task-breakdown` | 需要拆分目标、梳理依赖或安排独立任务时起草任务表 |
 | 05 | `wf-implementation` | 实施用户指定并批准的任务，含符合免 CHG 条件的微小改动 |
 | 06 | `wf-test-triage` | 只读测试巡检与失败分诊 |
-| 07 | `wf-review-gate` | 只读审查与门禁建议 |
-| 08 | `wf-deploy-readiness` | 部署准备清单草稿，不执行生产动作 |
+| 07 | `wf-review-gate` | 只读审查指定 PR 或 diff，按需留档 |
+| 08 | `wf-deploy-readiness` | 对外发布制品或生产部署的准备与证据核对 |
 | 09 | `wf-log-triage` | 只读日志分析与告警分诊 |
 | 10 | `wf-postmortem` | 复盘与改进建议草稿 |
 

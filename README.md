@@ -78,8 +78,8 @@ CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`�
 **CHG（Change）是一项改动的变更记录。** 先按请求选择入口，再按改动范围和风险选择记录方式。下面的思维导图用于快速定位协作入口，流程图展开一次修改项目的完整闭环。
 
 <p align="center">
-  <a href="./assets/readme/workflow.png">
-    <img src="./assets/readme/workflow.png" width="100%" alt="个人 AI 开发协作思维导图，包含解答问题、制作原型、审查代码和修改项目四个分支">
+  <a href="./assets/readme/workflow.svg">
+    <img src="./assets/readme/workflow.svg" width="100%" alt="个人 AI 开发协作思维导图，包含解答问题、制作原型、审查代码和修改项目四个分支">
   </a>
 </p>
 

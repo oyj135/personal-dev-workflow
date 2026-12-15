@@ -4,6 +4,43 @@
 
 [查看协作方式](#工作流概览) · [快速开始](#快速开始)
 
+## 工作流概览
+
+只读咨询和独立的手动代码审查可以直接回复。独立原型验证后交你评审。需要修改项目时，从[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)进入日常迭代。
+
+**CHG（Change）是一项改动的变更记录。** 先按请求选择入口，再按改动范围和风险选择记录方式。下面的思维导图用于快速定位协作入口，流程图展开一次修改项目的完整闭环。
+
+<p align="center">
+  <a href="./assets/readme/workflow.svg">
+    <img src="./assets/readme/workflow.svg" width="100%" alt="个人 AI 开发协作思维导图，包含解答问题、制作原型、审查代码和修改项目四个分支">
+  </a>
+</p>
+
+<p align="center">
+  <a href="./assets/readme/workflow-flow.svg">
+    <img src="./assets/readme/workflow-flow.svg" width="100%" alt="个人 AI 开发工作流详细流程图：请求分流、CHG 选择、授权、实现、验证、修复复验、验收和按需交付">
+  </a>
+</p>
+
+你先确认验收标准，AI 沿用适用的授权实现、检查实际差异并完成必需验证。改动引入错误时修复复验；必需验证受阻时记录恢复条件并暂停受影响的验收或交付。检查通过后由你验收；提交、推送、打包和对外发布分别核对授权，生产部署由你单独批准并执行。交付流水线的十个节点按触发条件选用或合并，实际权限由工具和运行环境控制。详见[原则索引](docs/shared/principles.md)。
+
+### 如何选择变更记录
+
+- **免 CHG**　修正一处错别字等符合微改条件的任务，直接在回复中说明改动和验证结果。
+- **轻量 CHG**　适用于范围清楚的单模块低风险（L2）小功能、修复，以及需要跟踪的微改。
+- **完整 CHG**　用于其余改动，例如跨模块重构、权限调整或数据迁移。
+
+同一项改动持续更新同一份文件，例如 `docs/changes/CHG-001.md`，集中记录目标、范围、风险、验收与证据、批准依据和当前状态。轻量记录升级为完整记录时沿用原编号。详见[日常迭代](docs/shared/change-cycle.md#按改动大小裁剪)。
+
+项目接入后，在业务项目根目录按需选择一条命令。默认生成完整记录，`--lite` 生成轻量记录。
+
+```bash
+python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --output-dir docs/changes
+python docs/scripts/wf.py new-change --lite --title "修复列表空状态文案" --type 缺陷 --risk L2 --output-dir docs/changes
+```
+
+用 `--output-dir` 明确指定记录目录。编号规则及自检范围见[接入指南](docs/adoption.md#创建变更记录)。
+
 ## 选择项目模式
 
 初始化时要明确选择项目类型，因为两种模式会安装不同的启动流程和专属模板；CLI 不会根据目录内容替你猜测。
@@ -70,43 +107,6 @@ npx personal-dev-workflow@latest init existing-project --agents codex,claude --d
 CLI 会安装共用工作流材料、生成业务项目根目录的 `AGENTS.md`，并加入上表对应的启动流程和专属模板。
 
 已有文件冲突时，CLI 会停止而不覆盖目标文件。
-
-## 工作流概览
-
-只读咨询和独立的手动代码审查可以直接回复。独立原型验证后交你评审。需要修改项目时，从[新项目流程](docs/workflows/new-project.md)或[已有项目流程](docs/workflows/existing-project.md)进入日常迭代。
-
-**CHG（Change）是一项改动的变更记录。** 先按请求选择入口，再按改动范围和风险选择记录方式。下面的思维导图用于快速定位协作入口，流程图展开一次修改项目的完整闭环。
-
-<p align="center">
-  <a href="./assets/readme/workflow.svg">
-    <img src="./assets/readme/workflow.svg" width="100%" alt="个人 AI 开发协作思维导图，包含解答问题、制作原型、审查代码和修改项目四个分支">
-  </a>
-</p>
-
-<p align="center">
-  <a href="./assets/readme/workflow-flow.svg">
-    <img src="./assets/readme/workflow-flow.svg" width="100%" alt="个人 AI 开发工作流详细流程图：请求分流、CHG 选择、授权、实现、验证、修复复验、验收和按需交付">
-  </a>
-</p>
-
-你先确认验收标准，AI 沿用适用的授权实现、检查实际差异并完成必需验证。改动引入错误时修复复验；必需验证受阻时记录恢复条件并暂停受影响的验收或交付。检查通过后由你验收；提交、推送、打包和对外发布分别核对授权，生产部署由你单独批准并执行。交付流水线的十个节点按触发条件选用或合并，实际权限由工具和运行环境控制。详见[原则索引](docs/shared/principles.md)。
-
-### 如何选择变更记录
-
-- **免 CHG**　修正一处错别字等符合微改条件的任务，直接在回复中说明改动和验证结果。
-- **轻量 CHG**　适用于范围清楚的单模块低风险（L2）小功能、修复，以及需要跟踪的微改。
-- **完整 CHG**　用于其余改动，例如跨模块重构、权限调整或数据迁移。
-
-同一项改动持续更新同一份文件，例如 `docs/changes/CHG-001.md`，集中记录目标、范围、风险、验收与证据、批准依据和当前状态。轻量记录升级为完整记录时沿用原编号。详见[日常迭代](docs/shared/change-cycle.md#按改动大小裁剪)。
-
-项目接入后，在业务项目根目录按需选择一条命令。默认生成完整记录，`--lite` 生成轻量记录。
-
-```bash
-python docs/scripts/wf.py new-change --title "本次真实目标" --risk L2 --output-dir docs/changes
-python docs/scripts/wf.py new-change --lite --title "修复列表空状态文案" --type 缺陷 --risk L2 --output-dir docs/changes
-```
-
-用 `--output-dir` 明确指定记录目录。编号规则及自检范围见[接入指南](docs/adoption.md#创建变更记录)。
 
 ## 文档导航
 

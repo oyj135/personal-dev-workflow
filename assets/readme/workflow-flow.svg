@@ -1,0 +1,472 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="3240" viewBox="0 0 1200 3240" role="img" aria-labelledby="title desc" lang="zh-CN" content="&lt;mxfile host=&quot;app.diagrams.net&quot; compressed=&quot;false&quot;&gt;&lt;diagram id=&quot;workflow-flow&quot; name=&quot;个人 AI 开发工作流详细流程图&quot;&gt;&lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;3240&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1200&quot; pageHeight=&quot;3240&quot; background=&quot;#F8FAFC&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot; /&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;&lt;mxCell id=&quot;diagram-title&quot; value=&quot;从请求到验收与交付&quot; style=&quot;text;html=0;align=left;verticalAlign=top;spacing=0;fontFamily=Microsoft YaHei;fontSize=38;fontColor=#12394B;fontStyle=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;52&quot; y=&quot;30&quot; width=&quot;1096&quot; height=&quot;48&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;diagram-subtitle&quot; value=&quot;沿修改路径核对范围、授权与证据，按本次需要选择交付动作&quot; style=&quot;text;html=0;align=left;verticalAlign=top;spacing=0;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#5A6F7A;fontStyle=0;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;54&quot; y=&quot;84&quot; width=&quot;1090&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;start&quot; value=&quot;提出本次请求&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=26;fontStyle=0;fontColor=#FFFFFF;fillColor=#12394B;strokeColor=#12394B;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;420&quot; y=&quot;136&quot; width=&quot;360&quot; height=&quot;64&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;request-type&quot; value=&quot;判断请求类型&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;450&quot; y=&quot;252&quot; width=&quot;300&quot; height=&quot;120&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;read-only&quot; value=&quot;只读咨询 / 独立审查&amp;#10;AI 查阅并给出结果与依据&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#3568A8;fillColor=#EAF2FC;strokeColor=#B9CDE5;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;434&quot; width=&quot;328&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft&quot; value=&quot;原型 / 技术方案&amp;#10;AI 生成并验证草稿&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;436&quot; y=&quot;434&quot; width=&quot;328&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;change&quot; value=&quot;修改项目&amp;#10;进入日常迭代&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;434&quot; width=&quot;328&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;read-only-end&quot; value=&quot;直接回复，本次结束&quot; style=&quot;ellipse;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;fontColor=#3568A8;fillColor=#EAF2FC;strokeColor=#B9CDE5;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;594&quot; width=&quot;328&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-review&quot; value=&quot;你评审并确认&amp;#10;交互、状态覆盖或技术方案&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;436&quot; y=&quot;584&quot; width=&quot;328&quot; height=&quot;84&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;continue&quot; value=&quot;继续实现？&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;454&quot; y=&quot;722&quot; width=&quot;292&quot; height=&quot;118&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-end&quot; value=&quot;交付草稿，本次结束&quot; style=&quot;ellipse;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;746&quot; width=&quot;328&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;project-baseline&quot; value=&quot;核实项目入口&amp;#10;新项目确认首版目标与验收&amp;#10;已有项目核对现状与基线&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;584&quot; width=&quot;328&quot; height=&quot;110&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;scope&quot; value=&quot;明确本次修改&amp;#10;范围、风险与验收标准&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;390&quot; y=&quot;910&quot; width=&quot;420&quot; height=&quot;96&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;no-chg&quot; value=&quot;免 CHG&amp;#10;全部满足微改条件&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;1084&quot; width=&quot;328&quot; height=&quot;126&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;lite-chg&quot; value=&quot;轻量 CHG&amp;#10;边界清晰的单模块 L2&amp;#10;小功能、修复或需跟踪微改&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;436&quot; y=&quot;1084&quot; width=&quot;328&quot; height=&quot;126&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;full-chg&quot; value=&quot;完整 CHG&amp;#10;用于其余改动&amp;#10;如跨模块、权限、数据或依赖&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;1084&quot; width=&quot;328&quot; height=&quot;126&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorized&quot; value=&quot;现有授权覆盖&amp;#10;本次执行范围？&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;430&quot; y=&quot;1290&quot; width=&quot;340&quot; height=&quot;140&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;request-authorization&quot; value=&quot;补充缺失或变化的授权&amp;#10;确认对象、范围与执行项&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;1300&quot; width=&quot;328&quot; height=&quot;120&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;risk-note&quot; value=&quot;方案与执行边界&amp;#10;关键方案先单独确认&amp;#10;L3 实施时隔离验证&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;1300&quot; width=&quot;328&quot; height=&quot;120&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;implement&quot; value=&quot;AI 在授权范围内实现&amp;#10;同步受影响的文档&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;390&quot; y=&quot;1530&quot; width=&quot;420&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;verify&quot; value=&quot;检查实际 diff 与目标行为&amp;#10;运行必需检查，记录证据&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;390&quot; y=&quot;1688&quot; width=&quot;420&quot; height=&quot;106&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;verification-result&quot; value=&quot;必需检查结果&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;430&quot; y=&quot;1880&quot; width=&quot;340&quot; height=&quot;140&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;repair&quot; value=&quot;改动引入错误&amp;#10;在授权范围内修复&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A44126;fillColor=#FCEBE5;strokeColor=#D6AA99;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;1894&quot; width=&quot;328&quot; height=&quot;112&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;blocked&quot; value=&quot;必需验证受阻&amp;#10;记录原因与恢复条件&amp;#10;暂停相关验收或交付&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;1876&quot; width=&quot;328&quot; height=&quot;150&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;resume&quot; value=&quot;恢复后复核范围与授权&amp;#10;补验受影响部分&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;2100&quot; width=&quot;328&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;accepted&quot; value=&quot;你验收通过？&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;430&quot; y=&quot;2130&quot; width=&quot;340&quot; height=&quot;140&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;revise&quot; value=&quot;按反馈修正&amp;#10;复核范围与授权后实现&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A44126;fillColor=#FCEBE5;strokeColor=#D6AA99;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;2144&quot; width=&quot;328&quot; height=&quot;112&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-needed&quot; value=&quot;需要交付？&quot; style=&quot;rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;430&quot; y=&quot;2360&quot; width=&quot;340&quot; height=&quot;140&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;accepted-end&quot; value=&quot;已验收，本次结束&quot; style=&quot;ellipse;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=21;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;2390&quot; width=&quot;328&quot; height=&quot;80&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-selection&quot; value=&quot;按需选择交付动作&amp;#10;分别核对目标、范围与授权&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#12394B;fillColor=#EFF4F7;strokeColor=#BDCFD9;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;390&quot; y=&quot;2560&quot; width=&quot;420&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;repository-actions&quot; value=&quot;提交 / 推送 / 打包&amp;#10;核对 diff、分支与目标&amp;#10;按获准动作执行&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#3568A8;fillColor=#EAF2FC;strokeColor=#B9CDE5;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;2740&quot; width=&quot;328&quot; height=&quot;154&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;publish&quot; value=&quot;对外发布制品&amp;#10;你验收并授权后执行&amp;#10;发布后读回版本与制品&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#6B55A5;fillColor=#F0ECFA;strokeColor=#CFC2E8;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;436&quot; y=&quot;2740&quot; width=&quot;328&quot; height=&quot;154&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;production&quot; value=&quot;生产部署&amp;#10;你单独批准并人工执行&amp;#10;核对版本、健康与关键路径&quot; style=&quot;rounded=1;arcSize=12;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=20;fontStyle=0;fontColor=#A9611A;fillColor=#FFF1DF;strokeColor=#E6C99F;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;816&quot; y=&quot;2740&quot; width=&quot;328&quot; height=&quot;154&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-end&quot; value=&quot;核对实际结果，记录完成情况&quot; style=&quot;ellipse;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;spacing=8;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=0;fontColor=#087C6E;fillColor=#E2F4EF;strokeColor=#B4DACE;strokeWidth=1.8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;370&quot; y=&quot;2984&quot; width=&quot;460&quot; height=&quot;80&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;start-type&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;start&quot; target=&quot;request-type&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#5A6F7A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;200&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;252&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-read-only&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;request-type&quot; target=&quot;read-only&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#3568A8;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;450&quot; y=&quot;312&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;434&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;312&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-read-only-label&quot; value=&quot;咨询 / 审查&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#3568A8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;250&quot; y=&quot;271&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-draft&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;request-type&quot; target=&quot;draft&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;372&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;434&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-draft-label&quot; value=&quot;原型 / 方案&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;604&quot; y=&quot;384&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-change&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;request-type&quot; target=&quot;change&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;750&quot; y=&quot;312&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;434&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;312&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;type-change-label&quot; value=&quot;修改项目&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;810&quot; y=&quot;271&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;read-only-finish&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;read-only&quot; target=&quot;read-only-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#3568A8;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;534&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;594&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-review-link&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;draft&quot; target=&quot;draft-review&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;534&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;584&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;review-continue&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;draft-review&quot; target=&quot;continue&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;668&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;722&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-stop&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;continue&quot; target=&quot;draft-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;454&quot; y=&quot;781&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;384&quot; y=&quot;781&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-stop-label&quot; value=&quot;否&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;349&quot; y=&quot;740&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-to-project&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;continue&quot; target=&quot;project-baseline&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;746&quot; y=&quot;781&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;816&quot; y=&quot;639&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;786&quot; y=&quot;781&quot; /&gt;&lt;mxPoint x=&quot;786&quot; y=&quot;639&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;draft-to-project-label&quot; value=&quot;是&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;696&quot; y=&quot;738&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;change-baseline&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;change&quot; target=&quot;project-baseline&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;534&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;584&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;baseline-scope&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;project-baseline&quot; target=&quot;scope&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;694&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;910&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;868&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;868&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;scope-no-chg&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;scope&quot; target=&quot;no-chg&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1006&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1084&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1050&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1050&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;no-chg-authorization&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;no-chg&quot; target=&quot;authorized&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1210&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1290&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1250&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1250&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;scope-lite-chg&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;scope&quot; target=&quot;lite-chg&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1006&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1084&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1050&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;lite-chg-authorization&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;lite-chg&quot; target=&quot;authorized&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1210&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1290&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1250&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;scope-full-chg&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;scope&quot; target=&quot;full-chg&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1006&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1084&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1050&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1050&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;full-chg-authorization&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;full-chg&quot; target=&quot;authorized&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1210&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1290&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1250&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1250&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;risk-annotation&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;risk-note&quot; target=&quot;authorized&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#5A6F7A;strokeWidth=2.2;endArrow=none;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;384&quot; y=&quot;1360&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;430&quot; y=&quot;1360&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-gap&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;authorized&quot; target=&quot;request-authorization&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;770&quot; y=&quot;1360&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;816&quot; y=&quot;1360&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-gap-label&quot; value=&quot;否&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;723&quot; y=&quot;1319&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-yes&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;authorized&quot; target=&quot;implement&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1430&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1530&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-yes-label&quot; value=&quot;是，沿用有效批准&quot; style=&quot;text;html=0;align=end;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;582&quot; y=&quot;1453&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-confirmed&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;request-authorization&quot; target=&quot;implement&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1420&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1530&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;1496&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1496&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;authorization-confirmed-label&quot; value=&quot;确认后继续&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;780&quot; y=&quot;1457&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;implement-verify&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;implement&quot; target=&quot;verify&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1630&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1688&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;verify-result&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;verify&quot; target=&quot;verification-result&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1794&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;1880&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-failed&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;verification-result&quot; target=&quot;repair&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A44126;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;430&quot; y=&quot;1950&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;384&quot; y=&quot;1950&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-failed-label&quot; value=&quot;失败&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A44126;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;337&quot; y=&quot;1909&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;repair-reverify&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;repair&quot; target=&quot;verify&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A44126;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1894&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;390&quot; y=&quot;1741&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;1741&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;repair-reverify-label&quot; value=&quot;修复后复验&quot; style=&quot;text;html=0;align=start;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A44126;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;240&quot; y=&quot;1805&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-blocked&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;verification-result&quot; target=&quot;blocked&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.49333333333333335;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;770&quot; y=&quot;1950&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;816&quot; y=&quot;1950&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-blocked-label&quot; value=&quot;受阻&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;723&quot; y=&quot;1835&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;blocked-resume&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;blocked&quot; target=&quot;resume&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2026&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2100&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;blocked-resume-label&quot; value=&quot;恢复后&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;956&quot; y=&quot;2047&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;resume-reverify&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;resume&quot; target=&quot;verify&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A9611A;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;1144&quot; y=&quot;2150&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;810&quot; y=&quot;1741&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1170&quot; y=&quot;2150&quot; /&gt;&lt;mxPoint x=&quot;1170&quot; y=&quot;1741&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;resume-reverify-label&quot; value=&quot;重新检查&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A9611A;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1040&quot; y=&quot;1699&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-pass&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;verification-result&quot; target=&quot;accepted&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2020&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2130&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;result-pass-label&quot; value=&quot;通过 · 待验收&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;610&quot; y=&quot;2057&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;acceptance-revise&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;accepted&quot; target=&quot;revise&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A44126;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;430&quot; y=&quot;2200&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;384&quot; y=&quot;2200&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;acceptance-revise-label&quot; value=&quot;需修正&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A44126;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;337&quot; y=&quot;2101&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;revise-implementation&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;revise&quot; target=&quot;implement&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#A44126;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;56&quot; y=&quot;2200&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;390&quot; y=&quot;1580&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;30&quot; y=&quot;2200&quot; /&gt;&lt;mxPoint x=&quot;30&quot; y=&quot;1580&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;revise-implementation-label&quot; value=&quot;复核后实现&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#A44126;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;136&quot; y=&quot;1537&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;accepted-delivery&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;accepted&quot; target=&quot;delivery-needed&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2270&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2360&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;accepted-delivery-label&quot; value=&quot;已验收&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;583&quot; y=&quot;2300&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;no-delivery&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;delivery-needed&quot; target=&quot;accepted-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;430&quot; y=&quot;2430&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;384&quot; y=&quot;2430&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;no-delivery-label&quot; value=&quot;否&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;337&quot; y=&quot;2389&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;yes-delivery&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;delivery-needed&quot; target=&quot;delivery-selection&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2500&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2560&quot; as=&quot;targetPoint&quot; /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;yes-delivery-label&quot; value=&quot;是&quot; style=&quot;text;html=0;align=center;fontSize=20;fontFamily=Microsoft YaHei;fontColor=#087C6E;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;557&quot; y=&quot;2515&quot; width=&quot;140&quot; height=&quot;30&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-repository-actions&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;delivery-selection&quot; target=&quot;repository-actions&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2660&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;2740&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2700&quot; /&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;2700&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;repository-actions-finish&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;repository-actions&quot; target=&quot;delivery-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;2894&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2984&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;220&quot; y=&quot;2940&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2940&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-publish&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;delivery-selection&quot; target=&quot;publish&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2660&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2740&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2700&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;publish-finish&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;publish&quot; target=&quot;delivery-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2894&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2984&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2940&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;delivery-production&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;delivery-selection&quot; target=&quot;production&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#12394B;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2660&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2740&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2700&quot; /&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2700&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;production-finish&quot; parent=&quot;1&quot; edge=&quot;1&quot; source=&quot;production&quot; target=&quot;delivery-end&quot; style=&quot;edgeStyle=none;html=0;rounded=0;strokeColor=#087C6E;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=20;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2894&quot; as=&quot;sourcePoint&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2984&quot; as=&quot;targetPoint&quot; /&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;980&quot; y=&quot;2940&quot; /&gt;&lt;mxPoint x=&quot;600&quot; y=&quot;2940&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;conditional-nodes&quot; value=&quot;按触发条件接入&amp;#10;测试联调 · 代码审查 · 日志排查 · 复盘沉淀&quot; style=&quot;rounded=1;arcSize=12;html=0;dashed=1;fontFamily=Microsoft YaHei;fontSize=22;align=left;spacing=20;fillColor=#F8FAFC;strokeColor=#BDCFD9;fontColor=#12394B;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;56&quot; y=&quot;3100&quot; width=&quot;1088&quot; height=&quot;100&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;">
+  <title id="title">个人 AI 开发工作流详细流程图</title>
+  <desc id="desc">请求分流后展开项目修改，包含范围与 CHG 选择、授权复用、实现、验证、修复复验、受阻恢复、人工验收和按需交付。</desc>
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5A6F7A" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3568A8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A9611A" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#087C6E" />
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12394B" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A44126" />
+    </marker>
+  </defs>
+  <rect width="1200" height="3240" rx="28" fill="#F8FAFC" />
+  <g id="connections" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="start-type" d="M 600 200 L 600 252" stroke="#5A6F7A" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+    <path id="type-read-only" d="M 450 312 L 220 312 L 220 434" stroke="#3568A8" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+    <path id="type-draft" d="M 600 372 L 600 434" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="type-change" d="M 750 312 L 980 312 L 980 434" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="read-only-finish" d="M 220 534 L 220 594" stroke="#3568A8" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+    <path id="draft-review-link" d="M 600 534 L 600 584" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="review-continue" d="M 600 668 L 600 722" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="draft-stop" d="M 454 781 L 384 781" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="draft-to-project" d="M 746 781 L 786 781 L 786 639 L 816 639" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="change-baseline" d="M 980 534 L 980 584" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="baseline-scope" d="M 980 694 L 980 868 L 600 868 L 600 910" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="scope-no-chg" d="M 600 1006 L 600 1050 L 220 1050 L 220 1084" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="no-chg-authorization" d="M 220 1210 L 220 1250 L 600 1250 L 600 1290" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="scope-lite-chg" d="M 600 1006 L 600 1050 L 600 1084" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="lite-chg-authorization" d="M 600 1210 L 600 1250 L 600 1290" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="scope-full-chg" d="M 600 1006 L 600 1050 L 980 1050 L 980 1084" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="full-chg-authorization" d="M 980 1210 L 980 1250 L 600 1250 L 600 1290" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="risk-annotation" d="M 384 1360 L 430 1360" stroke="#5A6F7A" stroke-width="2.2" />
+    <path id="authorization-gap" d="M 770 1360 L 816 1360" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="authorization-yes" d="M 600 1430 L 600 1530" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="authorization-confirmed" d="M 980 1420 L 980 1496 L 600 1496 L 600 1530" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="implement-verify" d="M 600 1630 L 600 1688" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="verify-result" d="M 600 1794 L 600 1880" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="result-failed" d="M 430 1950 L 384 1950" stroke="#A44126" stroke-width="2.2" marker-end="url(#arrow-red)" />
+    <path id="repair-reverify" d="M 220 1894 L 220 1741 L 390 1741" stroke="#A44126" stroke-width="2.2" marker-end="url(#arrow-red)" />
+    <path id="result-blocked" d="M 770 1950 L 816 1950" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="blocked-resume" d="M 980 2026 L 980 2100" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="resume-reverify" d="M 1144 2150 L 1170 2150 L 1170 1741 L 810 1741" stroke="#A9611A" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+    <path id="result-pass" d="M 600 2020 L 600 2130" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="acceptance-revise" d="M 430 2200 L 384 2200" stroke="#A44126" stroke-width="2.2" marker-end="url(#arrow-red)" />
+    <path id="revise-implementation" d="M 56 2200 L 30 2200 L 30 1580 L 390 1580" stroke="#A44126" stroke-width="2.2" marker-end="url(#arrow-red)" />
+    <path id="accepted-delivery" d="M 600 2270 L 600 2360" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="no-delivery" d="M 430 2430 L 384 2430" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="yes-delivery" d="M 600 2500 L 600 2560" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="delivery-repository-actions" d="M 600 2660 L 600 2700 L 220 2700 L 220 2740" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="repository-actions-finish" d="M 220 2894 L 220 2940 L 600 2940 L 600 2984" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="delivery-publish" d="M 600 2660 L 600 2700 L 600 2740" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="publish-finish" d="M 600 2894 L 600 2940 L 600 2984" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+    <path id="delivery-production" d="M 600 2660 L 600 2700 L 980 2700 L 980 2740" stroke="#12394B" stroke-width="2.2" marker-end="url(#arrow-navy)" />
+    <path id="production-finish" d="M 980 2894 L 980 2940 L 600 2940 L 600 2984" stroke="#087C6E" stroke-width="2.2" marker-end="url(#arrow-teal)" />
+  </g>
+  <g id="nodes" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, Segoe UI, sans-serif">
+    <text x="52" y="68" font-size="38" fill="#12394B" font-weight="700" text-anchor="start">
+      <tspan x="52" dy="0">从请求到验收与交付</tspan>
+    </text>
+    <text x="54" y="105" font-size="21" fill="#5A6F7A" font-weight="500" text-anchor="start">
+      <tspan x="54" dy="0">沿修改路径核对范围、授权与证据，按本次需要选择交付动作</tspan>
+    </text>
+    <g id="start">
+      <title>提出本次请求</title>
+      <rect x="420" y="136" width="360" height="64" rx="18" fill="#12394B" stroke="#12394B" stroke-width="1.8" />
+      <text x="600.0" y="177.1" font-size="26" fill="#FFFFFF" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">提出本次请求</tspan>
+      </text>
+    </g>
+    <g id="request-type">
+      <title>判断请求类型</title>
+      <polygon points="600.0,252 750,312.0 600.0,372 450,312.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="319.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">判断请求类型</tspan>
+      </text>
+    </g>
+    <g id="read-only">
+      <title>只读咨询 / 独立审查
+AI 查阅并给出结果与依据</title>
+      <rect x="56" y="434" width="328" height="100" rx="18" fill="#EAF2FC" stroke="#B9CDE5" stroke-width="1.8" />
+      <text x="220.0" y="473.7" font-size="22" fill="#3568A8" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">只读咨询 / 独立审查</tspan>
+      </text>
+      <text x="220.0" y="509.7" font-size="20" fill="#3568A8" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">AI 查阅并给出结果与依据</tspan>
+      </text>
+    </g>
+    <g id="draft">
+      <title>原型 / 技术方案
+AI 生成并验证草稿</title>
+      <rect x="436" y="434" width="328" height="100" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="473.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">原型 / 技术方案</tspan>
+      </text>
+      <text x="600.0" y="509.7" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">AI 生成并验证草稿</tspan>
+      </text>
+    </g>
+    <g id="change">
+      <title>修改项目
+进入日常迭代</title>
+      <rect x="816" y="434" width="328" height="100" rx="18" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="980.0" y="473.7" font-size="22" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">修改项目</tspan>
+      </text>
+      <text x="980.0" y="509.7" font-size="20" fill="#087C6E" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">进入日常迭代</tspan>
+      </text>
+    </g>
+    <g id="read-only-end">
+      <title>直接回复，本次结束</title>
+      <ellipse cx="220.0" cy="629.0" rx="164.0" ry="35.0" fill="#EAF2FC" stroke="#B9CDE5" stroke-width="1.8" />
+      <text x="220.0" y="636.35" font-size="21" fill="#3568A8" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">直接回复，本次结束</tspan>
+      </text>
+    </g>
+    <g id="draft-review">
+      <title>你评审并确认
+交互、状态覆盖或技术方案</title>
+      <rect x="436" y="584" width="328" height="84" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="615.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">你评审并确认</tspan>
+      </text>
+      <text x="600.0" y="651.7" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">交互、状态覆盖或技术方案</tspan>
+      </text>
+    </g>
+    <g id="continue">
+      <title>继续实现？</title>
+      <polygon points="600.0,722 746,781.0 600.0,840 454,781.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="788.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">继续实现？</tspan>
+      </text>
+    </g>
+    <g id="draft-end">
+      <title>交付草稿，本次结束</title>
+      <ellipse cx="220.0" cy="781.0" rx="164.0" ry="35.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="220.0" y="788.35" font-size="21" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">交付草稿，本次结束</tspan>
+      </text>
+    </g>
+    <g id="project-baseline">
+      <title>核实项目入口
+新项目确认首版目标与验收
+已有项目核对现状与基线</title>
+      <rect x="816" y="584" width="328" height="110" rx="18" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="980.0" y="614.7" font-size="22" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">核实项目入口</tspan>
+      </text>
+      <text x="980.0" y="650.7" font-size="20" fill="#087C6E" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">新项目确认首版目标与验收</tspan>
+        <tspan x="980.0" dy="28">已有项目核对现状与基线</tspan>
+      </text>
+    </g>
+    <g id="scope">
+      <title>明确本次修改
+范围、风险与验收标准</title>
+      <rect x="390" y="910" width="420" height="96" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="600.0" y="946.9" font-size="24" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">明确本次修改</tspan>
+      </text>
+      <text x="600.0" y="985.6999999999999" font-size="22" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">范围、风险与验收标准</tspan>
+      </text>
+    </g>
+    <g id="no-chg">
+      <title>免 CHG
+全部满足微改条件</title>
+      <rect x="56" y="1084" width="328" height="126" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="220.0" y="1136.7" font-size="22" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">免 CHG</tspan>
+      </text>
+      <text x="220.0" y="1172.7" font-size="20" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">全部满足微改条件</tspan>
+      </text>
+    </g>
+    <g id="lite-chg">
+      <title>轻量 CHG
+边界清晰的单模块 L2
+小功能、修复或需跟踪微改</title>
+      <rect x="436" y="1084" width="328" height="126" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="600.0" y="1122.7" font-size="22" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">轻量 CHG</tspan>
+      </text>
+      <text x="600.0" y="1158.7" font-size="20" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">边界清晰的单模块 L2</tspan>
+        <tspan x="600.0" dy="28">小功能、修复或需跟踪微改</tspan>
+      </text>
+    </g>
+    <g id="full-chg">
+      <title>完整 CHG
+用于其余改动
+如跨模块、权限、数据或依赖</title>
+      <rect x="816" y="1084" width="328" height="126" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="980.0" y="1122.7" font-size="22" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">完整 CHG</tspan>
+      </text>
+      <text x="980.0" y="1158.7" font-size="20" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">用于其余改动</tspan>
+        <tspan x="980.0" dy="28">如跨模块、权限、数据或依赖</tspan>
+      </text>
+    </g>
+    <g id="authorized">
+      <title>现有授权覆盖
+本次执行范围？</title>
+      <polygon points="600.0,1290 770,1360.0 600.0,1430 430,1360.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="1352.2" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">现有授权覆盖</tspan>
+        <tspan x="600.0" dy="31">本次执行范围？</tspan>
+      </text>
+    </g>
+    <g id="request-authorization">
+      <title>补充缺失或变化的授权
+确认对象、范围与执行项</title>
+      <rect x="816" y="1300" width="328" height="120" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="980.0" y="1349.35" font-size="21" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">补充缺失或变化的授权</tspan>
+      </text>
+      <text x="980.0" y="1385.35" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">确认对象、范围与执行项</tspan>
+      </text>
+    </g>
+    <g id="risk-note">
+      <title>方案与执行边界
+关键方案先单独确认
+L3 实施时隔离验证</title>
+      <rect x="56" y="1300" width="328" height="120" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="220.0" y="1335.35" font-size="21" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">方案与执行边界</tspan>
+      </text>
+      <text x="220.0" y="1371.35" font-size="20" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">关键方案先单独确认</tspan>
+        <tspan x="220.0" dy="28">L3 实施时隔离验证</tspan>
+      </text>
+    </g>
+    <g id="implement">
+      <title>AI 在授权范围内实现
+同步受影响的文档</title>
+      <rect x="390" y="1530" width="420" height="100" rx="18" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="600.0" y="1569.7" font-size="22" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">AI 在授权范围内实现</tspan>
+      </text>
+      <text x="600.0" y="1605.7" font-size="20" fill="#087C6E" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">同步受影响的文档</tspan>
+      </text>
+    </g>
+    <g id="verify">
+      <title>检查实际 diff 与目标行为
+运行必需检查，记录证据</title>
+      <rect x="390" y="1688" width="420" height="106" rx="18" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="600.0" y="1730.7" font-size="22" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">检查实际 diff 与目标行为</tspan>
+      </text>
+      <text x="600.0" y="1766.7" font-size="20" fill="#087C6E" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">运行必需检查，记录证据</tspan>
+      </text>
+    </g>
+    <g id="verification-result">
+      <title>必需检查结果</title>
+      <polygon points="600.0,1880 770,1950.0 600.0,2020 430,1950.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="1957.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">必需检查结果</tspan>
+      </text>
+    </g>
+    <g id="repair">
+      <title>改动引入错误
+在授权范围内修复</title>
+      <rect x="56" y="1894" width="328" height="112" rx="18" fill="#FCEBE5" stroke="#D6AA99" stroke-width="1.8" />
+      <text x="220.0" y="1939.7" font-size="22" fill="#A44126" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">改动引入错误</tspan>
+      </text>
+      <text x="220.0" y="1975.7" font-size="20" fill="#A44126" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">在授权范围内修复</tspan>
+      </text>
+    </g>
+    <g id="blocked">
+      <title>必需验证受阻
+记录原因与恢复条件
+暂停相关验收或交付</title>
+      <rect x="816" y="1876" width="328" height="150" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="980.0" y="1926.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">必需验证受阻</tspan>
+      </text>
+      <text x="980.0" y="1962.7" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">记录原因与恢复条件</tspan>
+        <tspan x="980.0" dy="28">暂停相关验收或交付</tspan>
+      </text>
+    </g>
+    <g id="resume">
+      <title>恢复后复核范围与授权
+补验受影响部分</title>
+      <rect x="816" y="2100" width="328" height="100" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="980.0" y="2139.35" font-size="21" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">恢复后复核范围与授权</tspan>
+      </text>
+      <text x="980.0" y="2175.35" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">补验受影响部分</tspan>
+      </text>
+    </g>
+    <g id="accepted">
+      <title>你验收通过？</title>
+      <polygon points="600.0,2130 770,2200.0 600.0,2270 430,2200.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="2207.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">你验收通过？</tspan>
+      </text>
+    </g>
+    <g id="revise">
+      <title>按反馈修正
+复核范围与授权后实现</title>
+      <rect x="56" y="2144" width="328" height="112" rx="18" fill="#FCEBE5" stroke="#D6AA99" stroke-width="1.8" />
+      <text x="220.0" y="2189.7" font-size="22" fill="#A44126" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">按反馈修正</tspan>
+      </text>
+      <text x="220.0" y="2225.7" font-size="20" fill="#A44126" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">复核范围与授权后实现</tspan>
+      </text>
+    </g>
+    <g id="delivery-needed">
+      <title>需要交付？</title>
+      <polygon points="600.0,2360 770,2430.0 600.0,2500 430,2430.0" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="600.0" y="2437.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">需要交付？</tspan>
+      </text>
+    </g>
+    <g id="accepted-end">
+      <title>已验收，本次结束</title>
+      <ellipse cx="220.0" cy="2430.0" rx="164.0" ry="40.0" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="220.0" y="2437.35" font-size="21" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">已验收，本次结束</tspan>
+      </text>
+    </g>
+    <g id="delivery-selection">
+      <title>按需选择交付动作
+分别核对目标、范围与授权</title>
+      <rect x="390" y="2560" width="420" height="100" rx="18" fill="#EFF4F7" stroke="#BDCFD9" stroke-width="1.8" />
+      <text x="600.0" y="2599.7" font-size="22" fill="#12394B" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">按需选择交付动作</tspan>
+      </text>
+      <text x="600.0" y="2635.7" font-size="20" fill="#12394B" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">分别核对目标、范围与授权</tspan>
+      </text>
+    </g>
+    <g id="repository-actions">
+      <title>提交 / 推送 / 打包
+核对 diff、分支与目标
+按获准动作执行</title>
+      <rect x="56" y="2740" width="328" height="154" rx="18" fill="#EAF2FC" stroke="#B9CDE5" stroke-width="1.8" />
+      <text x="220.0" y="2792.35" font-size="21" fill="#3568A8" font-weight="650" text-anchor="middle">
+        <tspan x="220.0" dy="0">提交 / 推送 / 打包</tspan>
+      </text>
+      <text x="220.0" y="2828.35" font-size="20" fill="#3568A8" font-weight="400" text-anchor="middle">
+        <tspan x="220.0" dy="0">核对 diff、分支与目标</tspan>
+        <tspan x="220.0" dy="28">按获准动作执行</tspan>
+      </text>
+    </g>
+    <g id="publish">
+      <title>对外发布制品
+你验收并授权后执行
+发布后读回版本与制品</title>
+      <rect x="436" y="2740" width="328" height="154" rx="18" fill="#F0ECFA" stroke="#CFC2E8" stroke-width="1.8" />
+      <text x="600.0" y="2792.7" font-size="22" fill="#6B55A5" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">对外发布制品</tspan>
+      </text>
+      <text x="600.0" y="2828.7" font-size="20" fill="#6B55A5" font-weight="400" text-anchor="middle">
+        <tspan x="600.0" dy="0">你验收并授权后执行</tspan>
+        <tspan x="600.0" dy="28">发布后读回版本与制品</tspan>
+      </text>
+    </g>
+    <g id="production">
+      <title>生产部署
+你单独批准并人工执行
+核对版本、健康与关键路径</title>
+      <rect x="816" y="2740" width="328" height="154" rx="18" fill="#FFF1DF" stroke="#E6C99F" stroke-width="1.8" />
+      <text x="980.0" y="2792.7" font-size="22" fill="#A9611A" font-weight="650" text-anchor="middle">
+        <tspan x="980.0" dy="0">生产部署</tspan>
+      </text>
+      <text x="980.0" y="2828.7" font-size="20" fill="#A9611A" font-weight="400" text-anchor="middle">
+        <tspan x="980.0" dy="0">你单独批准并人工执行</tspan>
+        <tspan x="980.0" dy="28">核对版本、健康与关键路径</tspan>
+      </text>
+    </g>
+    <g id="delivery-end">
+      <title>核对实际结果，记录完成情况</title>
+      <ellipse cx="600.0" cy="3024.0" rx="230.0" ry="40.0" fill="#E2F4EF" stroke="#B4DACE" stroke-width="1.8" />
+      <text x="600.0" y="3031.7" font-size="22" fill="#087C6E" font-weight="650" text-anchor="middle">
+        <tspan x="600.0" dy="0">核对实际结果，记录完成情况</tspan>
+      </text>
+    </g>
+    <g id="conditional-nodes">
+      <rect x="56" y="3100" width="1088" height="100" rx="18" fill="#F8FAFC" stroke="#BDCFD9" stroke-width="1.8" stroke-dasharray="8 6" />
+      <text x="82" y="3138" font-size="22" fill="#12394B" font-weight="650" text-anchor="start">
+        <tspan x="82" dy="0">按触发条件接入</tspan>
+      </text>
+      <text x="82" y="3175" font-size="21" fill="#5A6F7A" font-weight="400" text-anchor="start">
+        <tspan x="82" dy="0">测试联调 · 代码审查 · 日志排查 · 复盘沉淀</tspan>
+      </text>
+    </g>
+  </g>
+  <g id="connection-labels" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, Segoe UI, sans-serif">
+    <text x="320" y="294" font-size="20" fill="#3568A8" font-weight="600" text-anchor="middle">
+      <tspan x="320" dy="0">咨询 / 审查</tspan>
+    </text>
+    <text x="674" y="407" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="674" dy="0">原型 / 方案</tspan>
+    </text>
+    <text x="880" y="294" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="880" dy="0">修改项目</tspan>
+    </text>
+    <text x="419" y="763" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="419" dy="0">否</tspan>
+    </text>
+    <text x="766" y="761" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="766" dy="0">是</tspan>
+    </text>
+    <text x="630" y="1036" font-size="20" fill="#5A6F7A" font-weight="500" text-anchor="start">
+      <tspan x="630" dy="0">选择记录方式</tspan>
+    </text>
+    <text x="793" y="1342" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="793" dy="0">否</tspan>
+    </text>
+    <text x="582" y="1476" font-size="20" fill="#087C6E" font-weight="600" text-anchor="end">
+      <tspan x="582" dy="0">是，沿用有效批准</tspan>
+    </text>
+    <text x="850" y="1480" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="850" dy="0">确认后继续</tspan>
+    </text>
+    <text x="407" y="1932" font-size="20" fill="#A44126" font-weight="600" text-anchor="middle">
+      <tspan x="407" dy="0">失败</tspan>
+    </text>
+    <text x="240" y="1828" font-size="20" fill="#A44126" font-weight="600" text-anchor="start">
+      <tspan x="240" dy="0">修复后复验</tspan>
+    </text>
+    <text x="793" y="1858" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="793" dy="0">受阻</tspan>
+    </text>
+    <text x="1026" y="2070" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="1026" dy="0">恢复后</tspan>
+    </text>
+    <text x="1110" y="1722" font-size="20" fill="#A9611A" font-weight="600" text-anchor="middle">
+      <tspan x="1110" dy="0">重新检查</tspan>
+    </text>
+    <text x="680" y="2080" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="680" dy="0">通过 · 待验收</tspan>
+    </text>
+    <text x="407" y="2124" font-size="20" fill="#A44126" font-weight="600" text-anchor="middle">
+      <tspan x="407" dy="0">需修正</tspan>
+    </text>
+    <text x="206" y="1560" font-size="20" fill="#A44126" font-weight="600" text-anchor="middle">
+      <tspan x="206" dy="0">复核后实现</tspan>
+    </text>
+    <text x="653" y="2323" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="653" dy="0">已验收</tspan>
+    </text>
+    <text x="407" y="2412" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="407" dy="0">否</tspan>
+    </text>
+    <text x="627" y="2538" font-size="20" fill="#087C6E" font-weight="600" text-anchor="middle">
+      <tspan x="627" dy="0">是</tspan>
+    </text>
+  </g>
+</svg>

@@ -231,49 +231,47 @@ async function main(argv, { input = process.stdin, output = process.stdout } = {
     return 0;
   }
   if (positionals.length) throw new Error(`未知初始化模式：${positionals[0]}。可选：${Object.keys(modes).join('、')}。`);
-  let promptSession;
-  if (!mode && input.isTTY && output.isTTY) {
-    promptSession = createPromptSession(input, output);
-    try {
-      mode = await selectMode(promptSession, output);
-      if (mode === null) {
-        promptSession.rl.close();
-        output.write('已取消初始化，未写入文件。\n');
-        return 130;
-      }
-    } catch (error) {
-      promptSession.rl.close();
-      throw error;
-    }
-  }
-  if (!mode) throw new Error(`非交互初始化必须指定模式：init new-project 或 init existing-project。`);
-
   if (values.target === '') throw new Error('--target 必须指向已有的项目目录。');
   const target = path.resolve(values.target ?? '.');
   const rootStat = statIfPresent(target);
   if (!rootStat?.isDirectory()) throw new Error(`目标必须是已有的普通目录：${target}`);
   const root = fs.realpathSync(target);
 
-  let selected = [];
-  if (values.agents === 'all') selected = agentNames;
-  else if (values.agents !== undefined && values.agents !== 'none') {
-    selected = [...new Set(values.agents.split(',').map((name) => name.trim()))];
-    if (selected.some((name) => !Object.hasOwn(agents, name))) {
-      throw new Error(`无效的 --agents：${values.agents}。可选：${agentNames.join(', ')}、all 或 none。`);
-    }
-  } else if (values.agents === undefined && input.isTTY && output.isTTY) {
-    promptSession ??= createPromptSession(input, output);
+  let modeSession;
+  if (!mode && input.isTTY && output.isTTY) {
+    modeSession = createPromptSession(input, output);
     try {
-      selected = await selectAgents(promptSession, output);
+      mode = await selectMode(modeSession, output);
+      if (mode === null) {
+        modeSession.rl.close();
+        output.write('已取消初始化，未写入文件。\n');
+        return 130;
+      }
+    } catch (error) {
+      modeSession.rl.close();
+      throw error;
+    }
+  }
+  if (!mode) throw new Error(`非交互初始化必须指定模式：init new-project 或 init existing-project。`);
+
+  let selected = [];
+  try {
+    if (values.agents === 'all') selected = agentNames;
+    else if (values.agents !== undefined && values.agents !== 'none') {
+      selected = [...new Set(values.agents.split(',').map((name) => name.trim()))];
+      if (selected.some((name) => !Object.hasOwn(agents, name))) {
+        throw new Error(`无效的 --agents：${values.agents}。可选：${agentNames.join(', ')}、all 或 none。`);
+      }
+    } else if (values.agents === undefined && input.isTTY && output.isTTY) {
+      modeSession ??= createPromptSession(input, output);
+      selected = await selectAgents(modeSession, output);
       if (selected === null) {
         output.write('已取消初始化，未写入文件。\n');
         return 130;
       }
-    } finally {
-      promptSession.rl.close();
     }
-  } else {
-    promptSession?.rl.close();
+  } finally {
+    modeSession?.rl.close();
   }
 
   const selectedMode = modes[mode];
@@ -315,10 +313,11 @@ async function main(argv, { input = process.stdin, output = process.stdout } = {
     files.set(destination, Buffer.from(content));
   }
   let agentsTemplate = files.get('docs/adapters/AGENTS.template.md').toString('utf8');
-  agentsTemplate = agentsTemplate
-    .replace('docs/project.md：真实技术栈、运行/验证命令、配置边界。', 'docs/project.md（如已建立）：真实技术栈、运行/验证命令、配置边界；缺失时按需核实事实，不推断。')
-    .replace('按阶段读取本项目已接入的启动工作流。', `按阶段读取 docs/workflows/${selectedMode.workflow}。`)
-    .replace('产物路径按 docs/project.md 映射。', '产物路径按 docs/project.md 映射；未建立时先确认真实位置。');
+  const workflowPlaceholder = '{{STARTUP_WORKFLOW}}';
+  if (!agentsTemplate.includes(workflowPlaceholder)) {
+    throw new Error(`缺少启动工作流占位符：${workflowPlaceholder}`);
+  }
+  agentsTemplate = agentsTemplate.replace(workflowPlaceholder, `docs/workflows/${selectedMode.workflow}`);
   files.set('docs/adapters/AGENTS.template.md', Buffer.from(agentsTemplate));
   files.set('AGENTS.md', Buffer.from(agentsTemplate));
   for (const name of selected) {

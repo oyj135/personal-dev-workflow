@@ -15,7 +15,7 @@
 | 高风险开发 | 先查 `docs/shared/risk-and-permissions.md`，在完整 CHG 中核对方案、授权和人工确认点。 |
 | 交付操作 | 核对本次动作的授权与证据。提交、推送或打 tag 查 `docs/shared/git.md`，出包查项目命令及其副作用，对外发布制品或准备生产部署查 `docs/shared/release.md`。 |
 
-首次接入或需重新摸底时，按阶段读取本项目已接入的启动工作流。项目事实和产物路径按需查 `docs/project.md`（如已建立），缺失或过期时核实相关源码、配置和脚本。
+首次接入或需重新摸底时，按阶段读取 `{{STARTUP_WORKFLOW}}`。项目事实和产物路径按需查 `docs/project.md`（如已建立），缺失或过期时核实相关源码、配置和脚本。
 编排节点时查 `docs/shared/pipeline.md` 对应节。定时或事件任务另查 `docs/shared/automation.md` 与已批准运行契约。
 
 ## 当前项目事实（接入前填好）

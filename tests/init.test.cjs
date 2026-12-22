@@ -238,6 +238,21 @@ test('交互模式回车/无效选择可重试，取消和 EOF 不落盘', async
   }
 });
 
+test('交互选择模式后显式 Agent 参数与参数错误都会关闭 readline', { timeout: 3000 }, async (t) => {
+  const root = tempProject(t);
+  const result = await interactive(root, '2\n', ['--agents', 'codex']);
+  assert.equal(result.code, 0);
+  assert.match(result.transcript, /初始化完成（已有项目）/);
+  assert.match(read(root, 'AGENTS.md'), /existing-project\.md/);
+
+  const invalidRoot = tempProject(t);
+  await assert.rejects(
+    interactive(invalidRoot, '1\n', ['--agents', 'unknown']),
+    /无效的 --agents/,
+  );
+  assert.deepEqual(fs.readdirSync(invalidRoot), []);
+});
+
 test('dry-run 显示选中的路径但不写入；也执行冲突检查', (t) => {
   const root = tempProject(t);
   const result = run(root, 'existing-project', '--agents', 'cursor', '--dry-run');

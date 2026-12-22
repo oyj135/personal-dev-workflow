@@ -1,5 +1,6 @@
 """工作流工具回归测试；仅使用临时目录，不修改业务仓库。"""
 import importlib.util
+import json
 import subprocess
 import sys
 import tempfile
@@ -99,8 +100,13 @@ class ChangeCheckTests(unittest.TestCase):
                 plan += "## 实施与交付" + closing
                 self.assertEqual(self.check_record(plan), [])
                 approved = plan.replace("确认依据：待确认", "确认依据：本人确认 `issue #8` 的范围")
-                for state in ("可执行", "进行中", "阻塞"):
+                for state in ("可执行", "进行中"):
                     self.assertEqual(self.check_record(approved.replace("status: 待确认", f"status: {state}")), [])
+                blocked = approved.replace("status: 待确认", "status: 阻塞")
+                blocked = blocked.replace("阻塞原因与影响动作：待确认", "阻塞原因与影响动作：CI 检查失败，阻塞验收")
+                blocked = blocked.replace("恢复条件与下一步：待确认", "恢复条件与下一步：修复 CI 后重跑必需检查")
+                self.assertEqual(self.check_record(blocked), [])
+                self.assertTrue(any("阻塞原因与影响动作" in e for e in self.check_record(approved.replace("status: 待确认", "status: 阻塞"))))
                 review = approved.replace("status: 待确认", "status: 待验收")
                 errors = self.check_record(review)
                 self.assertTrue(any("未运行" in e for e in errors), errors)
@@ -153,9 +159,149 @@ class ChangeCheckTests(unittest.TestCase):
         self.assertEqual(self.check_record(text + "| 显示空列表 | `npm test` | 待填写 |"), [])
         self.assertTrue(self.check_record(text + "| 显示空列表 | 待填写 | 未运行 |"))
         review = text.replace("进行中", "待验收")
+        errors = self.check_record(review)
+        self.assertTrue(any("验收/验证条目" in e for e in errors), errors)
         for result in ("", "待填写", "`未运行`", "未运行"):
             with self.subTest(result=result):
                 self.assertTrue(self.check_record(review + f"| 显示空列表 | `npm test` | {result} |"))
+        for result in (
+            "失败，退出码 1",
+            "npm test: 1 failed",
+            "1 failed, 1 passed",
+            "not passed because of an error",
+            "not pass",
+            "did not pass",
+            "not success",
+            "FAIL",
+            "fail",
+            "没通过，未能验收",
+            "不能通过，检查未成功",
+            "无法通过，验收不成功",
+            "检查没有通过",
+            "未成功",
+            "超时，未完成",
+            "未通过，验收条件未满足",
+            "验收不通过，需修复",
+            "单元测试失败，修复后构建通过",
+            "首次不通过，修复后验收通过",
+            "npm test 首次失败，重跑后通过",
+            "npm test 首次失败，重跑构建通过",
+            "npm test 失败；重跑 npm test 示例通过",
+            "单元测试失败；构建 0 failures",
+            "检查未能成功执行",
+            "本次集成检查失败；另有原有失败，与本次改动和验收均无关，非项目强制项",
+        ):
+            with self.subTest(result=result):
+                errors = self.check_record(review + f"| 显示空列表 | `npm test` | {result} |")
+                self.assertTrue(any("失败标记" in error for error in errors), errors)
+        for result in (
+            "通过，0 failures",
+            "npm test 首次超时后重跑 npm test 通过，退出码 0",
+            "npm test 首次失败，重跑 npm test 后 0 failures",
+            "npm test 首次未通过，修复后重跑同一命令 npm test 通过",
+            "首次失败，重跑同一检查后通过",
+            "npm test 首次失败，重跑 npm test 后通过，退出码 0",
+            "无失败项，核心路径成功",
+            "原有失败（与本次改动和验收均无关，非项目强制项；基线记录见 issue #7）",
+            "npm test 无法运行；替代验证：手工主路径通过",
+        ):
+            with self.subTest(result=result):
+                self.assertEqual(self.check_record(review + f"| 显示空列表 | `npm test` | {result} |"), [])
+        for result in (
+            "无法运行，未能执行",
+            "检查未运行，原因待排查",
+            "未执行",
+            "跳过，环境不可用",
+            "not run",
+            "cannot run",
+            "npm test 未运行，重跑构建通过",
+            "npm test 首次失败，重跑同一检查后通过；实际没有再运行",
+        ):
+            with self.subTest(result=result):
+                errors = self.check_record(review + f"| 显示空列表 | `npm test` | {result} |")
+                self.assertTrue(any("未完成检查" in error for error in errors), errors)
+        for result in (
+            "npm test 首次失败，重跑 npm test 后通过；实际没有执行",
+            "npm test 首次失败，重跑 npm test 后通过；实际没执行",
+            "npm test 首次失败，重跑 npm test 后通过；the check was never executed",
+        ):
+            with self.subTest(result=result):
+                errors = self.check_record(review + f"| 显示空列表 | `npm test` | {result} |")
+                self.assertTrue(errors, result)
+        self.assertEqual(
+            self.check_record(review + "| 显示空列表 | `npm test` | npm test 未运行，重跑 npm test 通过 |"),
+            [],
+        )
+
+    def test_malformed_or_unknown_change_status_is_reported(self):
+        cases = (
+            ("正文没有 front matter", "有效 CHG YAML front matter"),
+            ("---\nstatus: 草稿\n---\n正文", "缺少 chg 标识"),
+            ("---\nchg: CHG-001\n---\n正文", "缺少 status"),
+            ("---\nchg: CHG-001\nstatus: 已完成\n---\n正文", "未知 status"),
+        )
+        for text, expected in cases:
+            with self.subTest(expected=expected):
+                self.assertTrue(any(expected in error for error in self.check_record(text)))
+
+    def test_blocked_fields_reject_pending_text_after_the_marker(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 阻塞\n---\n"
+            "## 阻塞与恢复\n- 阻塞原因与影响动作：待确认后续信息\n"
+            "- 恢复条件与下一步：恢复条件已核实\n"
+        )
+        self.assertTrue(any("阻塞原因与影响动作" in error for error in self.check_record(text)))
+
+    def test_accepted_record_cannot_drop_the_entire_validation_section(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 已验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 实施与交付\n- 本人验收依据：本人确认 #9\n"
+        )
+        errors = self.check_record(text)
+        self.assertTrue(any("验收/验证条目" in e for e in errors), errors)
+
+    def test_accepted_legacy_evidence_requires_personal_acceptance_basis(self):
+        text = (
+            "---\nchg: CHG-123\nstatus: 已验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 实施与证据\n| 验证 | 实际结果 | 证据 |\n|---|---|---|\n"
+            "| 核心路径 | 通过 | CI #14 |\n"
+        )
+        errors = self.check_record(text)
+        self.assertTrue(any("本人验收依据" in error for error in errors), errors)
+
+    def test_legacy_evidence_section_tables_are_checked(self):
+        text = (
+            "---\nchg: CHG-123\nstatus: 待验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 证据\n| 检查 | 实际结果 | 证据 |\n|---|---|---|\n"
+        )
+        errors = self.check_record(text)
+        self.assertTrue(any("验收/验证条目" in e for e in errors), errors)
+        passed = text + "| 核心路径 | 通过 | CI #14 |\n"
+        self.assertEqual(self.check_record(passed), [])
+        failed = text + "| 核心路径 | 未运行 | CI #14 |\n"
+        self.assertTrue(any("未运行" in e for e in self.check_record(failed)))
+
+    def test_check_cli_recursively_checks_the_selected_root(self):
+        with wf.temporary_workspace() as tmp:
+            root = Path(tmp)
+            record = root / "docs" / "changes" / "mobile" / "CHG-001.md"
+            record.parent.mkdir(parents=True)
+            record.write_text(
+                "---\nchg: CHG-001\nstatus: 已验收\n---\n"
+                "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+                "## 实施与交付\n- 本人验收依据：本人确认 #9\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [sys.executable, "-X", "utf8", str(SCRIPT), "check", "--root", str(root)],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("docs/changes/mobile/CHG-001.md", result.stdout)
+            self.assertIn("缺少验收/验证条目", result.stdout)
 
     def test_old_templates_and_unrelated_examples(self):
         legacy = "---\nchg: CHG-123\nstatus: 可执行\n---\n## 目标与范围\n## 证据\n## 授权包\n"
@@ -166,6 +312,13 @@ class ChangeCheckTests(unittest.TestCase):
         self.assertTrue(any("未运行" in e for e in self.check_record(review)))
         self.assertEqual(self.check_record("示例\nstatus: 进行中\n待填写\n", "README.md"), [])
         self.assertEqual(self.check_record(legacy_full + "```md\n| 推送 push | 是 | 待填写 |\n```"), [])
+
+    def test_change_fields_accept_markdown_list_spacing(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 可执行\n---\n"
+            "## 批准与授权包\n-    确认依据：本人确认 #8\n"
+        )
+        self.assertEqual(self.check_record(text), [])
 
 
 class ChangeScaffoldTests(unittest.TestCase):
@@ -216,11 +369,60 @@ class ChangeScaffoldTests(unittest.TestCase):
             self.assertEqual(wf.cmd_new_change(args), 0)
             self.assertTrue((dest / "CHG-1001.md").is_file())
 
+    def test_numbering_uses_one_sequence_across_docs_record_folders(self):
+        with wf.temporary_workspace() as tmp:
+            docs = Path(tmp) / "docs"
+            output = docs / "changes"
+            (output / "mobile").mkdir(parents=True)
+            (docs / "records").mkdir()
+            (output / "mobile" / "CHG-009.md").touch()
+            (docs / "records" / "CHG-012.md").touch()
+            args = SimpleNamespace(title="新增任务", type="功能", risk="L2", slug="task", output_dir=output)
+            self.assertEqual(wf.cmd_new_change(args), 0)
+            self.assertTrue((output / "CHG-013.md").is_file())
+
+    def test_concurrent_creators_share_the_sequence_across_docs_folders(self):
+        with wf.temporary_workspace() as tmp:
+            docs = Path(tmp) / "docs"
+            outputs = (docs / "changes" / "mobile", docs / "records")
+            for output in outputs:
+                output.mkdir(parents=True)
+            command = [
+                sys.executable, "-X", "utf8", str(SCRIPT), "new-change",
+                "--title", "并发任务", "--output-dir",
+            ]
+            processes = [
+                subprocess.Popen(
+                    [*command, str(output)],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    text=True, encoding="utf-8",
+                )
+                for output in outputs
+            ]
+            results = [process.communicate(timeout=15) for process in processes]
+            self.assertEqual([process.returncode for process in processes], [0, 0], results)
+            created = sorted(path.name for output in outputs for path in output.glob("CHG-*.md"))
+            self.assertEqual(created, ["CHG-001.md", "CHG-002.md"])
+
+    def test_title_is_safe_in_yaml_and_rejects_line_breaks(self):
+        with wf.temporary_workspace() as tmp:
+            dest = Path(tmp) / "changes"
+            title = 'fix: 修复列表 #123 的 \"标题\"'
+            args = SimpleNamespace(title=title, type="缺陷", risk="L2", slug="task", output_dir=dest)
+            self.assertEqual(wf.cmd_new_change(args), 0)
+            generated = (dest / "CHG-001.md").read_text(encoding="utf-8")
+            yaml_title = next(line.removeprefix("title: ") for line in generated.splitlines() if line.startswith("title: "))
+            self.assertEqual(json.loads(yaml_title), title)
+            for invalid in ("", "\n---\nstatus: 已发布", "换行\r标题"):
+                with self.subTest(invalid=invalid):
+                    args.title = invalid
+                    self.assertNotEqual(wf.cmd_new_change(args), 0)
+
     def test_concurrent_creator_keeps_first_record_and_retries_next_id(self):
         with wf.temporary_workspace() as tmp:
             dest = Path(tmp)
             args = SimpleNamespace(title="第二项", type="功能", risk="L2", slug="task", output_dir=dest)
-            first = dest / "CHG-001.md"
+            first = (dest / "CHG-001.md").resolve()
             original_open = Path.open
 
             def competing_open(path, mode="r", *args, **kwargs):

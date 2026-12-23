@@ -87,8 +87,8 @@ python docs/scripts/wf.py new-change --lite --title "修复列表空状态文案
 
 首版交付后不必再次运行 `init existing-project`。该命令会检测到现有共用文件并停止。沿用当前共享规范、CHG 和项目档案，在用户确认后增量接入已有项目工作流：
 
-1. 根据 `docs/project.md` 记录的 npm 包版本或源码提交定位对应版本；如从 npm 获取，在项目目录之外运行 `npm pack personal-dev-workflow@<记录版本>` 并解开生成的 `.tgz`。从包内容中取出 `docs/workflows/existing-project.md`，复制到业务项目的同一路径。旧档案未记录版本时，先比较候选版本与已接入文件，再结合发布记录确定采用版本和保留的定制。目标文件已存在时手动合并。
-2. 需要摸底记录时，从同一包源把 `templates/project-map.md` 复制到 `docs/templates/project-map.md`，再用它创建或更新 `docs/project-map.md`；不再重新立项或重建项目档案。
+1. 根据 `docs/project.md` 记录的 npm 包版本或源码提交定位对应版本；如从 npm 获取，在项目目录之外运行 `npm pack personal-dev-workflow@<记录版本>` 并解开生成的 `.tgz`。从包内容中取出 `docs/workflows/existing-project.md`，复制到业务项目的同一路径。原包的相对链接尚未经过 CLI 转换，复制后修改两处模板链接：`../../templates/project-map.md` → `../templates/project-map.md`、`../../templates/release.md` → `../templates/release.md`。旧档案未记录版本时，先比较候选版本与已接入文件，再结合发布记录确定采用版本和保留的定制。目标文件已存在时手动合并。
+2. 从同一包源把 `templates/project-map.md` 复制到 `docs/templates/project-map.md`，保留上一步所需的模板链接。需要摸底记录时再用它创建或更新 `docs/project-map.md`；不再重新立项或重建项目档案。
 3. 将项目根目录 `AGENTS.md` 和 `docs/adapters/AGENTS.template.md` 中启动工作流的引用都改为 `docs/workflows/existing-project.md`。从同版本包的 `adapters/prompts.md` 合并“已有项目：先只读摸底”段到 `docs/adapters/prompts.md`，保留目标项目已有的定制，并在 `docs/templates/README.md` 中加入指向 `project-map.md` 的模板索引项。
 4. 检查新增链接和路径，按本项目命令运行 `python docs/scripts/wf.py check`。确认记录中的当前范围、命令和发布事实仍然有效。
 

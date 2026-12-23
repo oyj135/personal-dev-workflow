@@ -158,6 +158,38 @@ test('已有项目模式仅分发已有项目工作流和摸底模板，不自�
   assertSkillRouting(root);
 });
 
+test('新项目按接入指南转入维护后链接有效并保留原有记录', (t) => {
+  const root = tempProject(t);
+  const result = run(root, 'new-project', '--agents', 'none');
+  assert.equal(result.status, 0, result.stderr);
+  const guide = read(root, 'docs/adoption.md');
+  const replacements = [...guide.matchAll(/`([^`]+)` → `([^`]+)`/g)]
+    .filter(([, original]) => original.startsWith('../../templates/'));
+  assert.equal(replacements.length, 2);
+  let workflow = read(source, 'docs/workflows/existing-project.md');
+  for (const [, original, adjusted] of replacements) {
+    assert.ok(workflow.includes(original), original);
+    workflow = workflow.replaceAll(original, adjusted);
+  }
+  fs.mkdirSync(path.join(root, 'docs/changes'));
+  const change = '---\nchg: CHG-001\nstatus: 草稿\n---\n现有任务记录\n';
+  fs.writeFileSync(path.join(root, 'docs/changes/CHG-001.md'), change);
+  fs.writeFileSync(path.join(root, 'docs/workflows/existing-project.md'), workflow);
+  fs.copyFileSync(path.join(source, 'templates/project-map.md'), path.join(root, 'docs/templates/project-map.md'));
+  for (const relative of ['AGENTS.md', 'docs/adapters/AGENTS.template.md']) {
+    fs.writeFileSync(path.join(root, relative), read(root, relative).replaceAll('docs/workflows/new-project.md', 'docs/workflows/existing-project.md'));
+  }
+  const heading = '## 已有项目：先只读摸底';
+  const prompt = heading + read(source, 'adapters/prompts.md').split(heading)[1].split('## ')[0];
+  fs.appendFileSync(path.join(root, 'docs/adapters/prompts.md'), '\n' + prompt);
+  const indexRow = read(source, 'templates/README.md').split('\n').find((line) => line.startsWith('| [项目地图]'));
+  fs.appendFileSync(path.join(root, 'docs/templates/README.md'), '\n' + indexRow + '\n');
+  assertLocalLinksResolve(root);
+  assert.equal(read(root, 'docs/changes/CHG-001.md'), change);
+  assert.match(read(root, 'AGENTS.md'), /docs\/workflows\/existing-project\.md/);
+  assert.equal(fs.existsSync(path.join(root, 'docs/project-map.md')), false);
+});
+
 test('原型 Skill 支持在获准位置交付无 CHG 的独立原型', (t) => {
   const root = tempProject(t);
   const result = run(root, 'new-project');

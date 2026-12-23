@@ -116,6 +116,7 @@ BLOCKED_STATES = {"阻塞"}
 BLOCKED_FIELDS = {"阻塞原因与影响动作", "恢复条件与下一步"}
 EXECUTION_STATES = {"可执行", "进行中", *BLOCKED_STATES, *RESULT_STATES}
 CHANGE_STATES = {"草稿", "待确认", *EXECUTION_STATES}
+EXPLICIT_RESULT_RE = re.compile(r"^(通过|失败|未运行|不适用)(?=$|[\s，,；;：:。（(])")
 FAILURE_RESULT_RE = re.compile(
     r"(?:尚未|并未|没有|未能|不能|无法|未|不|没)(?:通过|成功)|失败|超时|"
     r"(?<![a-z])(?:not[ \t]+(?:pass(?:ed)?|successful|success)|unsuccessful|"
@@ -144,11 +145,32 @@ INCOMPLETE_RESULT_RE = re.compile(
 )
 
 
+def _table_cells(row: str) -> list[str]:
+    cells = []
+    content = []
+    escaped = False
+    for character in row.strip():
+        if character == "|" and not escaped:
+            cells.append("".join(content).strip())
+            content = []
+        else:
+            content.append(character)
+        escaped = not escaped if character == "\\" else False
+    cells.append("".join(content).strip())
+    if len(cells) > 1 and not cells[0]:
+        cells.pop(0)
+    if len(cells) > 1 and not cells[-1]:
+        cells.pop()
+    return cells
+
+
 def _check_action(row: str) -> str:
     """只检查已勾选动作的明显缺项，实际授权由执行者核实。"""
-    cells = [cell.strip() for cell in row.strip("|").split("|", 2)]
+    cells = _table_cells(row)
     if len(cells) < 2 or cells[1] != "是":
         return ""
+    if len(cells) != 3:
+        return "授权表列数与表头不一致，内容中的管道符需转义"
     action = cells[0]
     details = cells[2] if len(cells) == 3 else ""
     if "待填写" in details or "待确认" in details:
@@ -253,9 +275,11 @@ def _has_unresolved_failure(result: str, check: str = "") -> bool:
 
 def _check_verification_row(row: str, state: str, headers: list[str] | None = None) -> str:
     """按表头检查验收条件、检查方式和实际结果，兼容旧版证据表。"""
-    cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+    cells = _table_cells(row)
     if not cells or all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
         return ""
+    if headers and len(cells) != len(headers):
+        return "验收表列数与表头不一致，内容中的管道符需转义"
     expected_index, check_index, result_indices = _verification_columns(headers or [])
     check = cells[check_index] if check_index is not None and check_index < len(cells) else ""
     if not result_indices:
@@ -278,6 +302,18 @@ def _check_verification_row(row: str, state: str, headers: list[str] | None = No
             result = cells[index].strip(" `") if index < len(cells) else ""
             if result in ("", "未运行", "待执行") or "待填写" in result:
                 return f"缺少实际检查结果与证据（{result or '空白'}）"
+            if headers and headers[index] == "证据":
+                continue
+            explicit = EXPLICIT_RESULT_RE.match(result)
+            if explicit:
+                outcome = explicit.group(1)
+                if outcome == "失败":
+                    return f"实际检查结果仍含失败标记（{result[:40]}）"
+                if outcome == "未运行":
+                    return f"存在未完成检查（{result[:40]}）"
+                if outcome == "不适用" and not result[explicit.end():].strip(" `，,；;：:。()（）"):
+                    return "不适用检查需说明原因"
+                continue
             if _has_unresolved_failure(result, check):
                 return f"实际检查结果仍含失败标记（{result[:40]}）"
             incomplete = INCOMPLETE_RESULT_RE.search(result)
@@ -298,6 +334,8 @@ def _check_verification_row(row: str, state: str, headers: list[str] | None = No
                 )
                 if not (alternative_success or recovery_success):
                     return f"存在未完成检查（{result[:40]}）"
+            if not (SUCCESS_RESULT_RE.search(result) or FAILURE_RESULT_RE.search(result)):
+                return "缺少明确检查结果，请以通过、失败、未运行或不适用开头"
     return ""
 
 
@@ -343,6 +381,7 @@ def _check_change(path: Path, text: str, root: Path | None = None) -> list[str]:
         line = line.strip()
         if line.startswith("## "):
             section = line[3:].strip()
+            table_headers = None
             if section in ("任务与验证", "实施与证据", "证据"):
                 verification_section_seen = True
         if not line or section in ("Git 交付", "交接"):
@@ -366,7 +405,7 @@ def _check_change(path: Path, text: str, root: Path | None = None) -> list[str]:
         elif line.startswith("|") and section in ("批准与授权包", "授权包"):
             issue = _check_action(raw.strip())
         elif line.startswith("|") and section in ("任务与验证", "实施与证据", "证据"):
-            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            cells = _table_cells(raw)
             separators = all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
             header = _is_verification_header(cells)
             if not separators and not header:

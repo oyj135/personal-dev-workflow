@@ -233,6 +233,61 @@ class ChangeCheckTests(unittest.TestCase):
             [],
         )
 
+    def test_explicit_result_keeps_error_scenarios_and_evidence_out_of_status(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 待验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 任务与验证\n| 可观察的验收结果 | 检查命令或步骤 | 实际结果与证据 |\n|---|---|---|\n"
+        )
+        for result in (
+            "通过，连接失败时显示错误提示，退出码 0",
+            "通过，证据 logs/error.log，退出码 0",
+            "通过；首次失败后重跑 npm test 通过，证据 CI #9",
+            "不适用：纯文案改动，无数据库迁移",
+        ):
+            with self.subTest(result=result):
+                self.assertEqual(self.check_record(text + f"| 错误状态有提示 | `npm test` | {result} |\n"), [])
+        for result in (
+            "CI 排队中，尚无结果",
+            "等待 CI 返回",
+            "结果待定",
+            "失败，重跑其他检查通过",
+            "未运行，等待远程 CI",
+            "不适用",
+        ):
+            with self.subTest(result=result):
+                self.assertTrue(self.check_record(text + f"| 错误状态有提示 | `npm test` | {result} |\n"))
+
+    def test_verification_tables_preserve_escaped_pipes_and_reject_wrong_column_counts(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 待验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 任务与验证\n| 可观察的验收结果 | 检查命令或步骤 | 实际结果与证据 |\n|---|---|---|\n"
+        )
+        command = r"npm test \| Tee-Object test.log"
+        passed = text + f"| 保留输出 | `{command}` | 通过，退出码 0 |\n"
+        self.assertEqual(self.check_record(passed), [])
+        failed = passed.replace("通过，退出码 0", "失败，退出码 1")
+        self.assertTrue(any("失败标记" in error for error in self.check_record(failed)))
+        for row in (
+            r"| 保留输出 | `npm test | Tee-Object test.log` | 失败，退出码 1 |",
+            r"| 保留输出 | `npm test \\| Tee-Object test.log` | 失败，退出码 1 |",
+            "| 保留输出 | `npm test` |",
+            "| 保留输出 | `npm test` | 通过 | 多余列 |",
+        ):
+            with self.subTest(row=row):
+                self.assertTrue(any("列数" in error for error in self.check_record(text + row + "\n")))
+
+    def test_legacy_evidence_column_is_not_parsed_as_a_failure(self):
+        text = (
+            "---\nchg: CHG-001\nstatus: 待验收\n---\n"
+            "## 批准与授权包\n- 确认依据：本人确认 #8\n"
+            "## 证据\n| 检查 | 实际结果 | 证据 |\n|---|---|---|\n"
+            "| npm test | 通过 | logs/error.log |\n"
+        )
+        self.assertEqual(self.check_record(text), [])
+        self.assertTrue(self.check_record(text.replace("logs/error.log", "")))
+
     def test_malformed_or_unknown_change_status_is_reported(self):
         cases = (
             ("正文没有 front matter", "有效 CHG YAML front matter"),

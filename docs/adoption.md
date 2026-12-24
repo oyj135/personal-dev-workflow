@@ -66,7 +66,7 @@ python docs/scripts/wf.py new-change --lite --title "修复列表空状态文案
 
 `--output-dir` 默认指向脚本上级目录下的 `changes/`。工具按输出位置调整相对链接；输出目录位于 `docs/` 时，在该 `docs/` 树内递归查找并递增 `CHG-数字.md` 的最大流水号，使 `docs/changes/`、其子目录和 `docs/records/` 共用编号。其他目录按该输出目录树编号。自定义名称和以有效 `YYYYMMDD` 开头的日期编号跳过。遇到并发占用会尝试下一号。
 
-在业务项目根运行 `python docs/scripts/wf.py check` 可检查 `docs/` 下的本地文档链接、模板和 Skill 元数据，以及任意层级 CHG 的阶段占位与授权字段。草稿可以留占位，进入可执行阶段需有确认依据，推送获准时填写 `origin/分支名` 等明确目标。实际批准范围与验收证据仍按[检查与授权边界](shared/principles.md#检查与授权边界)核实。
+在业务项目根运行 `python docs/scripts/wf.py check` 可检查 `docs/` 下的本地文档链接、模板和 Skill 元数据，以及任意层级 CHG 的阶段占位与授权字段。草稿可以留占位，进入可执行阶段需有确认依据，推送获准时填写 `origin/分支名` 等明确目标；也可写完整的 `git push origin 分支名` 或“推送 分支名 至 origin”，不要只写“已推送”。实际批准范围与验收证据仍按[检查与授权边界](shared/principles.md#检查与授权边界)核实。
 
 ## 二、填写事实而非猜命令
 

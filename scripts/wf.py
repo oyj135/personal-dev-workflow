@@ -176,10 +176,17 @@ def _check_action(row: str) -> str:
     if "待填写" in details or "待确认" in details:
         return f"{action} 的授权条件尚未填写"
     if action in ("推送 push", "推送", "push"):
-        target = re.sub(r"^(?:目标\s*)?(?:remote/branch)?\s*[:：]\s*", "", details)
-        target = re.split(r"[\s，,；;]", target, maxsplit=1)[0].strip("`")
-        if target == "remote/branch" or not re.fullmatch(r"[^/：:<>]+(?:/[^/：:<>]+)+", target):
-            return "推送已授权，需填写目标 remote/branch"
+        target = re.sub(r"^(?:目标\s*)?(?:remote/branch)?\s*[:：]\s*", "", details).strip()
+        target = re.split(r"[，,；;]\s*", target, maxsplit=1)[0].strip()
+        remote = r"`?[^`\s/：:<>]+`?"
+        branch = r"`?[^`\s：:<>]+(?:/[^`\s：:<>]+)*`?"
+        valid_target = any((
+            re.fullmatch(rf"{remote}/{branch}", target),
+            re.fullmatch(rf"`?git\s+push\s+{remote}\s+{branch}`?", target, re.I),
+            re.fullmatch(rf"(?:将\s+)?推送\s+{branch}\s+(?:至|到|to)\s+{remote}", target, re.I),
+        ))
+        if not valid_target or target.strip("`") == "remote/branch":
+            return "推送已授权，需填写明确目标，如 origin/main 或“推送 main 至 origin”"
     if action == "本地打包交付":
         if not details or details.endswith(("：", ":")) or details == "写明产物路径及获准覆盖、清理的范围":
             return "本地打包已授权，需填写产物路径与覆盖、清理范围"

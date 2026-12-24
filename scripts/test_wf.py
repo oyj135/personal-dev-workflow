@@ -141,8 +141,17 @@ class ChangeCheckTests(unittest.TestCase):
             with self.subTest(target=target):
                 errors = self.check_record(text + f"| 推送 push | 是 | 目标 remote/branch：{target} |")
                 self.assertTrue(any("推送" in e for e in errors), errors)
-        for target in ("origin/main", "目标 remote/branch：`origin/feature/ui`"):
+        for target in (
+            "origin/main",
+            "目标 remote/branch：`origin/feature/ui`",
+            "推送 `main` 至 `origin`；不强推、不改写历史",
+            "`git push origin feature/ui`",
+        ):
             self.assertEqual(self.check_record(text + f"| 推送 push | 是 | {target} |"), [])
+        for target in ("推送 main", "推送 main 至", "推送至 origin"):
+            with self.subTest(target=target):
+                errors = self.check_record(text + f"| 推送 push | 是 | {target} |")
+                self.assertTrue(any("推送" in e for e in errors), errors)
 
     def test_packaging_requires_target_only_when_selected(self):
         text = "---\nchg: CHG-001\nstatus: 可执行\n---\n## 批准与授权包\n- 确认依据：本人确认 #8\n"
